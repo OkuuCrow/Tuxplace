@@ -1,7 +1,7 @@
 //! Where the picture goes and where the input comes from.
 
 mod headless;
-mod kms;
+pub mod kms;
 mod winit;
 
 use std::env;

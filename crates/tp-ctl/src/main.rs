@@ -153,7 +153,7 @@ fn run(action: Action) -> Result<(), String> {
             Ok(())
         }
         Action::Brightness { step } => {
-            let percent = hardware::change_brightness(match step {
+            let percent = tp_common::brightness::change_level(match step {
                 Step::Up => 10,
                 Step::Down | Step::Mute => -10,
             })?;

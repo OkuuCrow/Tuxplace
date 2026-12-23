@@ -237,7 +237,7 @@ fn built_in() -> Vec<BuiltIn> {
         BuiltIn {
             menu: &[("make-default", "Make default")],
             on_drop: Some(Drop::Print),
-            pages: &["general"],
+            pages: &["queue", "general"],
             ..class("TPPrinter", "TPObject", "printer")
         },
         class("TPClock", "TPObject", "tp-clock"),

@@ -1,7 +1,6 @@
 //! Widgets about the computer itself: the clock, free space and how busy it is.
 
-use std::cell::{Cell, RefCell};
-use std::collections::VecDeque;
+use std::cell::Cell;
 use std::fs;
 use std::rc::Rc;
 use std::time::Duration;
@@ -147,111 +146,9 @@ fn drives() -> Vec<(String, char)> {
     paths.into_iter().zip('C'..='Z').collect()
 }
 
-#[derive(Default)]
-struct Load {
-    /// Busy and total time since the computer started.
-    last: (u64, u64),
-    processor: VecDeque<f64>,
-    memory: VecDeque<f64>,
-}
-
-const POINTS: usize = 30;
-
-fn processor_times() -> Option<(u64, u64)> {
-    let text = fs::read_to_string("/proc/stat").ok()?;
-    let numbers: Vec<u64> = text
-        .lines()
-        .next()?
-        .split_whitespace()
-        .skip(1)
-        .filter_map(|word| word.parse().ok())
-        .collect();
-    let total = numbers.iter().sum();
-    // Waiting for a disk isn't work.
-    let idle = numbers.get(3)? + numbers.get(4)?;
-    Some((total - idle, total))
-}
-
-fn memory_used() -> Option<f64> {
-    let text = fs::read_to_string("/proc/meminfo").ok()?;
-    let read = |name: &str| -> Option<f64> {
-        text.lines()
-            .find_map(|line| line.strip_prefix(name))?
-            .split_whitespace()
-            .next()?
-            .parse()
-            .ok()
-    };
-    Some(1.0 - read("MemAvailable:")? / read("MemTotal:")?)
-}
-
-impl Load {
-    fn measure(&mut self) {
-        let now = processor_times().unwrap_or(self.last);
-        let (busy, total) = (
-            now.0.saturating_sub(self.last.0),
-            now.1.saturating_sub(self.last.1),
-        );
-        self.last = now;
-        let push = |list: &mut VecDeque<f64>, value: f64| {
-            list.push_back(value);
-            if list.len() > POINTS {
-                list.pop_front();
-            }
-        };
-        push(
-            &mut self.processor,
-            if total == 0 {
-                0.0
-            } else {
-                busy as f64 / total as f64
-            },
-        );
-        push(&mut self.memory, memory_used().unwrap_or(0.0));
-    }
-}
-
-/// A tiny chart of the last minute: processor in green, memory in yellow.
+/// A tiny chart of the last minute.
 pub fn pulse() -> gtk::Widget {
-    let area = gtk::DrawingArea::builder()
-        .content_width(46)
-        .content_height(16)
-        .build();
-    let load = Rc::new(RefCell::new(Load::default()));
-    load.borrow_mut().last = processor_times().unwrap_or_default();
-    let shown = load.clone();
-    area.set_draw_func(move |_, context, width, height| {
-        let (width, height) = (f64::from(width), f64::from(height));
-        context.set_source_rgb(0.0, 0.0, 0.0);
-        // Drawing onto a widget can't fail in a way that anyone could fix.
-        let _ = context.paint();
-        let load = shown.borrow();
-        for (values, (r, g, b)) in [
-            (&load.memory, (0.9, 0.8, 0.2)),
-            (&load.processor, (0.2, 0.9, 0.3)),
-        ] {
-            context.set_source_rgb(r, g, b);
-            context.set_line_width(1.0);
-            let start = POINTS - values.len();
-            for (index, value) in values.iter().enumerate() {
-                let x = (start + index) as f64 * width / (POINTS - 1) as f64;
-                context.line_to(x, height - 1.0 - value * (height - 2.0));
-            }
-            let _ = context.stroke();
-        }
-    });
-    let weak = area.downgrade();
-    every(&area, 2, move || {
-        let Some(area) = weak.upgrade() else { return };
-        let mut load = load.borrow_mut();
-        load.measure();
-        let percent = |list: &VecDeque<f64>| format!("{:.0}%", list.back().unwrap_or(&0.0) * 100.0);
-        let tip = tr("Processor %1, memory %2")
-            .replace("%1", &percent(&load.processor))
-            .replace("%2", &percent(&load.memory));
-        area.set_tooltip_text(Some(&tip));
-        area.queue_draw();
-    });
+    let area = tp_ui::pulse::chart(46, 16, 30);
     on_click(&area, |_| object::open("tp:tasks"));
     sunken(&area).upcast()
 }
@@ -266,13 +163,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn measures_this_computer() {
-        let mut load = Load::default();
-        for _ in 0..POINTS + 5 {
-            load.measure();
-        }
-        assert_eq!(load.processor.len(), POINTS);
-        assert!(load.memory.iter().all(|value| (0.0..=1.0).contains(value)));
+    fn the_first_drive_is_c() {
         assert_eq!(drives()[0], ("/".to_owned(), 'C'));
     }
 }

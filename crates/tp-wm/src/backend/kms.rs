@@ -1,7 +1,7 @@
 //! Straight on the graphics card, without any other desktop. libseat gives us the
 //! devices, udev says when a screen gets plugged in, and libinput reads the input.
 
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::error::Error;
 use std::path::Path;
 
@@ -30,7 +30,7 @@ use smithay::reexports::input::{self, Libinput};
 use smithay::reexports::rustix::fs::OFlags;
 use smithay::utils::DeviceFd;
 use smithay::wayland::dmabuf::{DmabufFeedbackBuilder, DmabufState};
-use tp_common::config::Mouse;
+use tp_common::config::{Mouse, OutputSetup};
 
 use super::{default_scale, pick_mode, Backend, Drawn};
 use crate::render::{Piece, BACKGROUND};
@@ -415,6 +415,40 @@ fn free_crtc(
     })
 }
 
+/// Starts screens over whose resolution changed or that got turned on or off.
+pub fn settings_changed(state: &mut State, old: &BTreeMap<String, OutputSetup>) {
+    let new = state.config.screen.outputs.clone();
+    let key = |all: &BTreeMap<String, OutputSetup>, name: &str| {
+        all.get(name)
+            .map(|setup| (setup.off, setup.mode.clone()))
+            .unwrap_or_default()
+    };
+    let changed = |name: &str| key(old, name) != key(&new, name);
+    if !old.keys().chain(new.keys()).any(|name| changed(name)) {
+        return;
+    }
+    let Backend::Kms(kms) = &mut state.backend else {
+        return;
+    };
+    let nodes: Vec<DrmNode> = kms.cards.keys().copied().collect();
+    let mut gone = Vec::new();
+    for card in kms.cards.values_mut() {
+        card.plugs.retain(|plug| {
+            let stays = !changed(&plug.output.name());
+            if !stays {
+                gone.push(plug.output.clone());
+            }
+            stays
+        });
+    }
+    for output in gone {
+        state.remove_screen(&output);
+    }
+    for node in nodes {
+        scan_plugs(state, node);
+    }
+}
+
 /// Compares what's plugged in with what we know about.
 fn scan_plugs(state: &mut State, node: DrmNode) {
     let outputs = state.config.screen.outputs.clone();
@@ -445,9 +479,16 @@ fn scan_plugs(state: &mut State, node: DrmNode) {
     for output in gone {
         state.remove_screen(&output);
     }
+    // Turning off every screen would leave people with no way to turn one on again.
+    let name_of =
+        |info: &connector::Info| format!("{}-{}", info.interface().as_str(), info.interface_id());
+    let can_be_off = !state.screens.is_empty()
+        || infos
+            .iter()
+            .any(|info| !outputs.get(&name_of(info)).is_some_and(|setup| setup.off));
     for info in infos {
-        let name = format!("{}-{}", info.interface().as_str(), info.interface_id());
-        if outputs.get(&name).is_some_and(|setup| setup.off) {
+        let name = name_of(&info);
+        if outputs.get(&name).is_some_and(|setup| setup.off) && can_be_off {
             continue;
         }
         let wanted = outputs.get(&name).map_or("", |setup| setup.mode.as_str());

@@ -1,0 +1,4 @@
+# Lets Tuxplace's lock screen check your password. It follows the same rules as a login on
+# the text console, and every distro has those in a file called "login".
+auth     include  login
+account  include  login

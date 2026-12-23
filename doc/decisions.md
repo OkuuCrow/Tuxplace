@@ -110,3 +110,34 @@ into the shredder anyway. Files still go to the object that you drop them on.
 
 **The parts end together with `tp-session`.** The kernel can send a signal to a program when
 its parent is gone. Without that, a killed session would leave a desktop that nobody controls.
+
+## Milestone 4
+
+**No PAM file, no lock.** PAM needs a small file that says how to check a password. If it's
+missing, `tp-lock` refuses to start, because otherwise nobody could unlock the screen again.
+Exit code 2 means "I never locked". Any other failure counts as a crash, and `tp-session`
+restarts the lock screen every time.
+
+**The compositor only listens to the first lock screen.** While that one is alive, another
+program can't take over the lock and then open it.
+
+**The PAM file says `include login`.** The common files have different names on each distro,
+but the one for `login` exists everywhere.
+
+**The lock screen doesn't use GTK.** The GTK library for lock screens isn't in Debian 13, so
+I draw it myself with `smithay-client-toolkit`. It's small, and it starts fast.
+
+**Passwords go to polkit's own helper.** `tp-polkit` only shows the dialog. The helper that
+comes with polkit checks the password, through its socket or the older setuid program.
+
+**Small tools live inside `tp-shell`.** The clock, the task manager and the notes would each
+need about 40 MB as their own program. Inside the shell they cost almost nothing.
+
+**A new user picks a password at the first login.** That way it never travels through our
+settings page.
+
+**Company Wi-Fi needs another program.** Networks with a user name and certificates have too
+many options for one page, so I point to `nm-connection-editor` or `nmtui` for those.
+
+**The desktop calls itself `Tuxplace:wlroots`.** We don't use wlroots, but that second name
+makes the screen sharing portal pick the backend that works with us.

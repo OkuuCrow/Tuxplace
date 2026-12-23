@@ -30,8 +30,9 @@ struct Args {
 }
 
 pub enum Event {
-    /// A part ended. The number says which start it was, since old news doesn't count.
-    Ended(&'static str, u64),
+    /// A part ended. The first number says which start it was, since old news doesn't count.
+    /// The second one is its exit code, if it didn't crash.
+    Ended(&'static str, u64, Option<i32>),
     Restart(&'static str),
     SetEra(Era),
     Lock,
@@ -66,11 +67,11 @@ fn run(args: &Args) -> Result<(), String> {
 
     for event in events {
         match event {
-            Event::Ended("tp-wm", _) => {
+            Event::Ended("tp-wm", ..) => {
                 parts.stop_all();
                 return Err("the compositor stopped".into());
             }
-            Event::Ended(name, start) => parts.ended(name, start),
+            Event::Ended(name, start, code) => parts.ended(name, start, code),
             Event::Restart(name) => parts.start_or_log(name),
             Event::SetEra(era) => match era.load() {
                 Ok(look) => {

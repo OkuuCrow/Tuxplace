@@ -23,6 +23,20 @@ pub struct WindowInfo {
     pub y: i32,
 }
 
+/// A screen and how it's set up.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize, Type)]
+pub struct ScreenInfo {
+    pub name: String,
+    pub description: String,
+    /// Like "1920x1080@60".
+    pub mode: String,
+    pub modes: Vec<String>,
+    pub scale: f64,
+    pub transform: String,
+    pub x: i32,
+    pub y: i32,
+}
+
 /// One object, the way `tp-om` describes it to everyone else.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize, Type)]
 pub struct ObjectInfo {
@@ -97,6 +111,7 @@ pub trait WindowManager {
     fn switch_desktop(&self, index: u32) -> zbus::Result<()>;
     fn show_window_list(&self) -> zbus::Result<()>;
     fn reload(&self) -> zbus::Result<()>;
+    fn screens(&self) -> zbus::Result<Vec<ScreenInfo>>;
     fn screenshot(&self, path: &str) -> zbus::Result<()>;
     fn set_screens_on(&self, on: bool) -> zbus::Result<()>;
     fn drop_color(&self, color: &str) -> zbus::Result<bool>;

@@ -403,7 +403,13 @@ pub fn own_parts(c: &Colors) -> String {
 .pad-icon:active {{ padding: 5px 7px 3px 9px; }}
 .pad-handle {{ min-width: 6px; min-height: 6px; {thin_out} }}
 .drawer-tab, .drawer-tab:active {{ padding: 0; min-height: 10px; font-size: 6pt; }}
+.notification {{ background-color: {face}; {raised} padding: 8px 10px; }}
+.notification.critical .heading {{ color: #A00000; }}
+.small-button {{ padding: 0 5px; min-height: 14px; }}
+.small-button:active {{ padding: 0 5px; }}
+window.see-through {{ background: none; }}
 .drawer {{ padding: 2px; font-size: 9pt; }}
+.help-page {{ background-color: {paper}; padding: 12px; }}
 .sticky-note, .sticky-note text {{ background-color: #FFFFA8; color: #000000; box-shadow: none; }}
 .dim {{ color: {disabled}; }}
 .big {{ font-size: 1.6em; font-weight: bold; }}

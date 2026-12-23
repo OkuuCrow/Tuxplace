@@ -6,15 +6,17 @@ use std::sync::mpsc;
 use std::sync::{Arc, Mutex};
 use std::thread;
 
+use smithay::output::Mode;
 use smithay::reexports::calloop::channel::{channel, Event, Sender};
 use smithay::reexports::calloop::LoopHandle;
-use tp_common::bus::{WindowInfo, WINDOW_MANAGER};
+use tp_common::bus::{ScreenInfo, WindowInfo, WINDOW_MANAGER};
 use tp_common::{Color, Config};
 use zbus::object_server::SignalEmitter;
 
+use crate::backend::transform_name;
 use crate::input::Hit;
 use crate::menu::Kind;
-use crate::state::State;
+use crate::state::{Screen, State};
 
 const PATH: &str = "/org/tuxplace/WindowManager";
 
@@ -32,6 +34,7 @@ enum Request {
     SwitchDesktop(u32),
     WindowList,
     Reload,
+    Screens(mpsc::Sender<Vec<ScreenInfo>>),
     Screenshot(PathBuf, mpsc::Sender<Result<(), String>>),
     ScreensOn(bool),
     DropColor(Color, mpsc::Sender<bool>),
@@ -93,6 +96,12 @@ impl Interface {
 
     fn reload(&self) -> zbus::fdo::Result<()> {
         self.send(Request::Reload)
+    }
+
+    fn screens(&self) -> zbus::fdo::Result<Vec<ScreenInfo>> {
+        let (reply, answer) = mpsc::channel();
+        self.send(Request::Screens(reply))?;
+        Ok(answer.recv().unwrap_or_default())
     }
 
     fn screenshot(&self, path: &str) -> zbus::fdo::Result<()> {
@@ -196,6 +205,28 @@ impl Bus {
     }
 }
 
+fn mode_text(mode: Mode) -> String {
+    let hertz = (f64::from(mode.refresh) / 1000.0).round();
+    format!("{}x{}@{hertz}", mode.size.w, mode.size.h)
+}
+
+fn describe(screen: &Screen) -> ScreenInfo {
+    let output = &screen.output;
+    let mut modes: Vec<String> = output.modes().into_iter().map(mode_text).collect();
+    modes.dedup();
+    let place = output.current_location();
+    ScreenInfo {
+        name: output.name(),
+        description: output.description(),
+        mode: output.current_mode().map(mode_text).unwrap_or_default(),
+        modes,
+        scale: output.current_scale().fractional_scale(),
+        transform: transform_name(output.current_transform()).into(),
+        x: place.x,
+        y: place.y,
+    }
+}
+
 impl State {
     fn handle_request(&mut self, request: Request) {
         match request {
@@ -209,6 +240,9 @@ impl State {
                 }
             }
             Request::Reload => self.reload(),
+            Request::Screens(reply) => {
+                let _ = reply.send(self.screens.iter().map(describe).collect());
+            }
             Request::Screenshot(path, reply) => self.screenshot(path, reply),
             Request::ScreensOn(on) => self.set_screens_on(on),
             Request::DropColor(color, reply) => {

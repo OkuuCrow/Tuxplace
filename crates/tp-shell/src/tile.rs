@@ -42,6 +42,8 @@ pub fn build(pane: &Rc<Pane>, object: &ObjectInfo, icon_size: i32) -> gtk::Box {
         .justify(gtk::Justification::Center)
         .wrap(!small)
         .wrap_mode(pango::WrapMode::WordChar)
+        // Only a word that is too long for the whole cell may break in the middle.
+        .natural_wrap_mode(gtk::NaturalWrapMode::Word)
         .lines(if small { 1 } else { 2 })
         .ellipsize(pango::EllipsizeMode::End)
         .halign(gtk::Align::Center)

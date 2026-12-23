@@ -12,7 +12,7 @@ use tp_ui::bus::{self, or_complain};
 use tp_ui::gtk::prelude::*;
 use tp_ui::{dialog, gtk};
 
-use crate::{actions, shell};
+use crate::{actions, pages, shell};
 
 /// Keys with a dot belong to the user's settings. The rest belongs to the object.
 struct Values {
@@ -129,21 +129,24 @@ fn show(object: &ObjectInfo, names: &[String], notes: BTreeMap<String, String>) 
             ("entry.Terminal", "fact.terminal"),
         ],
     });
-    let mut pages: Vec<Box<dyn NotebookPage>> = Vec::new();
+    let mut all: Vec<Box<dyn NotebookPage>> = Vec::new();
     for name in names {
+        let own = pages::load(name, object);
+        let only_ours = !own.is_empty();
+        all.extend(own);
         match tp_notebook::load(name, &store) {
-            Ok(more) => pages.extend(more),
-            Err(error) => pages.push(Box::new(Missing(error))),
+            Ok(more) => all.extend(more),
+            // Some pages are only code, so there's no file for them.
+            Err(_) if only_ours => {}
+            Err(error) => all.push(Box::new(Missing(error))),
         }
     }
-    if pages.is_empty() {
-        pages.push(Box::new(Missing(tr("This object has no settings."))));
+    if all.is_empty() {
+        all.push(Box::new(Missing(tr("This object has no settings."))));
     }
     let title = tr("%1 - Settings").replace("%1", &object.title);
     let window = tp_ui::window(&title, "org.tuxplace.settings", &object.icon, 520, 400);
-    let notebook = Notebook::new(pages, |page| {
-        actions::open(&format!("tp:help/{page}"), None)
-    });
+    let notebook = Notebook::new(all, |page| actions::open(&format!("tp:help/{page}"), None));
     let widget = notebook.widget.clone();
     for edge in ["top", "bottom", "start", "end"] {
         widget.set_property(&format!("margin-{edge}"), 6);

@@ -71,7 +71,12 @@ pub struct ClientState {
 
 impl ClientData for ClientState {
     fn initialized(&self, _: ClientId) {}
-    fn disconnected(&self, _: ClientId, _: DisconnectReason) {}
+    fn disconnected(&self, _: ClientId, reason: DisconnectReason) {
+        // Apps come and go all the time, but this one got thrown out for breaking a rule.
+        if let DisconnectReason::ProtocolError(error) = reason {
+            tracing::warn!("I had to drop an app: {error}");
+        }
+    }
 }
 
 /// One screen.
@@ -367,10 +372,11 @@ impl State {
             self.apply_keyboard(&config);
         }
         let screens_changed = config.screen != self.config.screen;
-        self.config = config;
+        let old_screens = std::mem::replace(&mut self.config, config).screen.outputs;
         self.era = era;
         self.backend.apply_mouse(&self.config.mouse);
         if screens_changed {
+            crate::backend::kms::settings_changed(self, &old_screens);
             self.apply_screen_config();
         }
         self.desktop = self.desktop.min(self.config.windows.desktops.max(1) - 1);

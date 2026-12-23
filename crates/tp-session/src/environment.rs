@@ -40,7 +40,8 @@ pub fn prepare() {
         "24"
     };
     for (name, value) in [
-        ("XDG_CURRENT_DESKTOP", "Tuxplace"),
+        // The second name tells the screen sharing portal that we speak its protocol.
+        ("XDG_CURRENT_DESKTOP", "Tuxplace:wlroots"),
         ("XDG_SESSION_TYPE", "wayland"),
         ("XDG_SESSION_DESKTOP", "tuxplace"),
         ("XCURSOR_THEME", "Tuxplace"),

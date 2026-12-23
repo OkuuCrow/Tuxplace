@@ -102,6 +102,54 @@ pub fn play(name: &str) {
     }
 }
 
+/// A speaker or a microphone.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Device {
+    pub id: u32,
+    pub name: String,
+    pub current: bool,
+}
+
+/// Reads one part of `wpctl status`, like the lines below "Sinks:".
+fn parse_devices(text: &str, part: &str) -> Vec<Device> {
+    let clean = |line: &str| -> String {
+        let is_frame = |c: char| ('\u{2500}'..='\u{257F}').contains(&c) || c.is_whitespace();
+        line.trim_start_matches(is_frame).trim_end().to_owned()
+    };
+    text.lines()
+        .skip_while(|line| !line.starts_with("Audio"))
+        .map(clean)
+        .skip_while(|line| line != part)
+        .skip(1)
+        .take_while(|line| !line.is_empty())
+        .filter_map(|line| {
+            let current = line.starts_with('*');
+            let (id, rest) = line.trim_start_matches(['*', ' ']).split_once(". ")?;
+            let name = rest.split(" [vol:").next().unwrap_or(rest).trim();
+            Some(Device {
+                id: id.trim().parse().ok()?,
+                name: name.to_owned(),
+                current,
+            })
+        })
+        .collect()
+}
+
+pub fn devices(microphone: bool) -> Vec<Device> {
+    let text = Command::new("wpctl")
+        .arg("status")
+        .stderr(Stdio::null())
+        .output()
+        .map(|output| String::from_utf8_lossy(&output.stdout).into_owned())
+        .unwrap_or_default();
+    parse_devices(&text, if microphone { "Sources:" } else { "Sinks:" })
+}
+
+/// Makes a device the one that apps use.
+pub fn choose(id: u32) -> Result<(), String> {
+    wpctl(&["set-default", &id.to_string()])
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -120,5 +168,32 @@ mod tests {
             .icon(),
             "audio-volume-muted"
         );
+    }
+
+    #[test]
+    fn finds_the_devices() {
+        let text = "\
+PipeWire 'pipewire-0' [1.4.2]
+Audio
+ ├─ Devices:
+ │      40. Built-in Audio                      [alsa]
+ │
+ ├─ Sinks:
+ │  *   46. Speakers                            [vol: 0.40]
+ │      47. HDMI. Monitor                       [vol: 1.00 MUTED]
+ │
+ ├─ Sources:
+ │  *   48. Microphone                          [vol: 0.74]
+ │
+Video
+ ├─ Sinks:
+";
+        let sinks = super::parse_devices(text, "Sinks:");
+        assert_eq!(sinks.len(), 2);
+        assert_eq!((sinks[0].id, sinks[0].current), (46, true));
+        assert_eq!(sinks[1].name, "HDMI. Monitor");
+        assert!(!sinks[1].current);
+        assert_eq!(super::parse_devices(text, "Sources:")[0].name, "Microphone");
+        assert!(super::parse_devices("", "Sinks:").is_empty());
     }
 }

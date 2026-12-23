@@ -8,6 +8,8 @@ pub mod dialog;
 pub mod icon;
 pub mod look;
 pub mod menu;
+pub mod preview;
+pub mod pulse;
 
 pub use gdk4_wayland;
 pub use gtk4 as gtk;

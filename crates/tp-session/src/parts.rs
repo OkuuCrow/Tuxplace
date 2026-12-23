@@ -67,7 +67,8 @@ impl Parts {
             let result = child.wait();
             tracing::info!("{name} ended: {result:?}");
             // This only fails when we're already on the way out.
-            let _ = events.send(Event::Ended(name, start));
+            let code = result.ok().and_then(|status| status.code());
+            let _ = events.send(Event::Ended(name, start, code));
         });
         Ok(())
     }
@@ -79,7 +80,7 @@ impl Parts {
     }
 
     /// A part ended by itself, so it probably crashed.
-    pub fn ended(&mut self, name: &'static str, start: u64) {
+    pub fn ended(&mut self, name: &'static str, start: u64, code: Option<i32>) {
         if self
             .running
             .get(name)
@@ -88,18 +89,20 @@ impl Parts {
             return;
         }
         self.running.remove(name);
-        // Unlocking the screen ends the lock screen, and that's fine.
-        if name == "tp-lock" {
+        // Unlocking ends the lock screen, and 2 means it never locked in the first place.
+        // Anything else is a crash. The screen is still locked then, so it has to come back.
+        if name == "tp-lock" && matches!(code, Some(0 | 2)) {
             return;
         }
         let crashes = self.crashes.entry(name).or_default();
         crashes.retain(|time| time.elapsed() < Duration::from_secs(60));
         crashes.push(Instant::now());
-        if crashes.len() > MOST_CRASHES {
+        // Giving up on the lock screen would lock people out, so it gets endless tries.
+        if crashes.len() > MOST_CRASHES && name != "tp-lock" {
             tracing::error!("{name} keeps crashing, so I'm leaving it off");
             return;
         }
-        let wait = Duration::from_millis(150 * crashes.len() as u64);
+        let wait = Duration::from_millis(150 * crashes.len().min(20) as u64);
         let events = self.events.clone();
         thread::spawn(move || {
             thread::sleep(wait);

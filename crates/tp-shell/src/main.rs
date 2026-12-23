@@ -5,10 +5,12 @@
 mod actions;
 mod desktop;
 mod folder;
+mod pages;
 mod pane;
 mod settings;
 mod shell;
 mod tile;
+mod tools;
 
 use std::process::ExitCode;
 
@@ -91,6 +93,7 @@ fn main() -> ExitCode {
     }
     shell::start();
     desktop::start();
+    tools::wizard::greet();
     glib::MainLoop::new(None, false).run();
     ExitCode::SUCCESS
 }

@@ -101,6 +101,12 @@ pub fn user_dir(key: &str, fallback: &str) -> PathBuf {
         .unwrap_or_else(|| home().join(fallback))
 }
 
+/// Writes into the file that's there already. Replacing it would lose its attributes, and
+/// that's where objects keep their settings.
+pub fn write_in_place(path: &Path, bytes: &[u8]) -> io::Result<()> {
+    fs::write(path, bytes)
+}
+
 /// Saves a file in one step, so a crash can't leave half of it behind.
 pub fn write_atomic(path: &Path, contents: &[u8]) -> io::Result<()> {
     if let Some(parent) = path.parent() {

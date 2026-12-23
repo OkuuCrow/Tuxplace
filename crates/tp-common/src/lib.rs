@@ -2,6 +2,7 @@
 #![forbid(unsafe_code)]
 
 pub mod audio;
+pub mod brightness;
 pub mod bus;
 pub mod clock;
 pub mod color;
@@ -48,14 +49,4 @@ pub fn end_with_session() {
             tracing::debug!("the kernel won't tell me when tp-session ends: {error}");
         }
     }
-}
-
-/// Tells the user that a program is only a placeholder so far. This function goes away once
-/// every program is real.
-pub fn not_built_yet(program: &str, milestone: &str) -> std::process::ExitCode {
-    eprintln!(
-        "{program} {}: not built yet, planned for milestone {milestone}",
-        env!("CARGO_PKG_VERSION")
-    );
-    std::process::ExitCode::FAILURE
 }

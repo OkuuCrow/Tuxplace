@@ -1,6 +1,7 @@
 //! Answers what apps ask for over the Wayland protocols.
 
 use std::os::fd::OwnedFd;
+use std::sync::atomic::{AtomicBool, Ordering};
 
 use smithay::backend::allocator::dmabuf::Dmabuf;
 use smithay::backend::input::TabletToolDescriptor;
@@ -23,7 +24,7 @@ use smithay::reexports::wayland_server::protocol::wl_output::WlOutput;
 use smithay::reexports::wayland_server::protocol::wl_seat::WlSeat;
 use smithay::reexports::wayland_server::protocol::wl_surface::WlSurface;
 use smithay::reexports::wayland_server::{Client, Resource};
-use smithay::utils::{Logical, Point, Rectangle, Serial};
+use smithay::utils::{Logical, Point, Rectangle, Serial, Size};
 use smithay::wayland::buffer::BufferHandler;
 use smithay::wayland::compositor::{
     add_blocker, add_pre_commit_hook, get_parent, is_sync_subsurface, with_states,
@@ -58,7 +59,8 @@ use smithay::wayland::session_lock::{
 };
 use smithay::wayland::shell::kde::decoration::{KdeDecorationHandler, KdeDecorationState};
 use smithay::wayland::shell::wlr_layer::{
-    ExclusiveZone, Layer, LayerSurface as WlrLayerSurface, LayerSurfaceData, WlrLayerShellHandler,
+    ExclusiveZone, Layer, LayerSurface as WlrLayerSurface, LayerSurfaceCachedState,
+    LayerSurfaceData, WlrLayerShellHandler,
     WlrLayerShellState,
 };
 use smithay::wayland::shell::xdg::decoration::XdgDecorationHandler;
@@ -89,6 +91,38 @@ impl BufferHandler for State {
     fn buffer_destroyed(&mut self, _: &WlBuffer) {}
 }
 
+/// Marks a surface whose layer role was taken away.
+///
+/// GTK hides a layer window by destroying the role and then committing an empty picture.
+/// Smithay 0.7 forgets the size at the first step, and at the second one it throws the app
+/// out because the size is zero. So I put a harmless size back in between.
+#[derive(Default)]
+struct LayerGone(AtomicBool);
+
+fn mark_layer(surface: &WlSurface, gone: bool) {
+    with_states(surface, |states| {
+        states
+            .data_map
+            .get_or_insert_threadsafe(LayerGone::default)
+            .0
+            .store(gone, Ordering::Relaxed);
+        if !gone {
+            let mut cached = states.cached_state.get::<LayerSurfaceCachedState>();
+            cached.pending().size = Size::default();
+        }
+    });
+}
+
+fn keep_size_of_gone_layer(surface: &WlSurface) {
+    with_states(surface, |states| {
+        let gone = states.data_map.get::<LayerGone>();
+        if gone.is_some_and(|gone| gone.0.load(Ordering::Relaxed)) {
+            let mut cached = states.cached_state.get::<LayerSurfaceCachedState>();
+            cached.pending().size = (1, 1).into();
+        }
+    });
+}
+
 impl CompositorHandler for State {
     fn compositor_state(&mut self) -> &mut CompositorState {
         &mut self.compositor_state
@@ -107,6 +141,7 @@ impl CompositorHandler for State {
     /// Waits until the graphics card finished an app's picture before showing it.
     fn new_surface(&mut self, surface: &WlSurface) {
         add_pre_commit_hook::<Self, _>(surface, |state, _, surface| {
+            keep_size_of_gone_layer(surface);
             let dmabuf = with_states(surface, |states| {
                 let mut attributes = states.cached_state.get::<SurfaceAttributes>();
                 match attributes.pending().buffer.as_ref()? {
@@ -446,6 +481,7 @@ impl WlrLayerShellHandler for State {
             surface.send_close();
             return;
         };
+        mark_layer(surface.wl_surface(), false);
         let layer = LayerSurface::new(surface, namespace);
         let added = layer_map_for_output(&output).map_layer(&layer);
         if let Err(error) = added {
@@ -458,6 +494,7 @@ impl WlrLayerShellHandler for State {
     }
 
     fn layer_destroyed(&mut self, surface: WlrLayerSurface) {
+        mark_layer(surface.wl_surface(), true);
         for screen in &self.screens {
             let mut map = layer_map_for_output(&screen.output);
             let found = map
@@ -829,6 +866,15 @@ impl SessionLockHandler for State {
 
     /// The desktop disappears right away. I only confirm once that's really on the screen.
     fn lock(&mut self, confirmation: SessionLocker) {
+        // A second program could take over the lock and then simply unlock it. It only gets
+        // the job if the first one is gone. Dropping the confirmation says no.
+        let taken = |screen: &crate::state::Screen| {
+            screen.lock_surface.as_ref().is_some_and(LockSurface::alive)
+        };
+        if self.locked && (self.locker.is_some() || self.screens.iter().any(taken)) {
+            tracing::warn!("another program tried to take over the lock screen");
+            return;
+        }
         self.locked = true;
         self.locker = Some(confirmation);
         self.close_menu();

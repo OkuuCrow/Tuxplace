@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+### Milestone 5: a first hello
+
+- A short wizard greets you on the first start. It shows both eras side by side and lets you
+  pick how dragging works. `tp-ctl show wizard` brings it back.
+
+### Milestone 4: system objects
+
+- `tp-lock` locks the screen and checks your password with PAM, the login system that every
+  distro uses. If it crashes, the screen stays locked.
+- `tp-notify` shows notifications, and a small bar when you change the volume or brightness.
+- `tp-polkit` asks for a password when a program needs admin rights.
+- System Setup is complete: eras, schemes, colors, fonts, screens, sound, power, network,
+  Bluetooth, date, users and default apps.
+- There's a clock, a system monitor, a task manager, sticky notes and a help viewer.
+- `tp-wm` no longer throws out apps that hide a panel or popup. That was a bug in Smithay,
+  the library underneath, so I work around it.
+
 ### Milestone 3: panels and eras
 
 - `tp-pad` is the floating Era 3 panel. Drop objects on it, open its drawers, or drag it by

@@ -6,6 +6,7 @@ use gtk4::{gio, glib};
 use tp_common::bus::{
     ObjectModelProxyBlocking, SessionProxyBlocking, ShellProxyBlocking, WindowManagerProxyBlocking,
 };
+use tp_common::i18n::tr;
 use zbus::blocking::Connection;
 
 pub type Answer<T> = Result<T, String>;
@@ -23,7 +24,12 @@ pub fn session() -> Answer<&'static Connection> {
 pub fn system() -> Answer<&'static Connection> {
     static CONNECTION: OnceLock<Answer<Connection>> = OnceLock::new();
     CONNECTION
-        .get_or_init(|| Connection::system().map_err(|e| e.to_string()))
+        .get_or_init(|| {
+            Connection::system().map_err(|error| {
+                tracing::info!("can't reach the system bus: {error}");
+                tr("The system services aren't running on this computer.")
+            })
+        })
         .as_ref()
         .map_err(Clone::clone)
 }
@@ -31,6 +37,12 @@ pub fn system() -> Answer<&'static Connection> {
 /// The message that a person should see.
 pub fn message(error: zbus::Error) -> String {
     match error {
+        // These two mean that nobody is home at that address.
+        zbus::Error::MethodError(name, _, _)
+            if name.ends_with(".ServiceUnknown") || name.ends_with(".NameHasNoOwner") =>
+        {
+            tr("That service isn't running.")
+        }
         zbus::Error::MethodError(name, text, _) => text.unwrap_or_else(|| name.to_string()),
         zbus::Error::FDO(error) => match *error {
             zbus::fdo::Error::Failed(text) => text,

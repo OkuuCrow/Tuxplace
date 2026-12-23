@@ -59,6 +59,9 @@ pub struct Look {
     pub colors: BTreeMap<String, Color>,
     pub font: String,
     pub font_size: Option<f32>,
+    /// Colors and fonts that people added to the palettes.
+    pub palette: Vec<Color>,
+    pub fonts: Vec<String>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]

@@ -13,7 +13,7 @@ use tp_ui::gtk::{self, gio};
 use tp_ui::{dialog, icon};
 
 use crate::pane::{window_number, Kind, Pane, VIEWER};
-use crate::{folder, settings};
+use crate::{folder, settings, tools};
 
 /// Opens an object the way its class wants to be opened.
 pub fn open(id: &str, view: Option<Kind>) {
@@ -88,7 +88,7 @@ fn open_tool(object: &ObjectInfo) {
         "tp:terminal" => spawn::words(&spawn::terminal(&[]), Some(&tp_common::paths::home())),
         "tp:root-terminal" => spawn::words(&spawn::terminal(&words(&["pkexec", "/bin/sh"])), None),
         _ => {
-            dialog::complain(&tr("That one isn't built yet."));
+            tools::open(object);
             return;
         }
     };
@@ -161,6 +161,7 @@ pub fn show(what: &str) {
     match what {
         "shutdown" => shut_down(),
         "find" => find(None),
+        "wizard" => tools::wizard::open(),
         "run" => dialog::prompt(&tr("Run"), &tr("What should I run?"), "", |text| {
             let words = tp_common::desktop_entry::split_words(text);
             or_complain(spawn::words(&words, None).map_err(|e| format!("{text}: {e}")));
