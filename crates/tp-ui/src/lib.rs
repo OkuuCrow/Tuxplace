@@ -95,6 +95,13 @@ pub fn date_text(seconds: i64) -> String {
         .unwrap_or_default()
 }
 
+/// Adds a row to a list. A screen reader says the name, because rows have none by themselves.
+pub fn add_row(list: &gtk4::ListBox, child: &impl gtk4::prelude::IsA<gtk4::Widget>, name: &str) {
+    let row = gtk4::ListBoxRow::builder().child(child).build();
+    row.update_property(&[gtk4::accessible::Property::Label(name)]);
+    list.append(&row);
+}
+
 #[cfg(test)]
 mod tests {
     #[test]

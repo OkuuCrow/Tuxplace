@@ -190,7 +190,7 @@ pub fn window(object: &ObjectInfo) -> gtk::Window {
     list.add_css_class("sunken");
     for (_, title) in PAGES {
         let words = gtk::Label::builder().label(tr(title)).xalign(0.0).build();
-        list.append(&words);
+        tp_ui::add_row(&list, &words, &words.text());
     }
     let shown = scroller.clone();
     list.connect_row_selected(move |_, row| {

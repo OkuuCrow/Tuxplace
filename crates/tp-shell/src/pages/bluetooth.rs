@@ -13,7 +13,7 @@ use tp_ui::gtk::{self, glib};
 use zbus::zvariant::{ObjectPath, OwnedObjectPath, OwnedValue};
 
 use super::remote::Remote;
-use super::{act, button, line, list, live, page, switch, Pages};
+use super::{act, add_line, button, list, live, page, switch, Pages};
 
 const BLUEZ: &str = "org.bluez";
 const ADAPTER: &str = "org.bluez.Adapter1";
@@ -235,7 +235,7 @@ pub fn pages() -> Pages {
                     (_, true) => tr("paired"),
                     _ => String::new(),
                 };
-                list.append(&line(&device.icon, &device.name, &more));
+                add_line(&list, &device.icon, &device.name, &more);
             }
             content.append(&scroller);
             if state.searching {

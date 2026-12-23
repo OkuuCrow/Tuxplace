@@ -13,7 +13,7 @@ use tp_ui::gtk::prelude::*;
 use zbus::zvariant::{OwnedObjectPath, OwnedValue};
 
 use super::remote::Remote;
-use super::{act, button, choice, fact, heading, line, list, live, page, switch, Pages};
+use super::{act, add_line, button, choice, fact, heading, list, live, page, switch, Pages};
 
 fn slider(value: u32, change: impl Fn(u32) + 'static) -> gtk::Scale {
     let scale = gtk::Scale::with_range(gtk::Orientation::Horizontal, 0.0, 100.0, 1.0);
@@ -330,7 +330,7 @@ pub fn queue(object: &ObjectInfo) -> Pages {
             move |content, jobs, reload| {
                 let (scroller, list) = list();
                 for (id, size) in &jobs {
-                    list.append(&line("text-x-generic", id, size));
+                    add_line(&list, "text-x-generic", id, size);
                 }
                 content.append(&scroller);
                 if jobs.is_empty() {

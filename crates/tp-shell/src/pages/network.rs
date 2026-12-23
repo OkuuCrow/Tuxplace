@@ -14,7 +14,7 @@ use zbus::zvariant::{ObjectPath, OwnedObjectPath, OwnedValue, Value};
 
 use super::remote::Remote;
 use super::{
-    act, ask_secret, button, fact, heading, line, list, live, page, switch, Pages, Reload,
+    act, add_line, ask_secret, button, fact, heading, list, live, page, switch, Pages, Reload,
 };
 
 const NM: &str = "org.freedesktop.NetworkManager";
@@ -338,7 +338,7 @@ pub fn pages() -> Pages {
                         (_, Lock::Open) => tr("open"),
                         _ => String::new(),
                     };
-                    list.append(&line(strength_icon(point.strength), &point.name, &more));
+                    add_line(&list, strength_icon(point.strength), &point.name, &more);
                 }
                 content.append(&scroller);
                 let bar = gtk::Box::new(gtk::Orientation::Horizontal, 6);
@@ -453,7 +453,7 @@ pub fn pages() -> Pages {
                         "vpn" | "wireguard" => "network-vpn",
                         _ => "network-wired-connected",
                     };
-                    list.append(&line(icon, &entry.name, ""));
+                    add_line(&list, icon, &entry.name, "");
                 }
                 content.append(&scroller);
                 let paths: Vec<String> = all.into_iter().map(|entry| entry.path).collect();

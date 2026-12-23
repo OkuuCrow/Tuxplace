@@ -126,6 +126,7 @@ pub fn prompt(title: &str, message: &str, start: &str, then: impl Fn(&str) + 'st
         .activates_default(true)
         .width_chars(36)
         .build();
+    entry.update_property(&[gtk4::accessible::Property::Label(message)]);
     content.append(&entry);
     let field = entry.clone();
     build(

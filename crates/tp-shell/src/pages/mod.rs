@@ -193,6 +193,12 @@ fn line(icon: &str, text: &str, more: &str) -> gtk::Box {
     row
 }
 
+/// Puts such a line at the end of a list.
+fn add_line(list: &gtk::ListBox, icon: &str, text: &str, more: &str) {
+    let name = format!("{text} {more}");
+    tp_ui::add_row(list, &line(icon, text, more), name.trim_end());
+}
+
 /// A drop-down menu with values behind the labels. `picked` only runs when someone changes it.
 fn choice(
     options: Vec<(String, String)>,

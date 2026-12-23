@@ -96,7 +96,10 @@ fn drawer(drawer: &PadDrawer, look: &Look) -> gtk::Box {
         Edge::Right => (gtk::PositionType::Left, "◄"),
     };
     let column = gtk::Box::new(gtk::Orientation::Vertical, 0);
-    let tab = gtk::Button::with_label(arrow);
+    // `with_label` would make a screen reader say "black up-pointing triangle".
+    let tab = gtk::Button::builder()
+        .child(&gtk::Label::new(Some(arrow)))
+        .build();
     tab.add_css_class("drawer-tab");
     let tip = tr("Open the drawer");
     tab.set_tooltip_text(Some(&tip));

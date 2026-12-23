@@ -10,7 +10,7 @@ use tp_ui::{dialog, icon};
 use zbus::zvariant::OwnedObjectPath;
 
 use super::remote::Remote;
-use super::{act, button, choice, line, list, live, page, Pages, Reload};
+use super::{act, add_line, button, choice, list, live, page, Pages, Reload};
 
 const ACCOUNTS: &str = "org.freedesktop.Accounts";
 
@@ -105,7 +105,7 @@ pub fn users() -> Pages {
                 } else {
                     String::new()
                 };
-                list.append(&line("tp-users", &shown, &kind));
+                add_line(&list, "tp-users", &shown, &kind);
             }
             content.append(&scroller);
             let selected = {

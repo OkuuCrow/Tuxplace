@@ -365,8 +365,8 @@ fn fill_fonts(list: &gtk::ListBox) {
             &pango::FontDescription::from_string(&font),
         ));
         label.set_attributes(Some(&attributes));
+        tp_ui::add_row(list, &label, &font);
         draggable(&label, carry::FONT, font, missed_font);
-        list.append(&label);
     }
 }
 

@@ -106,7 +106,7 @@ fn open_with(object: &ObjectInfo) {
         let row = gtk::Box::new(gtk::Orientation::Horizontal, 6);
         row.append(&icon::image(&program.icon, 16));
         row.append(&gtk::Label::new(Some(&program.name)));
-        list.append(&row);
+        tp_ui::add_row(&list, &row, &program.name);
     }
     let scroller = gtk::ScrolledWindow::builder()
         .child(&list)
@@ -249,7 +249,7 @@ fn show_found(start: &str, text: &str) {
                 place.add_css_class("dim");
                 place.set_ellipsize(gtk::pango::EllipsizeMode::Start);
                 row.append(&place);
-                list.append(&row);
+                tp_ui::add_row(&list, &row, &format!("{}, {}", object.title, place.text()));
             }
             list.connect_row_activated(move |_, row| {
                 if let Some(object) = found.get(row.index() as usize) {
