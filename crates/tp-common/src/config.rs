@@ -20,7 +20,11 @@ macro_rules! choices {
 
 choices!(
     /// What happens to a window when you minimize it.
-    Minimize { Desktop, Hide, Viewer }
+    Minimize {
+        Desktop,
+        Hide,
+        Viewer
+    }
 );
 choices!(Edge {
     Bottom,
