@@ -14,9 +14,16 @@ publish = false
 
 [workspace.dependencies]
 tp-common = { path = "crates/tp-common" }
+tp-draw = { path = "crates/tp-draw" }
+tp-notebook = { path = "crates/tp-notebook" }
+tp-om = { path = "crates/tp-om" }
+tp-plugin = { path = "crates/tp-plugin" }
+tp-panel-core = { path = "crates/tp-panel-core" }
+tp-ui = { path = "crates/tp-ui" }
 
 # Everything below has to build with Rust 1.85, because that's what Debian 13 ships.
 # doc/decisions.md explains the versions that aren't the newest.
+blocking = "1"
 calloop = "0.14"
 clap = { version = "4", features = ["derive"] }
 gtk4 = { version = "0.10", features = ["v4_18"] }
@@ -26,7 +33,7 @@ image = { version = "0.25", default-features = false, features = ["png"] }
 notify = "8"
 pam-client = { version = "0.5", default-features = false }
 resvg = "0.50"
-rustix = { version = "1", features = ["fs", "process"] }
+rustix = { version = "1", features = ["fs", "process", "system"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 smithay = { version = "0.7", default-features = false, features = [
@@ -46,8 +53,10 @@ smithay = { version = "0.7", default-features = false, features = [
 tiny-skia = "0.12"
 toml = "1"
 tracing = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt"] }
 wasmi = "=0.41.3"
 xattr = "1"
+xcursor = "0.3"
 zbus = "5"
 
 [profile.release]

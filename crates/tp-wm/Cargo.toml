@@ -8,4 +8,12 @@ license.workspace = true
 publish.workspace = true
 
 [dependencies]
+clap.workspace = true
+image.workspace = true
+notify.workspace = true
+smithay.workspace = true
 tp-common.workspace = true
+tp-draw.workspace = true
+tracing.workspace = true
+xcursor.workspace = true
+zbus.workspace = true

@@ -1,0 +1,32 @@
+# Everything that makes Era 4 different from Era 3 lives in this file.
+number = 4
+name = "Era 4"
+summary = "A full-width TuxCenter bar on a deep blue woven desktop. Folders get a menu bar and a toolbar."
+panel = "tp-center"
+skin = "skin-era4"
+icon_theme = "Tuxplace"
+quick_menu = true
+
+[desktop]
+color = "#1A2A9F"
+alternate_color = "#00007F"
+tile = "weave-era4.png"
+wallpaper = "wordmark-era4.png"
+wallpaper_mode = "center"
+
+[folder]
+menu_bar = true
+toolbar = true
+status_line = true
+
+[label]
+text = "#000000"
+plate = ""
+selected_text = "#FFFFFF"
+selected_plate = "#2A3F9F"
+desktop_text = "#FFFFFF"
+
+[font]
+family = "Nimbus Sans, Liberation Sans, DejaVu Sans"
+size = 9.0
+antialias = true

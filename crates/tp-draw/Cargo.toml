@@ -1,0 +1,13 @@
+[package]
+name = "tp-draw"
+description = "Draws bevels, buttons and text without a toolkit."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+resvg.workspace = true
+tiny-skia.workspace = true
+tp-common.workspace = true

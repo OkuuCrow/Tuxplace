@@ -1,0 +1,7 @@
+name = "Sandstone"
+[colors]
+face = "#D2C6AC"
+active_title = "#8A5A2B"
+active_title_text = "#FFFFFF"
+inactive_title = "#D2C6AC"
+selection = "#8A5A2B"

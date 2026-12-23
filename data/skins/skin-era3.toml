@@ -1,0 +1,25 @@
+# Sizes are in logical pixels, so they grow with the screen's scale.
+border = 4
+title_height = 20
+button_size = 18
+buttons = ["minimize", "maximize"]
+title_align = "center"
+title_font_size = 9.0
+
+[colors]
+face = "#CCCCCC"
+light = "#FFFFFF"
+shadow = "#808080"
+dark = "#000000"
+field = "#FFFFFF"
+text = "#000000"
+disabled_text = "#808080"
+active_title = "#5FAFAF"
+active_title_text = "#000000"
+inactive_title = "#CCCCCC"
+inactive_title_text = "#606060"
+selection = "#00007F"
+selection_text = "#FFFFFF"
+help = "#FFFFCC"
+help_text = "#000000"
+notebook_tab = "#E8D8A0"

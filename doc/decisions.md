@@ -48,3 +48,40 @@ all of those libraries, it can go.
 
 **Folders from the plan show up when they have something in them.** `data/`,
 `packaging/`, `install.sh` and `xtask/artgen/` come with the milestones that fill them.
+
+## Milestones 1 and 2
+
+**There are three crates the plan doesn't list.** `tp-draw` draws bevels and text without
+any toolkit. The compositor uses it for window frames. `tp-ui` has the GTK helpers that all
+our windows share. They're separate because Cargo builds each library once with every
+feature anyone asked for, and I don't want GTK anywhere near the compositor. `tp-plugin`
+runs WebAssembly plugins, because both `tp-om` and the panels need that.
+
+**The current era is a tiny file.** `tp-session` writes it to
+`$XDG_RUNTIME_DIR/tuxplace/era`, and every program watches it along with `config.toml`.
+That way a program notices a new era even if it started before the session's D-Bus name was
+ready. The order is: that file, then `TUXPLACE_ERA`, then the settings, then Era 4.
+
+**The compositor draws its own menus.** The system menu, the window list and the Alt+Tab
+switcher all come from `tp-wm`. If the shell crashes, you can still get to your windows.
+
+**Panels ask us about windows, not Wayland.** They use our D-Bus interface.
+`tp-wm` also has the `wlr-foreign-toplevel` protocol, but that's for other people's tools.
+
+**One graphics card does all the drawing.** Screens on a second card just show the
+finished picture. It's slower than letting each card draw, but far less can go wrong.
+
+**Moving a system file makes a shadow instead.** If you drag a program out of the Programs
+folder, moving its real file would need admin rights and break the program for everyone.
+The same goes for objects that aren't files, like the shredder.
+
+**Undoing a new object shreds it.** You could've written something into it already, so I
+don't delete it for good.
+
+**Shredding uses the normal trash folder.** Other desktops and file managers see the same
+things in there. The dates in it are UTC, because local time would need another library.
+
+**A shadow's original is found by its inode.** That's the number the drive uses for a file.
+`tp-om` knows right away when it moves something itself or sees another program do it in a
+folder it's watching. Otherwise it goes looking the next time you use the shadow, and it
+stops after 50,000 files so it can't hang forever.

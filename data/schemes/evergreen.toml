@@ -1,0 +1,7 @@
+name = "Evergreen"
+[colors]
+face = "#B8C8B8"
+active_title = "#1F6B3A"
+active_title_text = "#FFFFFF"
+inactive_title = "#B8C8B8"
+selection = "#1F6B3A"

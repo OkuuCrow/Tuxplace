@@ -1,0 +1,32 @@
+# Everything that makes Era 3 different from Era 4 lives in this file.
+number = 3
+name = "Era 3"
+summary = "A floating TuxPad on a flat teal desktop. Menus come from the right mouse button."
+panel = "tp-pad"
+skin = "skin-era3"
+icon_theme = "TuxplaceEra3"
+quick_menu = false
+
+[desktop]
+color = "#00AAAA"
+alternate_color = "#7FB5A8"
+wallpaper = "wordmark-era3.png"
+wallpaper_mode = "center"
+
+[folder]
+menu_bar = false
+toolbar = false
+status_line = false
+
+[label]
+# Label text and the plate behind it. An empty plate means you can see right through.
+text = "#000000"
+plate = ""
+selected_text = "#FFFFFF"
+selected_plate = "#00007F"
+desktop_text = "#000000"
+
+[font]
+family = "Nimbus Sans, Liberation Sans, DejaVu Sans"
+size = 9.0
+antialias = false

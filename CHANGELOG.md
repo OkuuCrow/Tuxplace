@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Milestone 1: the compositor
+
+- `tp-wm` runs inside another desktop, on bare hardware, or without a screen for tests.
+- Every window gets our frame, including apps that would rather draw their own.
+- Windows can be moved, resized, minimized, maximized and closed by mouse or keyboard.
+- There's a system menu, a window list, an Alt+Tab switcher and virtual desktops.
+- X11 apps work through XWayland.
+
 ### Milestone 0: groundwork
 
 - Set up the workspace with all 13 crates. The programs are placeholders for now.

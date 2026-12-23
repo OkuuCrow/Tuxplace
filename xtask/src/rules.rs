@@ -6,8 +6,8 @@ use std::path::PathBuf;
 
 use crate::root;
 
-/// Crates that talk to C or hardware directly may use unsafe code. None do yet.
-const UNSAFE_ALLOWED: [&str; 0] = [];
+/// Crates that talk to C or hardware directly may use unsafe code.
+const UNSAFE_ALLOWED: [&str; 1] = ["tp-wm"];
 
 fn crates() -> Vec<(String, PathBuf)> {
     fs::read_dir(root().join("crates"))

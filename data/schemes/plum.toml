@@ -1,0 +1,7 @@
+name = "Plum"
+[colors]
+face = "#C8BCCC"
+active_title = "#6A2C70"
+active_title_text = "#FFFFFF"
+inactive_title = "#C8BCCC"
+selection = "#6A2C70"
