@@ -145,6 +145,10 @@ fn ask_udisks() -> zbus::Result<Vec<Drive>> {
             Some(Value::U64(size)) => *size,
             _ => 0,
         };
+        // An empty floppy drive or card reader.
+        if whole == 0 && mounted_at.is_none() {
+            continue;
+        }
         let (size, free) = mounted_at.as_deref().map_or((whole, 0), free_space);
         drives.push(Drive {
             object: path.to_string(),

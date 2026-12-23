@@ -6,6 +6,7 @@ mod ci;
 mod distro;
 mod names;
 mod rules;
+mod shots;
 
 use std::error::Error;
 use std::path::{Path, PathBuf};
@@ -41,6 +42,12 @@ enum Task {
     Check,
     /// Look for names we must not ship
     CheckNames,
+    /// Compare pictures of the desktop with the saved ones
+    ScreenshotDiff {
+        /// Save new pictures instead of comparing
+        #[arg(long)]
+        update: bool,
+    },
 }
 
 fn main() -> ExitCode {
@@ -49,6 +56,7 @@ fn main() -> ExitCode {
         Task::Ci { only } => ci::run(&Distro::pick(&only)),
         Task::Check => ci::check(),
         Task::CheckNames => names::run(),
+        Task::ScreenshotDiff { update } => shots::run(update),
     };
     match result {
         Ok(()) => ExitCode::SUCCESS,

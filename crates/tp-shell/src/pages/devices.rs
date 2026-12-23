@@ -19,6 +19,7 @@ fn slider(value: u32, change: impl Fn(u32) + 'static) -> gtk::Scale {
     let scale = gtk::Scale::with_range(gtk::Orientation::Horizontal, 0.0, 100.0, 1.0);
     scale.set_value(f64::from(value));
     scale.set_draw_value(true);
+    scale.set_value_pos(gtk::PositionType::Right);
     scale.set_digits(0);
     scale.set_width_request(200);
     let source = scale.downgrade();

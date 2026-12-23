@@ -4424,6 +4424,7 @@ name = "xtask"
 version = "0.1.0"
 dependencies = [
  "clap",
+ "image",
  "serde",
  "serde_json",
  "toml",
