@@ -1,0 +1,22 @@
+/* For Qt apps on systems without Kvantum. Use it with: qt5ct, qt6ct, or app -stylesheet */
+* { color: #000000; }
+QWidget { background: #CCCCCC; }
+*:disabled { color: #808080; }
+QPushButton, QToolButton, QComboBox::drop-down, QHeaderView::section, QTabBar::tab { background: #CCCCCC; border-style: solid; border-width: 2px; border-color: #FFFFFF #808080 #808080 #FFFFFF; padding: 3px 8px; }
+QPushButton:pressed, QPushButton:checked, QToolButton:pressed, QToolButton:checked { border-style: solid; border-width: 2px; border-color: #808080 #FFFFFF #FFFFFF #808080; }
+QPushButton:default { font-weight: bold; }
+QLineEdit, QTextEdit, QPlainTextEdit, QSpinBox, QComboBox, QAbstractItemView, QProgressBar { background: #FFFFFF; border-style: solid; border-width: 2px; border-color: #808080 #FFFFFF #FFFFFF #808080; }
+QAbstractItemView::item:selected, QMenu::item:selected, QMenuBar::item:selected { background: #00007F; color: #FFFFFF; }
+QMenu { background: #CCCCCC; border-style: solid; border-width: 2px; border-color: #FFFFFF #808080 #808080 #FFFFFF; }
+QMenu::item { padding: 3px 20px; }
+QMenu::separator { height: 1px; background: #808080; margin: 3px; }
+QProgressBar::chunk { background: #00007F; }
+QTabBar::tab:selected { font-weight: bold; }
+QTabWidget::pane, QGroupBox { border-style: solid; border-width: 2px; border-color: #FFFFFF #808080 #808080 #FFFFFF; }
+QScrollBar { background: #B1B1B1; }
+QScrollBar:vertical { width: 16px; }
+QScrollBar:horizontal { height: 16px; }
+QScrollBar::handle { background: #CCCCCC; border-style: solid; border-width: 2px; border-color: #FFFFFF #808080 #808080 #FFFFFF; min-height: 24px; min-width: 24px; }
+QToolTip { background: #FFFFCC; color: #000000; border: 1px solid #000000; }
+QCheckBox::indicator, QRadioButton::indicator { background: #FFFFFF; border-style: solid; border-width: 2px; border-color: #808080 #FFFFFF #FFFFFF #808080; width: 11px; height: 11px; }
+QCheckBox::indicator:checked, QRadioButton::indicator:checked { background: #00007F; }

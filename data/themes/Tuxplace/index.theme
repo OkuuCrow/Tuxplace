@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Tuxplace
+Comment=Gray boxes with hard edges
+
+[X-GNOME-Metatheme]
+GtkTheme=Tuxplace
+IconTheme=Tuxplace
+CursorTheme=Tuxplace

@@ -1,0 +1,13 @@
+[package]
+name = "artgen"
+description = "Draws every icon, cursor and wallpaper, and makes every sound."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+hound.workspace = true
+tiny-skia.workspace = true
+tp-common.workspace = true
