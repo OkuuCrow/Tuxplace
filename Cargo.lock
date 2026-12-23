@@ -3526,6 +3526,7 @@ dependencies = [
  "image",
  "notify",
  "smithay",
+ "smithay-client-toolkit 0.20.0",
  "tp-common",
  "tp-draw",
  "tracing",

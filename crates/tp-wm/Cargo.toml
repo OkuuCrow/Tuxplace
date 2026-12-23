@@ -17,3 +17,6 @@ tp-draw.workspace = true
 tracing.workspace = true
 xcursor.workspace = true
 zbus.workspace = true
+
+[dev-dependencies]
+smithay-client-toolkit.workspace = true

@@ -2,6 +2,7 @@
 
 use std::os::fd::OwnedFd;
 use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::Mutex;
 
 use smithay::backend::allocator::dmabuf::Dmabuf;
 use smithay::backend::input::TabletToolDescriptor;
@@ -16,6 +17,11 @@ use smithay::input::pointer::{CursorImageStatus, CursorImageSurfaceData, Focus, 
 use smithay::input::{Seat, SeatHandler, SeatState};
 use smithay::output::Output;
 use smithay::reexports::calloop::Interest;
+use smithay::reexports::wayland_protocols::ext::session_lock::v1::server::ext_session_lock_manager_v1::{
+    self, ExtSessionLockManagerV1,
+};
+use smithay::reexports::wayland_protocols::ext::session_lock::v1::server::ext_session_lock_surface_v1::ExtSessionLockSurfaceV1;
+use smithay::reexports::wayland_protocols::ext::session_lock::v1::server::ext_session_lock_v1::ExtSessionLockV1;
 use smithay::reexports::wayland_protocols::xdg::decoration::zv1::server::zxdg_toplevel_decoration_v1::Mode as DecorationMode;
 use smithay::reexports::wayland_protocols::xdg::shell::server::xdg_toplevel::ResizeEdge;
 use smithay::reexports::wayland_server::protocol::wl_buffer::WlBuffer;
@@ -23,7 +29,7 @@ use smithay::reexports::wayland_server::protocol::wl_data_source::WlDataSource;
 use smithay::reexports::wayland_server::protocol::wl_output::WlOutput;
 use smithay::reexports::wayland_server::protocol::wl_seat::WlSeat;
 use smithay::reexports::wayland_server::protocol::wl_surface::WlSurface;
-use smithay::reexports::wayland_server::{Client, Resource};
+use smithay::reexports::wayland_server::{Client, DataInit, Dispatch, DisplayHandle, Resource};
 use smithay::utils::{Logical, Point, Rectangle, Serial, Size};
 use smithay::wayland::buffer::BufferHandler;
 use smithay::wayland::compositor::{
@@ -55,6 +61,7 @@ use smithay::wayland::selection::primary_selection::{
 use smithay::wayland::selection::wlr_data_control::{DataControlHandler, DataControlState};
 use smithay::wayland::selection::{SelectionHandler, SelectionSource, SelectionTarget};
 use smithay::wayland::session_lock::{
+    ExtLockSurfaceUserData, SessionLockManagerGlobalData, SessionLockState,
     LockSurface, SessionLockHandler, SessionLockManagerState, SessionLocker,
 };
 use smithay::wayland::shell::kde::decoration::{KdeDecorationHandler, KdeDecorationState};
@@ -121,6 +128,35 @@ fn keep_size_of_gone_layer(surface: &WlSurface) {
             cached.pending().size = (1, 1).into();
         }
     });
+}
+
+/// Whether a layer is on the screen. After hiding it, an app has to ask for its size again,
+/// and Smithay 0.7 leaves the answer to us.
+#[derive(Clone, Copy, Default, PartialEq)]
+enum LayerLife {
+    #[default]
+    New,
+    Shown,
+    Hidden,
+}
+
+/// Says if this commit is the one that asks for a size after hiding.
+fn layer_asks_again(surface: &WlSurface) -> bool {
+    let has_content =
+        with_renderer_surface_state(surface, |state| state.buffer().is_some()).unwrap_or(false);
+    with_states(surface, |states| {
+        let life = states
+            .data_map
+            .get_or_insert_threadsafe(Mutex::<LayerLife>::default);
+        let mut life = life.lock().unwrap_or_else(|e| e.into_inner());
+        let before = *life;
+        *life = match (before, has_content) {
+            (_, true) => LayerLife::Shown,
+            (LayerLife::Shown, false) => LayerLife::Hidden,
+            (_, false) => LayerLife::New,
+        };
+        before == LayerLife::Hidden && !has_content
+    })
 }
 
 impl CompositorHandler for State {
@@ -252,7 +288,7 @@ impl State {
                     .get::<LayerSurfaceData>()
                     .is_some_and(|data| data.lock().unwrap().initial_configure_sent)
             });
-            if !sent {
+            if layer_asks_again(root) || !sent {
                 layer.layer_surface().send_configure();
             }
         }
@@ -859,6 +895,24 @@ impl ForeignToplevelListHandler for State {
     }
 }
 
+/// Smithay doesn't say who wants to lock the screen, so I write that down on the way.
+impl Dispatch<ExtSessionLockManagerV1, ()> for State {
+    fn request(
+        state: &mut Self,
+        client: &Client,
+        manager: &ExtSessionLockManagerV1,
+        request: ext_session_lock_manager_v1::Request,
+        data: &(),
+        dh: &DisplayHandle,
+        init: &mut DataInit<'_, Self>,
+    ) {
+        state.lock_asker = Some(client.clone());
+        <SessionLockManagerState as Dispatch<ExtSessionLockManagerV1, (), Self>>::request(
+            state, client, manager, request, data, dh, init,
+        );
+    }
+}
+
 impl SessionLockHandler for State {
     fn lock_state(&mut self) -> &mut SessionLockManagerState {
         &mut self.session_lock_state
@@ -868,13 +922,12 @@ impl SessionLockHandler for State {
     fn lock(&mut self, confirmation: SessionLocker) {
         // A second program could take over the lock and then simply unlock it. It only gets
         // the job if the first one is gone. Dropping the confirmation says no.
-        let taken = |screen: &crate::state::Screen| {
-            screen.lock_surface.as_ref().is_some_and(LockSurface::alive)
-        };
-        if self.locked && (self.locker.is_some() || self.screens.iter().any(taken)) {
+        let holds = |client: &Client| client.get_credentials(&self.dh).is_ok();
+        if self.locked && self.lock_holder.as_ref().is_some_and(holds) {
             tracing::warn!("another program tried to take over the lock screen");
             return;
         }
+        self.lock_holder = self.lock_asker.take();
         self.locked = true;
         self.locker = Some(confirmation);
         self.close_menu();
@@ -889,6 +942,7 @@ impl SessionLockHandler for State {
     fn unlock(&mut self) {
         self.locked = false;
         self.locker = None;
+        self.lock_holder = None;
         for screen in &mut self.screens {
             screen.lock_surface = None;
         }
@@ -942,6 +996,14 @@ smithay::delegate_pointer_gestures!(State);
 smithay::delegate_keyboard_shortcuts_inhibit!(State);
 smithay::delegate_idle_inhibit!(State);
 smithay::delegate_idle_notify!(State);
-smithay::delegate_session_lock!(State);
+smithay::reexports::wayland_server::delegate_global_dispatch!(State: [
+    ExtSessionLockManagerV1: SessionLockManagerGlobalData
+] => SessionLockManagerState);
+smithay::reexports::wayland_server::delegate_dispatch!(State: [
+    ExtSessionLockV1: SessionLockState
+] => SessionLockManagerState);
+smithay::reexports::wayland_server::delegate_dispatch!(State: [
+    ExtSessionLockSurfaceV1: ExtLockSurfaceUserData
+] => SessionLockManagerState);
 smithay::delegate_foreign_toplevel_list!(State);
 smithay::delegate_xwayland_shell!(State);

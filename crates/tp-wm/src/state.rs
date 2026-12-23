@@ -16,7 +16,7 @@ use smithay::reexports::calloop::{Interest, LoopHandle, LoopSignal, Mode, PostAc
 use smithay::reexports::wayland_protocols_misc::server_decoration::server::org_kde_kwin_server_decoration_manager::Mode as KdeMode;
 use smithay::reexports::wayland_server::backend::{ClientData, ClientId, DisconnectReason, GlobalId};
 use smithay::reexports::wayland_server::protocol::wl_surface::WlSurface;
-use smithay::reexports::wayland_server::{Display, DisplayHandle};
+use smithay::reexports::wayland_server::{Client, Display, DisplayHandle};
 use smithay::utils::{Clock, IsAlive, Logical, Monotonic, Physical, Point, Rectangle, Size};
 use smithay::wayland::compositor::{CompositorClientState, CompositorState};
 use smithay::wayland::cursor_shape::CursorShapeManagerState;
@@ -168,6 +168,9 @@ pub struct State {
 
     pub locked: bool,
     pub locker: Option<SessionLocker>,
+    /// The program that wants to lock the screen, and the one that did.
+    pub lock_asker: Option<Client>,
+    pub lock_holder: Option<Client>,
     pub inhibitors: Vec<WlSurface>,
     pub last_input: Instant,
     pub idle_lock_sent: bool,
@@ -303,6 +306,8 @@ impl State {
             touches: 0,
             locked: false,
             locker: None,
+            lock_asker: None,
+            lock_holder: None,
             inhibitors: Vec::new(),
             last_input: Instant::now(),
             idle_lock_sent: false,
