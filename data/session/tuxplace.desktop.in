@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Tuxplace
+Comment=A desktop where everything is an object
+Exec=@bindir@/tp-session
+TryExec=@bindir@/tp-session
+Type=Application
+DesktopNames=Tuxplace;wlroots;

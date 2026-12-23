@@ -1,0 +1,26 @@
+#!/usr/bin/make -f
+# The crates come along in the "vendor" folder, so the build never needs the internet.
+export DH_VERBOSE = 1
+export CARGO_HOME = $(CURDIR)/cargo
+export CARGO_TARGET_DIR = $(CURDIR)/target
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	mkdir -p $(CARGO_HOME)
+	if [ -f vendor/cargo-config.toml ]; then cp vendor/cargo-config.toml $(CARGO_HOME)/config.toml; fi
+
+override_dh_auto_build:
+	cargo build --release --locked
+
+override_dh_auto_test:
+ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
+	cargo test --release --locked
+endif
+
+override_dh_auto_install:
+	target/release/xtask install --no-build --prefix /usr --destdir $(CURDIR)/debian/tuxplace
+
+override_dh_auto_clean:
+	rm -rf cargo target

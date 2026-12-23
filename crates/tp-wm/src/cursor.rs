@@ -108,7 +108,7 @@ impl Cursors {
     pub fn new(large: bool) -> Self {
         let name = env::var("XCURSOR_THEME").unwrap_or_else(|_| "Tuxplace".into());
         // The parser looks for themes here. This helps when running from the source folder.
-        let ours = paths::shared_dir().join("cursors");
+        let ours = paths::icons_dir();
         if ours.is_dir() && env::var_os("XCURSOR_PATH").is_none() {
             let dirs = paths::xdg_data_dirs();
             let all = [ours, paths::home().join(".icons")]

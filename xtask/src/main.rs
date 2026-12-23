@@ -4,7 +4,9 @@
 mod audit;
 mod ci;
 mod distro;
+mod install;
 mod names;
+mod package;
 mod rules;
 mod shots;
 
@@ -42,6 +44,14 @@ enum Task {
     Check,
     /// Look for names we must not ship
     CheckNames,
+    /// Install the desktop on this computer, or take it out again
+    Install(install::Options),
+    /// Make a package for each distro
+    Package {
+        /// Only make packages for these distros
+        #[arg(long, value_enum)]
+        only: Vec<Distro>,
+    },
     /// Compare pictures of the desktop with the saved ones
     ScreenshotDiff {
         /// Save new pictures instead of comparing
@@ -56,6 +66,8 @@ fn main() -> ExitCode {
         Task::Ci { only } => ci::run(&Distro::pick(&only)),
         Task::Check => ci::check(),
         Task::CheckNames => names::run(),
+        Task::Install(options) => install::run(&options),
+        Task::Package { only } => package::run(&Distro::pick(&only)),
         Task::ScreenshotDiff { update } => shots::run(update),
     };
     match result {

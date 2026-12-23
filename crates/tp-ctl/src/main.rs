@@ -47,7 +47,7 @@ enum Action {
     Open { id: String },
     /// Open an object's settings notebook
     Settings { id: String },
-    /// Show a dialog: find, run or shutdown
+    /// Show a dialog: find, run, shutdown or wizard
     Show { what: String },
     /// List what's in a folder object
     List { folder: String },

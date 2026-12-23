@@ -54,9 +54,9 @@ pub fn prepare() {
     ] {
         env::set_var(name, value);
     }
-    // When Tuxplace runs from its source folder, nobody else knows where our icons are.
-    let icons = paths::shared_dir().join("icons");
-    if !icons.starts_with("/usr") {
+    // Apps only look for pointers in a few places, and /usr/local isn't one of them.
+    let icons = paths::icons_dir();
+    if !icons.starts_with("/usr/share") {
         let icons = icons.to_string_lossy();
         env::set_var(
             "XCURSOR_PATH",

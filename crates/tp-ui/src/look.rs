@@ -212,7 +212,7 @@ pub(crate) fn install() {
             gtk4::STYLE_PROVIDER_PRIORITY_USER + 1,
         );
         let icons = gtk4::IconTheme::for_display(&display);
-        icons.add_search_path(paths::shared_dir().join("icons"));
+        icons.add_search_path(paths::icons_dir());
     }
     let watcher = watch()
         .inspect_err(|error| tracing::warn!("the look won't update by itself: {error}"))

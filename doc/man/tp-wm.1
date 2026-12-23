@@ -1,0 +1,41 @@
+.TH TP\-WM 1 2026-12-23 "Tuxplace 0.1.0" "Tuxplace"
+.SH NAME
+tp\-wm \- the compositor of the Tuxplace desktop
+.SH SYNOPSIS
+.B tp-wm
+.RI [ options ]
+.RB [ \-\-
+.IR command ]
+.SH DESCRIPTION
+Puts every window on the screen, draws the frames around them and handles the mouse and the
+keyboard. Normally
+.BR tp-session (1)
+starts it.
+.SH OPTIONS
+.TP
+.BI \-\-backend " auto|winit|kms|headless"
+Where to draw:
+.B kms
+is straight on the graphics card,
+.B winit
+is a window inside another desktop, and
+.B headless
+has no screen at all. The usual choice is
+.BR auto .
+.TP
+.BI \-\-size " WIDTHxHEIGHT"
+The screen size for the headless backend. Repeat it for more screens.
+.TP
+.BI \-\-scale " NUMBER"
+The scale for the headless backend.
+.TP
+.B \-\-no\-xwayland
+Don't start XWayland, so X11 apps won't work.
+.PP
+If there is a
+.IR command ,
+it runs once the desktop is up, and the compositor quits when it ends.
+.SH SEE ALSO
+.BR tp-session (1),
+.BR tp-ctl (1),
+.BR tp-era (1)

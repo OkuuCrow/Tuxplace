@@ -1,0 +1,26 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Tuxplace
+
+Files: *
+Copyright: 2026 Tuxplace contributors
+License: GPL-3.0-or-later
+
+Files: data/icons/* data/wallpapers/* data/themes/*
+Copyright: 2026 Tuxplace contributors
+License: CC-BY-SA-4.0
+
+Files: data/sounds/*
+Copyright: 2026 Tuxplace contributors
+License: CC0-1.0
+
+License: GPL-3.0-or-later
+ On Debian systems, the full text of this license is in
+ /usr/share/common-licenses/GPL-3.
+
+License: CC-BY-SA-4.0
+ The full text is at https://creativecommons.org/licenses/by-sa/4.0/legalcode and in
+ the LICENSES folder of the source.
+
+License: CC0-1.0
+ On Debian systems, the full text of this license is in
+ /usr/share/common-licenses/CC0-1.0.

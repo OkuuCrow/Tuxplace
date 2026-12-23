@@ -1,0 +1,68 @@
+.TH TP\-CTL 1 2026-12-23 "Tuxplace 0.1.0" "Tuxplace"
+.SH NAME
+tp\-ctl \- controls the Tuxplace desktop
+.SH SYNOPSIS
+.B tp-ctl
+.I command
+.RI [ arguments ]
+.SH DESCRIPTION
+Lets scripts and terminals do what the desktop can do.
+.PP
+Objects have an ID. For files it is the path, and for system objects it is a name like
+.B tp:drives
+or
+.BR tp:setting/network .
+.SH COMMANDS
+.TP
+.BI get " \fR[\fPkey\fR]\fP"
+Shows a setting, or all of them.
+.TP
+.BI set " key value"
+Changes a setting, like
+.BR "set windows.desktops 6" .
+.TP
+.BI open " object"
+Opens an object.
+.TP
+.BI settings " object"
+Opens an object's settings notebook.
+.TP
+.BI show " find|run|shutdown|wizard"
+Shows a dialog.
+.TP
+.BI list " folder"
+Lists what's in a folder.
+.TP
+.BI shred " files"
+Puts files into the shredder.
+.TP
+.B undo
+Undoes the last change to an object.
+.TP
+.B windows
+Lists the open windows.
+.TP
+.B lock
+Locks the screen.
+.TP
+.B logout
+Logs out.
+.TP
+.BI power " poweroff|reboot|suspend|hibernate"
+Turns the computer off, and so on.
+.TP
+.BI volume " up|down|mute"
+Changes the volume.
+.TP
+.BI brightness " up|down"
+Changes the screen's brightness.
+.TP
+.BI screenshot " \fR[\fPfile\fR]\fP"
+Saves a picture of the screen.
+.TP
+.B doctor
+Checks that everything Tuxplace needs is there, and says what to install if it isn't.
+.SH SEE ALSO
+.BR tp-session (1),
+.BR tp-ctl (1),
+.BR tp-era (1)

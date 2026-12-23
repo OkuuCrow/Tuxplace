@@ -1,0 +1,63 @@
+# Maintainer: Tuxplace contributors
+pkgname=tuxplace
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="A desktop where everything is an object, with chunky gray windows"
+arch=(x86_64 aarch64)
+url="https://github.com/OkuuCrow/Tuxplace"
+license=(GPL-3.0-or-later CC-BY-SA-4.0 CC0-1.0)
+depends=(
+  adwaita-icon-theme dbus fontconfig glib2 gsettings-desktop-schemas gsfonts
+  gtk4 gtk4-layer-shell libdrm libglvnd libinput libxkbcommon mesa pam pixman
+  polkit seatd systemd-libs wayland xdg-utils
+)
+makedepends=(cargo clang pkgconf)
+optdepends=(
+  'xorg-xwayland: X11 apps'
+  'foot: the terminal'
+  'wireplumber: change the volume'
+  'pipewire-pulse: sound'
+  'networkmanager: change networks'
+  'upower: show the battery'
+  'udisks2: mount USB sticks'
+  'accountsservice: manage users'
+  'bluez: Bluetooth'
+  'cups: printers'
+  'xdg-desktop-portal-gtk: file pickers for sandboxed apps'
+  'xdg-desktop-portal-wlr: share the screen'
+  'kvantum: matching Qt 6 apps'
+  'kvantum-qt5: matching Qt 5 apps'
+  'xdg-user-dirs: folders like Music and Pictures'
+  'ttf-liberation: fallback font'
+)
+backup=(etc/pam.d/tuxplace)
+source=("$pkgname-$pkgver.tar.gz" "$pkgname-$pkgver-vendor.tar.xz")
+# These get filled in for a release. `cargo xtask package` makes both files.
+sha256sums=(SKIP SKIP)
+options=(!lto !debug)
+
+prepare() {
+  mv vendor "$pkgname-$pkgver/"
+  cd "$pkgname-$pkgver"
+  mkdir -p cargo
+  cp vendor/cargo-config.toml cargo/config.toml
+}
+
+build() {
+  cd "$pkgname-$pkgver"
+  export CARGO_HOME="$PWD/cargo" CARGO_TARGET_DIR="$PWD/target"
+  cargo build --release --locked
+}
+
+check() {
+  cd "$pkgname-$pkgver"
+  export CARGO_HOME="$PWD/cargo" CARGO_TARGET_DIR="$PWD/target"
+  cargo test --release --locked
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  CARGO_TARGET_DIR="$PWD/target" target/release/xtask install --no-build --prefix /usr --destdir "$pkgdir"
+  install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSES/*
+  install -Dm644 -t "$pkgdir/usr/share/doc/$pkgname" README.md CHANGELOG.md
+}

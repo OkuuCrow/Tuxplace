@@ -1,0 +1,37 @@
+# Maintainer: Tuxplace contributors
+# Builds the newest commit. It downloads the crates itself.
+pkgname=tuxplace-git
+pkgver=0.1.0.r0.g0000000
+pkgrel=1
+pkgdesc="A desktop where everything is an object, with chunky gray windows (newest commit)"
+arch=(x86_64 aarch64)
+url="https://github.com/OkuuCrow/Tuxplace"
+license=(GPL-3.0-or-later CC-BY-SA-4.0 CC0-1.0)
+depends=(
+  adwaita-icon-theme dbus fontconfig glib2 gsettings-desktop-schemas gsfonts
+  gtk4 gtk4-layer-shell libdrm libglvnd libinput libxkbcommon mesa pam pixman
+  polkit seatd systemd-libs wayland xdg-utils
+)
+makedepends=(cargo clang git pkgconf)
+provides=(tuxplace)
+conflicts=(tuxplace)
+backup=(etc/pam.d/tuxplace)
+source=("tuxplace::git+$url.git")
+sha256sums=(SKIP)
+options=(!lto !debug)
+
+pkgver() {
+  cd tuxplace
+  printf '0.1.0.r%s.g%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+build() {
+  cd tuxplace
+  CARGO_TARGET_DIR="$PWD/target" cargo build --release --locked
+}
+
+package() {
+  cd tuxplace
+  CARGO_TARGET_DIR="$PWD/target" target/release/xtask install --no-build --prefix /usr --destdir "$pkgdir"
+  install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSES/*
+}

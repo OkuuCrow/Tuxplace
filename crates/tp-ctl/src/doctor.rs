@@ -60,7 +60,12 @@ pub fn run() -> Result<(), String> {
     let data = paths::shared_dir();
     needs(
         data.join("eras/era4.toml").is_file(),
-        &format!("Tuxplace's files are in {}", data.display()),
+        &format!(
+            "Tuxplace's files are in {}",
+            data.canonicalize()
+                .unwrap_or_else(|_| data.clone())
+                .display()
+        ),
         "Install the package again, or set TUXPLACE_DATA_DIR.",
     );
     for program in [
@@ -91,7 +96,7 @@ pub fn run() -> Result<(), String> {
         "The kernel needs a driver for it. A VM needs virtio-gpu.",
     );
     needs(
-        ["/etc/pam.d", "/usr/lib/pam.d"]
+        ["/etc/pam.d", "/usr/etc/pam.d", "/usr/lib/pam.d"]
             .iter()
             .any(|dir| Path::new(dir).join("tuxplace").is_file()),
         "Lockup can check passwords",

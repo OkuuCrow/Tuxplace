@@ -77,6 +77,16 @@ pub fn shared_dir() -> PathBuf {
     PathBuf::from("/usr/share/tuxplace")
 }
 
+/// The folder with our icon themes. Installed ones share a folder with everyone else's.
+pub fn icons_dir() -> PathBuf {
+    let shared = shared_dir();
+    let own = shared.join("icons");
+    match shared.parent() {
+        Some(share) if !own.is_dir() => share.join("icons"),
+        _ => own,
+    }
+}
+
 /// The desktop folder. People can move it with xdg-user-dirs, so I check that file first.
 pub fn desktop_dir() -> PathBuf {
     user_dir("DESKTOP", "Desktop")

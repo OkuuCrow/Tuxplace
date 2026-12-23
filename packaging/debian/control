@@ -1,0 +1,65 @@
+Source: tuxplace
+Section: x11
+Priority: optional
+Maintainer: Tuxplace contributors <tuxplace@localhost>
+Build-Depends: debhelper-compat (= 13),
+ cargo (>= 1.85),
+ rustc (>= 1.85),
+ libclang-dev,
+ libdbus-1-dev,
+ libdrm-dev,
+ libegl-dev,
+ libgbm-dev,
+ libgtk-4-dev (>= 4.18),
+ libgtk4-layer-shell-dev,
+ libinput-dev,
+ libpam0g-dev,
+ libpixman-1-dev,
+ libseat-dev,
+ libudev-dev,
+ libwayland-dev,
+ libxkbcommon-dev,
+ pkgconf
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+
+Package: tuxplace
+Architecture: linux-any
+Depends: ${shlibs:Depends}, ${misc:Depends},
+ adwaita-icon-theme,
+ dbus-user-session | dbus-x11,
+ fontconfig,
+ fonts-urw-base35 | fonts-liberation,
+ gsettings-desktop-schemas,
+ libegl1,
+ libgles2,
+ libglib2.0-bin,
+ libpam-systemd | libpam-elogind,
+ polkitd,
+ xdg-utils
+Recommends: accountsservice,
+ bluez,
+ cups-client,
+ foot | x-terminal-emulator,
+ fonts-dejavu-core,
+ fonts-liberation,
+ network-manager,
+ pipewire-pulse,
+ pkexec,
+ qt5-style-kvantum,
+ qt6-style-kvantum,
+ udisks2,
+ upower,
+ wireplumber,
+ wpasupplicant,
+ xdg-desktop-portal-gtk,
+ xdg-desktop-portal-wlr,
+ xdg-user-dirs,
+ xwayland
+Suggests: cups, network-manager-gnome, xfonts-terminus
+Description: desktop where everything is an object
+ Tuxplace is a complete desktop for Wayland with chunky gray windows, crisp little
+ icons and no animations. Folders, printers, the clock and even the shredder are
+ objects that you can drag around, and each one has a settings notebook.
+ .
+ It comes with two looks, and you can switch between them while your apps stay open.

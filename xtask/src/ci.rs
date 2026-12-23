@@ -34,7 +34,7 @@ pub fn check() -> Result<()> {
     crate::names::run()
 }
 
-fn run_all(distros: &[Distro], job: impl Fn(Distro) -> Result<()> + Sync) -> Result<()> {
+pub fn run_all(distros: &[Distro], job: impl Fn(Distro) -> Result<()> + Sync) -> Result<()> {
     let failed: Vec<_> = thread::scope(|scope| {
         let jobs: Vec<_> = distros
             .iter()
@@ -75,6 +75,20 @@ pub fn run(distros: &[Distro]) -> Result<()> {
     run_all(distros, |distro| one(&engine, distro, &jobs))
 }
 
+/// Builds the container image with every library in it, and returns its name.
+pub fn image(engine: &str, distro: Distro, log: &File) -> Result<String> {
+    let tag = format!("tuxplace-ci:{}", distro.name());
+    let mut build = Command::new(engine);
+    build
+        .args(["build", "--tag", &tag, "--file", distro.containerfile()])
+        .args(["--build-arg", &format!("BASE={}", distro.image()), "ci"])
+        .current_dir(root())
+        .stdout(log.try_clone()?)
+        .stderr(log.try_clone()?);
+    crate::run(&mut build)?;
+    Ok(tag)
+}
+
 fn one(engine: &str, distro: Distro, jobs: &str) -> Result<()> {
     let root = root();
     let folder = root.join("target/ci").join(distro.name());
@@ -85,15 +99,7 @@ fn one(engine: &str, distro: Distro, jobs: &str) -> Result<()> {
     let log = File::create(&log_path)?;
     let see_log = |e| format!("{e}\n    the full log is in {}", log_path.display());
 
-    let tag = format!("tuxplace-ci:{}", distro.name());
-    let mut build = Command::new(engine);
-    build
-        .args(["build", "--tag", &tag, "--file", distro.containerfile()])
-        .args(["--build-arg", &format!("BASE={}", distro.image()), "ci"])
-        .current_dir(&root)
-        .stdout(log.try_clone()?)
-        .stderr(log.try_clone()?);
-    crate::run(&mut build).map_err(see_log)?;
+    let tag = image(engine, distro, &log).map_err(see_log)?;
 
     // Rootless podman already maps root to the normal user. Docker needs to be told.
     let owner = fs::metadata(&root)?;
