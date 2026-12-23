@@ -4,7 +4,7 @@ use std::time::Duration;
 
 use smithay::backend::allocator::Fourcc;
 use smithay::backend::renderer::damage::OutputDamageTracker;
-use smithay::backend::renderer::element::memory::MemoryRenderBufferRenderElement;
+use smithay::backend::renderer::element::memory::{MemoryRenderBuffer, MemoryRenderBufferRenderElement};
 use smithay::backend::renderer::element::surface::{
     render_elements_from_surface_tree, WaylandSurfaceRenderElement,
 };
@@ -89,6 +89,35 @@ impl View {
     }
 }
 
+/// Puts one of our own drawings on the screen. They're already as big as the scale needs, so
+/// every pixel has to land on exactly one pixel. Without telling Smithay how much of the
+/// drawing to use, it would only show the corner.
+fn drawing<R>(
+    renderer: &mut R,
+    spot: Point<i32, Physical>,
+    picture: &MemoryRenderBuffer,
+    size: Size<i32, Logical>,
+    scale: f64,
+) -> Option<Part<R>>
+where
+    R: Renderer + ImportAll + ImportMem,
+    R::TextureId: Texture + Clone + Send + 'static,
+{
+    let pixels = |n: i32| (f64::from(n) * scale).round();
+    let made = MemoryRenderBufferRenderElement::from_buffer(
+        renderer,
+        spot.to_f64(),
+        picture,
+        None,
+        Some(Rectangle::from_size(
+            (pixels(size.w), pixels(size.h)).into(),
+        )),
+        Some(size),
+        Kind::Unspecified,
+    );
+    made.ok().map(Part::from)
+}
+
 impl State {
     /// Everything on one screen, with the top things first.
     pub fn scene<R>(&mut self, renderer: &mut R, index: usize, with_pointer: bool) -> Vec<Part<R>>
@@ -125,16 +154,13 @@ impl State {
             return parts;
         }
         if let Some((spot, picture)) = menu {
-            let made = MemoryRenderBufferRenderElement::from_buffer(
+            parts.extend(drawing(
                 renderer,
-                place(spot.loc).to_f64(),
+                place(spot.loc),
                 &picture,
-                None,
-                None,
-                Some(spot.size),
-                Kind::Unspecified,
-            );
-            parts.extend(made.ok().map(Part::from));
+                spot.size,
+                factor,
+            ));
         }
         let covered = self.is_covered(screen);
         let add_layer = |renderer: &mut R, parts: &mut Vec<Part<R>>, which: Layer| {
@@ -164,16 +190,8 @@ impl State {
             if win.has_frame() {
                 let corner = crate::frame::outer(&self.skin, win.inside()).loc;
                 for (offset, size, picture) in &win.frame.strips {
-                    let made = MemoryRenderBufferRenderElement::from_buffer(
-                        renderer,
-                        place(corner + *offset).to_f64(),
-                        picture,
-                        None,
-                        None,
-                        Some(*size),
-                        Kind::Unspecified,
-                    );
-                    parts.extend(made.ok().map(Part::from));
+                    let spot = place(corner + *offset);
+                    parts.extend(drawing(renderer, spot, picture, *size, factor));
                 }
             }
         }
@@ -221,7 +239,7 @@ impl State {
                     .to_f64(),
                 &picture.buffer,
                 None,
-                None,
+                Some(Rectangle::from_size(Size::from(picture.size)).to_f64()),
                 Some((shrink(picture.size.0), shrink(picture.size.1)).into()),
                 Kind::Cursor,
             );

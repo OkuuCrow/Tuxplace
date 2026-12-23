@@ -106,7 +106,7 @@ pub fn handle(pane: &Rc<Pane>, widget: &impl IsA<gtk::Widget>, object: &ObjectIn
     let (weak, id) = (weak, object.id.clone());
     carry::catch(
         widget,
-        &[carry::OBJECTS, carry::COLOR, carry::FONT],
+        &[carry::OBJECTS, carry::COLOR, carry::FONT, carry::SCHEME],
         move |cargo, _, _| {
             if let Some(pane) = weak.upgrade() {
                 pane.dropped_on(&id, cargo);
@@ -123,7 +123,7 @@ pub fn handle_in_list(pane: &Rc<Pane>, widget: &gtk::Box, object: &ObjectInfo) {
     let id = object.id.clone();
     carry::catch(
         widget,
-        &[carry::OBJECTS, carry::COLOR, carry::FONT],
+        &[carry::OBJECTS, carry::COLOR, carry::FONT, carry::SCHEME],
         move |cargo, _, _| {
             if let Some(pane) = weak.upgrade() {
                 pane.dropped_on(&id, cargo);

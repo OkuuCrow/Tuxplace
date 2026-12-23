@@ -62,6 +62,7 @@ pub struct Look {
     pub maximized: bool,
     pub pressed: Option<TitleButton>,
     pub title_color: Option<Color>,
+    pub title_font: Option<String>,
     pub scale: f64,
 }
 
@@ -232,6 +233,22 @@ fn draw_border(canvas: &mut Canvas, start: (i32, i32), size: (i32, i32), skin: &
     );
 }
 
+/// Splits "DejaVu Serif Bold 10" into the family and the size. Titles are always bold, so I
+/// don't need the words for the style.
+fn split_font(font: &str) -> (Option<&str>, Option<f32>) {
+    let (mut family, size) = match font.rsplit_once(' ') {
+        Some((family, size)) if size.parse::<f32>().is_ok() => (family, size.parse().ok()),
+        _ => (font, None),
+    };
+    while let Some((rest, "Bold" | "Italic" | "Oblique" | "Regular" | "Medium")) =
+        family.rsplit_once(' ')
+    {
+        family = rest;
+    }
+    let family = family.trim_end_matches(',');
+    ((!family.is_empty()).then_some(family), size)
+}
+
 fn draw_title(canvas: &mut Canvas, look: &Look, skin: &Skin, fonts: &mut Fonts) {
     let colors = &skin.colors;
     let border = skin.border as f32;
@@ -252,18 +269,22 @@ fn draw_title(canvas: &mut Canvas, look: &Look, skin: &Skin, fonts: &mut Fonts) 
         .first()
         .map_or(look.size.w as f32 - border, |button| button.1 as f32);
     let start = border + height + 4.0;
+    let (family, size) = match &look.title_font {
+        Some(font) => split_font(font),
+        None => (None, None),
+    };
+    // A huge font would only show the middle of its letters.
+    let most = (height * 0.6).max(skin.title_font_size);
     let style = TextStyle {
-        size: skin.title_font_size,
+        size: size.map_or(skin.title_font_size, |size| size.clamp(6.0, most)),
         color: text,
         bold: true,
         center: skin.title_align == Align::Center,
     };
-    canvas.text(
-        [start, border, end - start - 4.0, height - 1.0],
-        &look.title,
-        &style,
-        fonts,
-    );
+    let area = [start, border, end - start - 4.0, height - 1.0];
+    fonts.with_family(family, |fonts| {
+        canvas.text(area, &look.title, &style, fonts);
+    });
     let size = skin.button_size as f32;
     for (button, x, y) in buttons {
         let state = ButtonState {
@@ -301,5 +322,15 @@ mod tests {
         let skin = Skin::load("skin-era3").unwrap();
         let inside = Rectangle::new((50, 60).into(), (300, 200).into());
         assert_eq!(inner(&skin, outer(&skin, inside)), inside);
+    }
+
+    #[test]
+    fn splits_font_names() {
+        assert_eq!(
+            split_font("DejaVu Serif Bold 10"),
+            (Some("DejaVu Serif"), Some(10.0))
+        );
+        assert_eq!(split_font("Terminus"), (Some("Terminus"), None));
+        assert_eq!(split_font(""), (None, None));
     }
 }

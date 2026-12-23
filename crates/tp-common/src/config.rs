@@ -73,6 +73,8 @@ pub struct Windows {
     pub middle_click_list: bool,
     /// Title bar colors for single apps, dropped there from the Color Palette.
     pub title_colors: BTreeMap<String, Color>,
+    /// Title bar fonts for single apps, like "DejaVu Serif 10".
+    pub title_fonts: BTreeMap<String, String>,
 }
 
 impl Default for Windows {
@@ -83,6 +85,7 @@ impl Default for Windows {
             desktops: 4,
             middle_click_list: true,
             title_colors: BTreeMap::new(),
+            title_fonts: BTreeMap::new(),
         }
     }
 }

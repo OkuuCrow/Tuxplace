@@ -134,6 +134,7 @@ pub fn scheme(scheme: Option<&Scheme>) -> gtk4::DrawingArea {
     let area = gtk4::DrawingArea::builder()
         .content_width(110)
         .content_height(64)
+        .halign(gtk4::Align::Center)
         .build();
     let skin = Era::current()
         .load()

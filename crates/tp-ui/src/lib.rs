@@ -28,6 +28,10 @@ pub fn start(name: &str) -> Result<(), String> {
     }
     gtk4::glib::set_prgname(Some(name));
     gtk4::init().map_err(|e| e.message.to_string())?;
+    if let Some(settings) = gtk4::Settings::default() {
+        // Scrollbars that hide would be way too modern, and you'd miss that there's more.
+        settings.set_gtk_overlay_scrolling(false);
+    }
     look::install();
     Ok(())
 }

@@ -765,6 +765,7 @@ impl State {
                 maximized: win.maximized,
                 pressed: win.pressed,
                 title_color: self.config.windows.title_colors.get(&win.app_id).copied(),
+                title_font: self.config.windows.title_fonts.get(&win.app_id).cloned(),
                 scale,
             };
             win.frame.update(look, &self.skin, &mut self.fonts);

@@ -89,7 +89,8 @@ fn draggable(widget: &impl IsA<gtk::Widget>, kind: &'static str, text: String, m
     }
 }
 
-fn use_scheme(id: &str) {
+/// Schemes always color the whole desktop, no matter where they land.
+pub fn use_scheme(id: &str) {
     change(|config| {
         config.look.scheme = id.to_owned();
         config.look.colors.clear();
@@ -105,7 +106,7 @@ pub fn schemes() -> Pages {
             let again = flow.clone();
             content.append(&flow);
             content.append(&note(&tr(
-                "Click a scheme to use it, or drag it onto the desktop.",
+                "Click a scheme to use it, or drag it onto the desktop or a folder.",
             )));
             content.append(&button("Save my colors as a scheme...", move || {
                 let flow = again.clone();
@@ -224,6 +225,18 @@ fn missed_color(color: &str) {
     );
 }
 
+fn missed_font(font: &str) {
+    let font = font.to_owned();
+    bus::windows(
+        move |wm| wm.drop_font(&font),
+        |answer| {
+            if let Err(error) = answer {
+                tracing::debug!("the font went nowhere: {error}");
+            }
+        },
+    );
+}
+
 fn swatch(color: Color, edit: Option<Rc<dyn Fn()>>) -> gtk::Widget {
     let area = gtk::DrawingArea::builder()
         .content_width(34)
@@ -312,6 +325,12 @@ pub fn colors() -> Pages {
                 fill_own_colors(&own);
             });
         }));
+        content.append(&button("Title bars back to normal", || {
+            change(|config| {
+                config.windows.title_colors.clear();
+                config.windows.title_fonts.clear();
+            });
+        }));
         content.append(&note(&tr(
             "Drop a color on the desktop, a folder, a title bar or the name below an icon. \
              Double-click your own colors to change them.",
@@ -346,7 +365,7 @@ fn fill_fonts(list: &gtk::ListBox) {
             &pango::FontDescription::from_string(&font),
         ));
         label.set_attributes(Some(&attributes));
-        draggable(&label, carry::FONT, font, |_| {});
+        draggable(&label, carry::FONT, font, missed_font);
         list.append(&label);
     }
 }
@@ -393,7 +412,7 @@ pub fn fonts() -> Pages {
         }));
         content.append(&row);
         content.append(&note(&tr(
-            "Drop a font on a folder or on the name below an icon.",
+            "Drop a font on a folder, a title bar or the name below an icon.",
         )));
         content.upcast()
     })]

@@ -75,6 +75,18 @@ impl Fonts {
         fonts
     }
 
+    /// Uses another family for a moment. `None` keeps the usual one.
+    pub fn with_family<T>(&mut self, family: Option<&str>, draw: impl FnOnce(&mut Self) -> T) -> T {
+        let Some(family) = family.filter(|family| *family != self.family) else {
+            return draw(self);
+        };
+        self.load_all();
+        let usual = std::mem::replace(&mut self.family, family.to_owned());
+        let result = draw(self);
+        self.family = usual;
+        result
+    }
+
     /// Titles can be in any language. The other fonts only get loaded once one needs them.
     fn load_all(&mut self) {
         if !self.loaded_all {

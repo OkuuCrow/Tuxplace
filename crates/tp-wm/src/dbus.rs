@@ -38,6 +38,7 @@ enum Request {
     Screenshot(PathBuf, mpsc::Sender<Result<(), String>>),
     ScreensOn(bool),
     DropColor(Color, mpsc::Sender<bool>),
+    DropFont(String, mpsc::Sender<bool>),
     Place(String, i32, i32),
 }
 
@@ -124,6 +125,13 @@ impl Interface {
         let color = color.parse().map_err(zbus::fdo::Error::InvalidArgs)?;
         let (reply, answer) = mpsc::channel();
         self.send(Request::DropColor(color, reply))?;
+        Ok(answer.recv().unwrap_or(false))
+    }
+
+    /// The same for the Font Palette. A font looks like "DejaVu Serif 10".
+    fn drop_font(&self, font: String) -> zbus::fdo::Result<bool> {
+        let (reply, answer) = mpsc::channel();
+        self.send(Request::DropFont(font, reply))?;
         Ok(answer.recv().unwrap_or(false))
     }
 
@@ -246,7 +254,14 @@ impl State {
             Request::Screenshot(path, reply) => self.screenshot(path, reply),
             Request::ScreensOn(on) => self.set_screens_on(on),
             Request::DropColor(color, reply) => {
-                let _ = reply.send(self.drop_color(color));
+                let _ = reply.send(self.drop_on_title(|config, app_id| {
+                    config.windows.title_colors.insert(app_id, color);
+                }));
+            }
+            Request::DropFont(font, reply) => {
+                let _ = reply.send(self.drop_on_title(|config, app_id| {
+                    config.windows.title_fonts.insert(app_id, font);
+                }));
             }
             Request::Place(app_id, x, y) => {
                 self.placements.insert(app_id, (x, y).into());
@@ -254,18 +269,17 @@ impl State {
         }
     }
 
-    fn drop_color(&mut self, color: Color) -> bool {
+    /// Changes the look of the title bar under the pointer. False means there isn't one.
+    fn drop_on_title(&mut self, change: impl FnOnce(&mut Config, String)) -> bool {
         let Hit::Frame(id, _) = self.hit_test(self.pointer.current_location()) else {
             return false;
         };
         let Some(app_id) = self.win(id).map(|win| win.app_id.clone()) else {
             return false;
         };
-        let saved = Config::update(|config| {
-            config.windows.title_colors.insert(app_id, color);
-        });
+        let saved = Config::update(|config| change(config, app_id));
         if let Err(error) = &saved {
-            tracing::error!("couldn't save the color: {error}");
+            tracing::error!("couldn't save the title bar's look: {error}");
         }
         self.reload();
         saved.is_ok()

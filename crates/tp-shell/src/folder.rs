@@ -54,7 +54,7 @@ fn show(object: &ObjectInfo, notes: &BTreeMap<String, String>, view: Option<Kind
         &object.title,
         &app_id,
         &object.icon,
-        number("window-width", 460),
+        number("window-width", 480),
         number("window-height", 300),
     );
     let pane = Pane::new(&object.id);

@@ -150,6 +150,7 @@ pub fn theme(look: &EraFile) {
     thread::spawn(move || {
         gsettings("icon-theme", &theme);
         gsettings("cursor-theme", "Tuxplace");
+        gsettings("overlay-scrolling", "false");
         gsettings("font-name", &format!("{font} {size}"));
         gsettings("gtk-theme", &theme);
         kvantum(&theme);

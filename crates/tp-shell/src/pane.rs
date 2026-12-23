@@ -18,7 +18,7 @@ use tp_ui::gtk::prelude::*;
 use tp_ui::gtk::{self, gdk, gio, glib, graphene};
 use tp_ui::{date_text, icon, look, menu, size_text};
 
-use crate::{actions, shell, tile};
+use crate::{actions, pages, shell, tile};
 
 pub const DESKTOP: &str = "tp:desktop";
 pub const VIEWER: &str = "tp:minimized";
@@ -263,7 +263,7 @@ impl Pane {
         let caught = weak;
         carry::catch(
             &self.scroller,
-            &[carry::OBJECTS, carry::COLOR, carry::FONT],
+            &[carry::OBJECTS, carry::COLOR, carry::FONT, carry::SCHEME],
             move |cargo, x, y| {
                 if let Some(pane) = caught.upgrade() {
                     pane.dropped_here(cargo, x, y);
@@ -578,9 +578,13 @@ impl Pane {
             .iter()
             .map(|object| (object.x >= 0 && !flow).then_some((object.x, object.y)))
             .collect();
-        let room = (self.painter.widget.width(), self.painter.widget.height());
+        let mut room = (self.painter.widget.width(), self.painter.widget.height());
         if room.0 == 0 {
             return;
+        }
+        if self.id != DESKTOP {
+            // Leaves space for the scrollbar, or it would cover the last column.
+            room.0 -= 18;
         }
         let places = arrange(&saved, cell, room, self.id == DESKTOP);
         for (tile, mut place) in self.tiles.borrow_mut().iter_mut().zip(places) {
@@ -1055,7 +1059,7 @@ impl Pane {
             }
             Cargo::Color(color) => ("text-color", color),
             Cargo::Font(font) => ("font", font),
-            Cargo::Scheme(_) => return,
+            Cargo::Scheme(scheme) => return pages::use_scheme(&scheme),
         };
         let id = id.to_owned();
         bus::objects(move |om| om.set_setting(&id, key, &value), or_complain);
@@ -1070,7 +1074,7 @@ impl Pane {
             }
             Cargo::Color(color) => self.save("background", &color),
             Cargo::Font(font) => self.save("font", &font),
-            Cargo::Scheme(_) => {}
+            Cargo::Scheme(scheme) => pages::use_scheme(&scheme),
         }
     }
 

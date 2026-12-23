@@ -115,6 +115,7 @@ pub trait WindowManager {
     fn screenshot(&self, path: &str) -> zbus::Result<()>;
     fn set_screens_on(&self, on: bool) -> zbus::Result<()>;
     fn drop_color(&self, color: &str) -> zbus::Result<bool>;
+    fn drop_font(&self, font: &str) -> zbus::Result<bool>;
     fn place(&self, app_id: &str, x: i32, y: i32) -> zbus::Result<()>;
     #[zbus(signal)]
     fn windows_changed(&self) -> zbus::Result<()>;

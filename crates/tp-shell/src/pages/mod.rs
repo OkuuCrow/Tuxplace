@@ -11,7 +11,7 @@ mod remote;
 use std::cell::RefCell;
 use std::rc::{Rc, Weak};
 
-pub use look::era_choice;
+pub use look::{era_choice, use_scheme};
 use tp_common::bus::ObjectInfo;
 use tp_common::i18n::tr;
 use tp_notebook::{column, note, NotebookPage};
