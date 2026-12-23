@@ -141,3 +141,35 @@ many options for one page, so I point to `nm-connection-editor` or `nmtui` for t
 
 **The desktop calls itself `Tuxplace:wlroots`.** We don't use wlroots, but that second name
 makes the screen sharing portal pick the backend that works with us.
+
+## Milestones 5 and 6
+
+**Apps made with libadwaita keep their own look.** Many new GNOME apps, like Files and
+Calculator, use that library, and it ignores themes on purpose. They get our frame, font and
+pointer. Setting `GTK_THEME` would change them, but then switching eras couldn't reach apps
+that are already open, and those apps often look broken with it.
+
+**Schemes change everything, colors and fonts change one thing.** Dropping a scheme on the
+desktop changes the whole desktop. Dropping a color only changes the thing under the pointer.
+
+**The saved pictures come from one container.** Fonts look a bit different on each distro, so
+`screenshot-diff` always runs in the Debian one.
+
+## Milestone 7
+
+**No theme for SDDM.** Its themes are written in QML, and this project is all Rust.
+[login.md](login.md) explains what you can do instead.
+
+**Only one list of files.** Every package calls `cargo xtask install`. Otherwise I'd have to
+keep five lists the same.
+
+**The openSUSE Leap package brings its own `gtk4-layer-shell`.** Leap doesn't have that
+library. The copy is in a private folder, so it can't get in the way of anything.
+
+**Random tests only ask questions with garbage.** The test for `tp-om` sends strange names to
+the calls that look things up. Moving and shredding only happen with files that it made
+itself, so a bug can't eat your home folder.
+
+**The second lock screen is told no by its connection.** At first I looked at whether the
+first one covered a screen already. That left a short moment where another program could take
+over, so now `tp-wm` remembers which program holds the lock.

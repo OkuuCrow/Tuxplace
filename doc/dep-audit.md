@@ -47,13 +47,16 @@
 
 ## Rust crates
 
-We bundle these with `cargo vendor`. Cargo.lock has 432 crates in total, and 0 of them say they need a newer Rust than 1.85. Crates that don't state a version get tested by the real build on Debian 13.
+We bundle these with `cargo vendor`. Cargo.lock has 440 crates in total, and 0 of them say they need a newer Rust than 1.85. Crates that don't state a version get tested by the real build on Debian 13.
 
 | Crate | Locked | Needs Rust |
 |---|---|---|
+| async-channel | 2.5.0 | 1.60 |
+| blocking | 1.7.0 | 1.68 |
 | calloop | 0.13.0 | 1.63.0 |
 | calloop | 0.14.4 | 1.71.1 |
 | clap | 4.6.10 | 1.85 |
+| gdk4-wayland | 0.10.3 | 1.83 |
 | gtk4 | 0.10.3 | 1.83 |
 | gtk4-layer-shell | 0.7.1 | 1.70 |
 | hound | 3.5.1 | not stated |
@@ -66,9 +69,13 @@ We bundle these with `cargo vendor`. Cargo.lock has 432 crates in total, and 0 o
 | serde | 1.0.230 | 1.71 |
 | serde_json | 1.0.157 | 1.71 |
 | smithay | 0.7.1 | 1.80.1 |
+| smithay-client-toolkit | 0.19.2 | not stated |
+| smithay-client-toolkit | 0.20.0 | 1.65 |
 | tiny-skia | 0.12.0 | not stated |
 | toml | 1.2.3+spec-1.1.0 | 1.85 |
 | tracing | 0.1.45 | 1.71.0 |
+| tracing-subscriber | 0.3.24 | 1.71.0 |
 | wasmi | 0.41.3 | 1.82 |
 | xattr | 1.7.0 | 1.65 |
+| xcursor | 0.3.12 | not stated |
 | zbus | 5.13.2 | 1.85 |

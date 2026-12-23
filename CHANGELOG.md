@@ -2,10 +2,31 @@
 
 ## Unreleased
 
-### Milestone 5: a first hello
+### Milestone 7: packages
+
+- There are packages for Debian, Arch, openSUSE and Fedora, and `install.sh` for building it
+  yourself. `./install.sh --uninstall` takes everything out again.
+- Every program has a manual page, and there are new guides for login screens, SELinux, the
+  object model and plugins.
+- Logging in through LightDM no longer ends with a black screen. `tp-wm` waits now until the
+  login screen lets go of the graphics card.
+- Screen sharing works on distros with new portals.
+- The desktop fills up even if `tp-om` starts late.
+- `po/tuxplace.pot` has every text for translators.
+- New tests talk to the compositor like a real app, and move files around at random to make
+  sure that none gets lost.
+
+### Milestone 6: palettes and sharp screens
+
+- Drag a color, font or scheme from its palette onto a window, a title bar or the desktop.
+- Frames, menus and the pointer are sharp on HiDPI screens.
+- `cargo xtask screenshot-diff` compares pictures of both eras with saved ones.
+
+### Milestone 5: the same look everywhere
 
 - A short wizard greets you on the first start. It shows both eras side by side and lets you
   pick how dragging works. `tp-ctl show wizard` brings it back.
+- GTK and Qt apps, icons, pointers and sounds follow the era.
 
 ### Milestone 4: system objects
 
