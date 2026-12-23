@@ -278,11 +278,20 @@ impl Pane {
             hit.is_none_or(|widget| widget == *pane.fixed.upcast_ref::<gtk::Widget>())
         };
         let click = gtk::GestureClick::builder().button(0).build();
+        // Both ends count, or letting go of an icon next to where it was opens the menu.
+        let began = Rc::new(Cell::new(false));
+        let (weak, begin) = (Rc::downgrade(self), began.clone());
+        click.connect_pressed(move |_, _, x, y| {
+            begin.set(weak.upgrade().is_some_and(|pane| empty(&pane, x, y)));
+        });
         let weak = Rc::downgrade(self);
         click.connect_released(move |gesture, _, x, y| {
             let Some(pane) = weak.upgrade().filter(|pane| empty(pane, x, y)) else {
                 return;
             };
+            if !began.take() {
+                return;
+            }
             match gesture.current_button() {
                 gdk::BUTTON_SECONDARY => {
                     pane.show_menu(None, pane.fixed.upcast_ref(), x, y);
