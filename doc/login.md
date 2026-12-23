@@ -12,15 +12,13 @@ without replacing its own files, so I leave it alone.
 ## SDDM
 
 Pick Tuxplace in the session list. SDDM themes are written in a language called QML, and I
-want this project to stay in Rust, so there's no theme of our own. You can still make it fit
-by using our pointer and wallpaper. Put this into `/etc/sddm.conf.d/tuxplace.conf`:
+want this project to stay in Rust, so there's no theme of our own. You can still use our
+pointer. Put this into `/etc/sddm.conf.d/tuxplace.conf`:
 
 ```ini
 [Theme]
 CursorTheme=Tuxplace
 ```
-
-Most themes also let you choose a background. Ours are in `/usr/share/tuxplace/wallpapers`.
 
 ## LightDM with the GTK greeter
 
@@ -32,8 +30,7 @@ sudo cp /usr/share/tuxplace/greeter/lightdm-gtk-greeter.conf \
     /etc/lightdm/lightdm-gtk-greeter.conf.d/50-tuxplace.conf
 ```
 
-If you installed with `install.sh`, the files are in `/usr/local/share` instead, and the path
-of the picture inside that file needs the same change.
+If you installed with `install.sh`, copy it from `/usr/local/share/tuxplace` instead.
 
 ## greetd and tuigreet
 
