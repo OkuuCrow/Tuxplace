@@ -148,14 +148,14 @@ impl World {
                 (format!("rename {thing} -> {name}"), result)
             }
             15 | 16 => {
-                let result = self.model.shred(&[thing.clone()]).map(|_| ());
+                let result = self.model.shred(std::slice::from_ref(&thing)).map(|_| ());
                 (format!("shred {thing}"), result)
             }
             17..=19 => ("undo".into(), self.model.undo().map(|_| ())),
             _ => {
                 let result = self
                     .model
-                    .drop_on(&[thing.clone()], &folder, action, x, y)
+                    .drop_on(std::slice::from_ref(&thing), &folder, action, x, y)
                     .map(|_| ());
                 (format!("{action} {thing} -> {folder}"), result)
             }

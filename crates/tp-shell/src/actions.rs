@@ -48,7 +48,7 @@ fn open_object(object: &ObjectInfo, notes: &str, view: Option<Kind>) {
         "TPProgram" => or_complain(run_program(object, notes)),
         "TPProgramFile" => {
             let path = Path::new(&object.path);
-            let result = spawn::words(&[object.path.clone()], path.parent());
+            let result = spawn::words(std::slice::from_ref(&object.path), path.parent());
             or_complain(result.map_err(|e| format!("{}: {e}", object.title)));
         }
         "TPLink" => {
@@ -134,7 +134,7 @@ fn open_with(object: &ObjectInfo) {
                 if always.is_active() {
                     remember_program(&path, &program.id);
                 }
-                let result = spawn::entry(program, &[path.clone()]);
+                let result = spawn::entry(program, std::slice::from_ref(&path));
                 or_complain(result.map_err(|e| format!("{}: {e}", program.name)));
             }
             window.close();
@@ -376,7 +376,7 @@ pub fn run(pane: Option<&Rc<Pane>>, ids: &[String], action: &str) {
         ("undo", _) => bus::objects(|om| om.undo(), or_complain),
         ("arrange", _) => {
             for id in here.iter().chain(first).take(1) {
-                each(&[id.clone()], |om, id| om.act(id, "arrange"));
+                each(std::slice::from_ref(id), |om, id| om.act(id, "arrange"));
             }
         }
         ("empty-shredder", _) => dialog::confirm(

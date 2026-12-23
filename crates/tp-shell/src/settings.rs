@@ -82,7 +82,7 @@ impl Store for Values {
     }
 
     fn press(&self, action: &str) {
-        actions::run(None, &[self.id.clone()], action);
+        actions::run(None, std::slice::from_ref(&self.id), action);
     }
 }
 

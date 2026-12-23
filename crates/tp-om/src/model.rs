@@ -1269,27 +1269,27 @@ mod tests {
         );
         let note = text_of(&play.file("note.txt", "hello"));
         let inside = model
-            .drop_on(&[note.clone()], &folder, "", 10, 10)
+            .drop_on(std::slice::from_ref(&note), &folder, "", 10, 10)
             .unwrap()
             .remove(0);
         assert!(!Path::new(&note).exists());
         let shadow = model
-            .drop_on(&[inside.clone()], place, "shadow", 5, 5)
+            .drop_on(std::slice::from_ref(&inside), place, "shadow", 5, 5)
             .unwrap()
             .remove(0);
         assert!(model.get(&shadow).unwrap().is_shadow);
         assert_eq!(fs::read_to_string(&shadow).unwrap(), "hello");
 
-        let token = model.shred(&[inside.clone()]).unwrap();
+        let token = model.shred(std::slice::from_ref(&inside)).unwrap();
         assert!(!Path::new(&inside).exists());
-        assert_eq!(model.restore(token).unwrap(), [inside.clone()]);
+        assert_eq!(model.restore(token).unwrap(), std::slice::from_ref(&inside));
         assert_eq!(fs::read_to_string(&shadow).unwrap(), "hello");
         assert!(model.restore(token).is_err());
 
         // Renaming keeps the shadow alive, and undo brings the old name back.
         let renamed = model.rename(&inside, "other.txt").unwrap();
         assert_eq!(fs::read_to_string(&shadow).unwrap(), "hello");
-        assert_eq!(model.undo().unwrap(), [inside.clone()]);
+        assert_eq!(model.undo().unwrap(), std::slice::from_ref(&inside));
         assert!(!Path::new(&renamed).exists());
         assert!(!model.take_touched().is_empty());
     }
@@ -1303,8 +1303,11 @@ mod tests {
             text_of(&paths::desktop_dir()),
             "/".into(),
         ] {
-            assert!(model.shred(&[id.clone()]).is_err(), "{id}");
-            assert!(model.delete_forever(&[id.clone()]).is_err(), "{id}");
+            assert!(model.shred(std::slice::from_ref(&id)).is_err(), "{id}");
+            assert!(
+                model.delete_forever(std::slice::from_ref(&id)).is_err(),
+                "{id}"
+            );
         }
         for id in ["tp:shredder", "tp:drives", "tp:system"] {
             assert!(model.shred(&[id.into()]).is_err());
