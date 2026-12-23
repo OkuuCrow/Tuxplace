@@ -50,7 +50,9 @@ fn run(args: &Args) -> Result<(), String> {
     let ready = paths::runtime_dir().join("wm-ready");
     let _ = std::fs::remove_file(&ready);
     parts.start("tp-wm", &args.wm)?;
-    environment::wait_for(&ready)?;
+    environment::wait_for(&ready, || {
+        matches!(events.try_recv(), Ok(Event::Ended("tp-wm", ..)))
+    })?;
 
     let server = bus::Server::start(era, send)?;
     environment::share(server.connection());

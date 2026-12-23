@@ -79,7 +79,7 @@ pub fn prepare() {
 }
 
 /// Waits until the compositor takes connections, and picks up its display names.
-pub fn wait_for(ready: &Path) -> Result<(), String> {
+pub fn wait_for(ready: &Path, gone: impl Fn() -> bool) -> Result<(), String> {
     let start = Instant::now();
     loop {
         if let Ok(text) = fs::read_to_string(ready) {
@@ -92,7 +92,7 @@ pub fn wait_for(ready: &Path) -> Result<(), String> {
             }
             return Ok(());
         }
-        if start.elapsed() > Duration::from_secs(20) {
+        if gone() || start.elapsed() > Duration::from_secs(20) {
             return Err("the compositor didn't start".into());
         }
         thread::sleep(Duration::from_millis(20));

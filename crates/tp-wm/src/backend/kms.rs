@@ -3,7 +3,9 @@
 
 use std::collections::{BTreeMap, HashMap};
 use std::error::Error;
+use std::os::fd::{AsFd, BorrowedFd, OwnedFd};
 use std::path::Path;
+use std::time::{Duration, Instant};
 
 use smithay::backend::allocator::dmabuf::Dmabuf;
 use smithay::backend::allocator::gbm::{GbmAllocator, GbmBufferFlags, GbmDevice};
@@ -26,6 +28,7 @@ use smithay::reexports::calloop::RegistrationToken;
 use smithay::reexports::drm::control::{
     connector, crtc, Device as _, Mode as DrmMode, ModeTypeFlags,
 };
+use smithay::reexports::drm::Device as _;
 use smithay::reexports::input::{self, Libinput};
 use smithay::reexports::rustix::fs::OFlags;
 use smithay::utils::DeviceFd;
@@ -173,7 +176,7 @@ pub fn start(state: &mut State) -> Result<(), Box<dyn Error>> {
         .unwrap_or(main);
 
     let udev = UdevBackend::new(&seat)?;
-    let device = open_card(&mut session, &path)?;
+    let device = open_card(wait_for_card(&mut session, &path)?)?;
     let gbm = GbmDevice::new(device.1.clone())?;
     // Safety: the gbm device stays alive for as long as the display, because the display
     // keeps its own copy. Nobody else makes this context current.
@@ -302,17 +305,59 @@ pub fn start(state: &mut State) -> Result<(), Box<dyn Error>> {
     Ok(())
 }
 
+const OPEN_FLAGS: OFlags = OFlags::RDWR
+    .union(OFlags::CLOEXEC)
+    .union(OFlags::NOCTTY)
+    .union(OFlags::NONBLOCK);
+
 type Opened = (
     DrmDevice,
     DrmDeviceFd,
     smithay::backend::drm::DrmDeviceNotifier,
 );
 
-fn open_card(session: &mut LibSeatSession, path: &Path) -> Result<Opened, Box<dyn Error>> {
-    let flags = OFlags::RDWR | OFlags::CLOEXEC | OFlags::NOCTTY | OFlags::NONBLOCK;
-    let fd = DrmDeviceFd::new(DeviceFd::from(session.open(path, flags)?));
+fn open_card(fd: OwnedFd) -> Result<Opened, Box<dyn Error>> {
+    let fd = DrmDeviceFd::new(DeviceFd::from(fd));
     let (device, notifier) = DrmDevice::new(fd.clone(), true)?;
     Ok((device, fd, notifier))
+}
+
+/// Only used to ask the graphics card one question.
+struct OpenedCard<'a>(&'a OwnedFd);
+
+impl AsFd for OpenedCard<'_> {
+    fn as_fd(&self) -> BorrowedFd<'_> {
+        self.0.as_fd()
+    }
+}
+
+impl smithay::reexports::drm::Device for OpenedCard<'_> {}
+
+impl OpenedCard<'_> {
+    /// Only one program at a time may change the picture, and only that one may approve
+    /// others. So if the card lets us approve ourselves, it's ours.
+    #[allow(deprecated)] // Tokens are old, but nothing else can answer this.
+    fn is_ours(&self) -> bool {
+        self.generate_auth_token()
+            .and_then(|token| self.authenticate_auth_token(token))
+            .is_ok()
+    }
+}
+
+/// Login screens start us and then quit, so for a moment the card can still be theirs.
+fn wait_for_card(session: &mut LibSeatSession, path: &Path) -> Result<OwnedFd, Box<dyn Error>> {
+    let start = Instant::now();
+    loop {
+        let fd = session.open(path, OPEN_FLAGS)?;
+        if OpenedCard(&fd).is_ours() {
+            return Ok(fd);
+        }
+        if start.elapsed() > Duration::from_secs(5) {
+            return Err("another program is still using the graphics card".into());
+        }
+        session.close(fd)?;
+        std::thread::sleep(Duration::from_millis(50));
+    }
 }
 
 fn open_and_add_card(state: &mut State, node: DrmNode, path: &Path) -> Result<(), Box<dyn Error>> {
@@ -322,7 +367,7 @@ fn open_and_add_card(state: &mut State, node: DrmNode, path: &Path) -> Result<()
     if kms.cards.contains_key(&node) {
         return Ok(());
     }
-    let device = open_card(&mut kms.session, path)?;
+    let device = open_card(kms.session.open(path, OPEN_FLAGS)?)?;
     let gbm = GbmDevice::new(device.1.clone())?;
     add_card(state, node, device, gbm)
 }
