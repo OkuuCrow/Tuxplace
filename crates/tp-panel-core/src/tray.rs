@@ -442,6 +442,8 @@ fn show(holder: &gtk::Box, items: &[Item]) {
             let Some(widget) = gesture.widget() else {
                 return;
             };
+            // Without this, the bar's own menu opens too.
+            gesture.set_state(gtk::EventSequenceState::Claimed);
             let has_menu = !item.menu.is_empty() && item.menu != "/";
             match gesture.current_button() {
                 gdk::BUTTON_PRIMARY => {

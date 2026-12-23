@@ -53,6 +53,8 @@ fn tab(window: &WindowInfo) -> gtk::ToggleButton {
             let Some(widget) = gesture.widget() else {
                 return;
             };
+            // Without this, the bar's own menu opens too.
+            gesture.set_state(gtk::EventSequenceState::Claimed);
             let entries = menu::entries(&[
                 ("activate", "Restore"),
                 ("minimize", "Minimize"),
