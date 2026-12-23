@@ -5,7 +5,7 @@ use std::os::unix::net::UnixStream;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use smithay::desktop::{layer_map_for_output, PopupManager, WindowSurfaceType};
+use smithay::desktop::{layer_map_for_output, PopupGrab, PopupManager, WindowSurfaceType};
 use smithay::input::keyboard::{Keysym, XkbConfig};
 use smithay::input::pointer::{CursorImageStatus, PointerHandle};
 use smithay::input::{Seat, SeatState};
@@ -150,6 +150,8 @@ pub struct State {
     pub next_window: u32,
     pub desktop: u32,
     pub popups: PopupManager,
+    /// The app menu that's holding on to the keyboard and the mouse, if there is one.
+    pub popup_grab: Option<PopupGrab<Self>>,
     /// Where windows should show up, by app id. The shell uses this for folders.
     pub placements: HashMap<String, Point<i32, Logical>>,
     pub cascade: i32,
@@ -292,6 +294,7 @@ impl State {
             next_window: 1,
             desktop: 0,
             popups: PopupManager::default(),
+            popup_grab: None,
             placements: HashMap::new(),
             cascade: 0,
             seat,

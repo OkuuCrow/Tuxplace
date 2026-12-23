@@ -30,7 +30,7 @@ use smithay::reexports::wayland_server::protocol::wl_output::WlOutput;
 use smithay::reexports::wayland_server::protocol::wl_seat::WlSeat;
 use smithay::reexports::wayland_server::protocol::wl_surface::WlSurface;
 use smithay::reexports::wayland_server::{Client, DataInit, Dispatch, DisplayHandle, Resource};
-use smithay::utils::{Logical, Point, Rectangle, Serial, Size};
+use smithay::utils::{Logical, Point, Rectangle, Serial, Size, SERIAL_COUNTER};
 use smithay::wayland::buffer::BufferHandler;
 use smithay::wayland::compositor::{
     add_blocker, add_pre_commit_hook, get_parent, is_sync_subsurface, with_states,
@@ -594,6 +594,11 @@ impl XdgShellHandler for State {
     }
 
     fn grab(&mut self, surface: PopupSurface, _: WlSeat, serial: Serial) {
+        // Only the lock screen may have the keyboard now.
+        if self.locked {
+            surface.send_popup_done();
+            return;
+        }
         let seat = self.seat.clone();
         let kind = PopupKind::Xdg(surface);
         let Some(root) = find_popup_root_surface(&kind)
@@ -621,6 +626,7 @@ impl XdgShellHandler for State {
             return;
         }
         pointer.set_grab(self, PopupPointerGrab::new(&grab), serial, Focus::Keep);
+        self.popup_grab = Some(grab);
     }
 
     fn move_request(&mut self, surface: ToplevelSurface, _: WlSeat, serial: Serial) {
@@ -935,7 +941,19 @@ impl SessionLockHandler for State {
         for screen in &mut self.screens {
             screen.lock_surface = None;
         }
+        // An open menu of an app keeps the keyboard for itself. If it stayed open, nobody
+        // could type the password.
+        if let Some(mut grab) = self.popup_grab.take() {
+            if !grab.has_ended() {
+                grab.ungrab(PopupUngrabStrategy::All);
+            }
+        }
+        let time = self.clock.now().as_millis();
+        self.pointer
+            .clone()
+            .unset_grab(self, SERIAL_COUNTER.next_serial(), time);
         self.set_key_focus(None);
+        self.refresh_pointer();
         self.redraw();
     }
 
@@ -947,6 +965,7 @@ impl SessionLockHandler for State {
             screen.lock_surface = None;
         }
         self.focus_top();
+        self.refresh_pointer();
         self.redraw();
     }
 
@@ -963,6 +982,7 @@ impl SessionLockHandler for State {
         surface.send_configure();
         screen.lock_surface = Some(surface);
         self.set_key_focus(None);
+        self.refresh_pointer();
         self.redraw();
     }
 }

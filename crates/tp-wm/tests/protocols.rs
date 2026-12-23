@@ -14,9 +14,13 @@ use smithay_client_toolkit::compositor::{CompositorHandler, CompositorState};
 use smithay_client_toolkit::output::{OutputHandler, OutputState};
 use smithay_client_toolkit::reexports::client::globals::{registry_queue_init, GlobalList};
 use smithay_client_toolkit::reexports::client::protocol::{
-    wl_output, wl_output::WlOutput, wl_shm, wl_surface::WlSurface,
+    wl_keyboard, wl_keyboard::WlKeyboard, wl_output, wl_output::WlOutput, wl_seat, wl_seat::WlSeat,
+    wl_shm, wl_surface::WlSurface,
 };
-use smithay_client_toolkit::reexports::client::{Connection, EventQueue, QueueHandle};
+use smithay_client_toolkit::reexports::client::{Connection, Dispatch, EventQueue, QueueHandle};
+use smithay_client_toolkit::reexports::protocols::xdg::shell::client::xdg_positioner::{
+    Anchor as Edge, Gravity,
+};
 use smithay_client_toolkit::registry::{ProvidesRegistryState, RegistryState};
 use smithay_client_toolkit::registry_handlers;
 use smithay_client_toolkit::session_lock::{
@@ -26,10 +30,11 @@ use smithay_client_toolkit::session_lock::{
 use smithay_client_toolkit::shell::wlr_layer::{
     Anchor, Layer, LayerShell, LayerShellHandler, LayerSurface, LayerSurfaceConfigure,
 };
+use smithay_client_toolkit::shell::xdg::popup::{Popup, PopupConfigure, PopupHandler};
 use smithay_client_toolkit::shell::xdg::window::{
     DecorationMode, Window, WindowConfigure, WindowDecorations, WindowHandler,
 };
-use smithay_client_toolkit::shell::xdg::XdgShell;
+use smithay_client_toolkit::shell::xdg::{XdgPositioner, XdgShell, XdgSurface};
 use smithay_client_toolkit::shell::WaylandSurface;
 use smithay_client_toolkit::shm::slot::SlotPool;
 use smithay_client_toolkit::shm::{Shm, ShmHandler};
@@ -121,6 +126,11 @@ struct Heard {
     layer_closed: bool,
     locked: bool,
     refused: bool,
+    popup: bool,
+    popup_done: bool,
+    /// What gets the keys right now, and the number of that message.
+    keys: Option<(WlSurface, u32)>,
+    pressed: u32,
 }
 
 struct App {
@@ -150,6 +160,10 @@ impl App {
                 layer_closed: false,
                 locked: false,
                 refused: false,
+                popup: false,
+                popup_done: false,
+                keys: None,
+                pressed: 0,
             },
             globals,
             queue,
@@ -192,6 +206,28 @@ impl App {
         self.wait_for("the window's size", |heard| heard.window.is_some());
         self.paint(window.wl_surface(), 300, 200);
         window
+    }
+
+    /// Opens a menu that wants the keyboard.
+    fn menu(&mut self, window: &Window, seat: &WlSeat, serial: u32) -> Popup {
+        let shell = XdgShell::bind(&self.globals, &self.handle).unwrap();
+        let position = XdgPositioner::new(&shell).unwrap();
+        position.set_size(80, 60);
+        position.set_anchor_rect(10, 10, 1, 1);
+        position.set_anchor(Edge::BottomRight);
+        position.set_gravity(Gravity::BottomRight);
+        let surface = self.compositor.create_surface(&self.handle);
+        let menu = Popup::from_surface(
+            Some(window.xdg_surface()),
+            &position,
+            &self.handle,
+            surface,
+            &shell,
+        )
+        .unwrap();
+        menu.xdg_popup().grab(seat, serial);
+        menu.wl_surface().commit();
+        menu
     }
 
     fn lock(&mut self) -> SessionLock {
@@ -332,6 +368,99 @@ fn a_crashed_lock_screen_stays_locked() {
     });
 }
 
+#[test]
+fn an_open_menu_cannot_keep_the_keyboard_from_the_lock_screen() {
+    let desktop = Desktop::start();
+    let mut app = desktop.app();
+    let seat: WlSeat = app.globals.bind(&app.handle, 1..=5, ()).unwrap();
+    let _keyboard = seat.get_keyboard(&app.handle, ());
+    let window = app.window("Hello");
+    let on = |heard: &Heard, surface: &WlSurface| {
+        heard.keys.as_ref().is_some_and(|keys| keys.0 == *surface)
+    };
+    app.wait_for("the keyboard", |heard| on(heard, window.wl_surface()));
+    let serial = app.heard.keys.as_ref().unwrap().1;
+    let menu = app.menu(&window, &seat, serial);
+    app.wait_for("the menu's place", |heard| heard.popup);
+    app.paint(menu.wl_surface(), 80, 60);
+    app.wait_for("the menu's keyboard", |heard| on(heard, menu.wl_surface()));
+
+    let lock = app.lock();
+    let output = app.heard.outputs.outputs().next().unwrap();
+    let surface = app.compositor.create_surface(&app.handle);
+    let screen = lock.create_lock_surface(surface, &output, &app.handle);
+    app.wait_for("the end of the menu", |heard| heard.popup_done);
+    app.wait_for("the lock screen's keyboard", |heard| {
+        on(heard, screen.wl_surface())
+    });
+    let before = app.heard.pressed;
+    desktop.control("key 30 down");
+    desktop.control("key 30 up");
+    app.wait_for("the key", |heard| heard.pressed == before + 1);
+    assert!(on(&app.heard, screen.wl_surface()));
+    drop(menu);
+
+    // Opening one now doesn't work either.
+    app.heard.popup_done = false;
+    let serial = app.heard.keys.as_ref().unwrap().1;
+    let menu = app.menu(&window, &seat, serial);
+    app.wait_for("the refusal", |heard| heard.popup_done);
+    assert!(on(&app.heard, screen.wl_surface()));
+    drop(menu);
+
+    app.wait_for("the lock", |heard| heard.locked);
+    lock.unlock();
+    app.wait_for("the window's keyboard", |heard| {
+        on(heard, window.wl_surface())
+    });
+}
+
+impl PopupHandler for Heard {
+    fn configure(&mut self, _: &Connection, _: &QueueHandle<Self>, _: &Popup, _: PopupConfigure) {
+        self.popup = true;
+    }
+
+    fn done(&mut self, _: &Connection, _: &QueueHandle<Self>, _: &Popup) {
+        self.popup_done = true;
+    }
+}
+
+impl Dispatch<WlSeat, ()> for Heard {
+    fn event(
+        _: &mut Self,
+        _: &WlSeat,
+        _: wl_seat::Event,
+        (): &(),
+        _: &Connection,
+        _: &QueueHandle<Self>,
+    ) {
+    }
+}
+
+impl Dispatch<WlKeyboard, ()> for Heard {
+    fn event(
+        heard: &mut Self,
+        _: &WlKeyboard,
+        event: wl_keyboard::Event,
+        (): &(),
+        _: &Connection,
+        _: &QueueHandle<Self>,
+    ) {
+        match event {
+            wl_keyboard::Event::Enter {
+                surface, serial, ..
+            } => heard.keys = Some((surface, serial)),
+            wl_keyboard::Event::Leave { .. } => heard.keys = None,
+            wl_keyboard::Event::Key { state, .. } => {
+                if matches!(state.into_result(), Ok(wl_keyboard::KeyState::Pressed)) {
+                    heard.pressed += 1;
+                }
+            }
+            _ => {}
+        }
+    }
+}
+
 impl WindowHandler for Heard {
     fn request_close(&mut self, _: &Connection, _: &QueueHandle<Self>, _: &Window) {
         self.close = true;
@@ -456,6 +585,7 @@ smithay_client_toolkit::delegate_compositor!(Heard);
 smithay_client_toolkit::delegate_output!(Heard);
 smithay_client_toolkit::delegate_shm!(Heard);
 smithay_client_toolkit::delegate_xdg_shell!(Heard);
+smithay_client_toolkit::delegate_xdg_popup!(Heard);
 smithay_client_toolkit::delegate_xdg_window!(Heard);
 smithay_client_toolkit::delegate_layer!(Heard);
 smithay_client_toolkit::delegate_session_lock!(Heard);
