@@ -163,9 +163,15 @@ fn inside(destdir: Option<&Path>, path: &Path) -> PathBuf {
 }
 
 /// Writes next to the old file and then swaps them. Programs that are running keep the old
-/// one, and a full disk can't leave half a file behind.
-fn put(source: &Source, target: &Path, mode: u32) -> Result<()> {
+/// one, and a full disk can't leave half a file behind. Gives back the folders it made.
+fn put(source: &Source, target: &Path, mode: u32) -> Result<Vec<PathBuf>> {
     let fail = |e: std::io::Error| format!("{}: {e}", target.display());
+    let new: Vec<PathBuf> = target
+        .ancestors()
+        .skip(1)
+        .take_while(|folder| !folder.exists())
+        .map(Path::to_path_buf)
+        .collect();
     if let Some(parent) = target.parent() {
         fs::create_dir_all(parent).map_err(fail)?;
     }
@@ -180,37 +186,64 @@ fn put(source: &Source, target: &Path, mode: u32) -> Result<()> {
     }
     fs::set_permissions(&fresh, fs::Permissions::from_mode(mode)).map_err(fail)?;
     fs::rename(&fresh, target).map_err(fail)?;
-    Ok(())
+    Ok(new)
 }
 
-fn listed(list: &Path) -> BTreeSet<PathBuf> {
-    fs::read_to_string(list)
-        .map(|text| text.lines().map(PathBuf::from).collect())
-        .unwrap_or_default()
+/// What an installation put on this computer.
+#[derive(Default)]
+struct Installed {
+    files: BTreeSet<PathBuf>,
+    /// Only the ones that weren't there before.
+    folders: BTreeSet<PathBuf>,
 }
 
-/// Removes a file, and the folders above it if that left them empty.
-fn remove(path: &Path, stop: &[&Path]) -> Result<()> {
-    match fs::remove_file(path) {
-        Ok(()) => {}
-        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
-        Err(e) => return Err(format!("{}: {e}", path.display()).into()),
-    }
-    let mut folder = path.parent();
-    while let Some(here) = folder {
-        // `remove_dir` only works on empty folders, so other people's files are safe.
-        if stop.contains(&here) || fs::remove_dir(here).is_err() {
-            break;
+impl Installed {
+    /// The list has one path on each line, and folders end with a slash.
+    fn read(list: &Path) -> Result<Self> {
+        let mut installed = Self::default();
+        for line in fs::read_to_string(list).unwrap_or_default().lines() {
+            let (path, set) = match line.strip_suffix('/') {
+                Some(folder) => (folder, &mut installed.folders),
+                None => (line, &mut installed.files),
+            };
+            plain(Path::new(path), "every line in the list")?;
+            set.insert(path.into());
         }
-        folder = here.parent();
+        Ok(installed)
     }
-    Ok(())
+
+    fn text(&self) -> String {
+        let files = self
+            .files
+            .iter()
+            .map(|file| format!("{}\n", file.display()));
+        let folders = self.folders.iter();
+        files
+            .chain(folders.map(|folder| format!("{}/\n", folder.display())))
+            .collect()
+    }
+
+    /// Removes a file, and the folders above it if we made them and they're empty now.
+    fn remove(&self, path: &Path) -> Result<()> {
+        match fs::remove_file(path) {
+            Ok(()) => {}
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+            Err(e) => return Err(format!("{}: {e}", path.display()).into()),
+        }
+        for folder in path.ancestors().skip(1) {
+            // `remove_dir` only works on empty folders, so other people's files are safe.
+            if !self.folders.contains(folder) || fs::remove_dir(folder).is_err() {
+                break;
+            }
+        }
+        Ok(())
+    }
 }
 
 fn uninstall(options: &Options) -> Result<()> {
     let list = options.prefix.join(LIST);
-    let files = listed(&list);
-    if files.is_empty() {
+    let installed = Installed::read(&list)?;
+    if installed.files.is_empty() {
         return Err(format!(
             "there's no Tuxplace in {}, because {} is missing",
             options.prefix.display(),
@@ -220,18 +253,16 @@ fn uninstall(options: &Options) -> Result<()> {
     }
     let pam = options.sysconfdir.join("pam.d/tuxplace");
     let ours = fs::read(root().join("data/pam/tuxplace"))?;
-    let stop = [options.prefix.as_path(), Path::new("/usr/share")];
     let mut count = 0;
-    for file in &files {
-        plain(file, "every line in the list")?;
+    for file in &installed.files {
         if *file == pam && fs::read(file).is_ok_and(|text| text != ours) {
             println!("I'm keeping {}, because you changed it.", file.display());
             continue;
         }
-        remove(file, &stop)?;
+        installed.remove(file)?;
         count += 1;
     }
-    remove(&list, &stop)?;
+    installed.remove(&list)?;
     println!("Removed {count} files. Your own settings and files are still there.");
     Ok(())
 }
@@ -255,30 +286,39 @@ pub fn run(options: &Options) -> Result<()> {
     let destdir = options.destdir.as_deref();
     let plan = plan(options, &programs)?;
     let list = options.prefix.join(LIST);
-    let before = listed(&list);
-    let mut now = BTreeSet::new();
+    let before = Installed::read(&list)?;
+    let mut now = Installed {
+        files: BTreeSet::new(),
+        folders: before.folders.clone(),
+    };
     for (source, target, mode) in &plan.files {
         let real = inside(destdir, target);
-        now.insert(target.clone());
+        now.files.insert(target.clone());
         // People may have changed this one, and it decides who can unlock the screen.
         if destdir.is_none() && target.ends_with("pam.d/tuxplace") && real.exists() {
             continue;
         }
-        put(source, &real, *mode)?;
+        match put(source, &real, *mode) {
+            Ok(new) => now.folders.extend(new),
+            Err(error) => {
+                // With a list, even half an installation can be removed again.
+                now.files.extend(before.files);
+                if destdir.is_none() {
+                    put(&Source::Text(now.text()), &list, 0o644)?;
+                }
+                return Err(error);
+            }
+        }
     }
     if destdir.is_none() {
-        let stop = [options.prefix.as_path(), Path::new("/usr/share")];
         // An older version may have had files that this one doesn't.
-        for old in before.difference(&now) {
-            plain(old, "every line in the list")?;
-            remove(old, &stop)?;
+        for old in before.files.difference(&now.files) {
+            now.remove(old)?;
         }
-        let lines: Vec<String> = now.iter().map(|file| file.display().to_string()).collect();
-        let text = lines.join("\n") + "\n";
-        put(&Source::Text(text), &list, 0o644)?;
+        put(&Source::Text(now.text()), &list, 0o644)?;
         println!(
             "Installed {} files into {}.",
-            now.len(),
+            now.files.len(),
             options.prefix.display()
         );
         println!("Log out and pick Tuxplace on the login screen.");
@@ -331,19 +371,28 @@ mod tests {
     #[test]
     fn removing_leaves_other_files_alone() {
         let top = std::env::temp_dir().join(format!("tuxplace-remove-{}", std::process::id()));
-        let folder = top.join("share/a/b");
-        put(&Source::Text("1".into()), &folder.join("ours"), 0o644).unwrap();
-        put(
-            &Source::Text("2".into()),
-            &top.join("share/a/theirs"),
-            0o644,
-        )
-        .unwrap();
-        remove(&folder.join("ours"), &[&top]).unwrap();
-        assert!(!folder.exists());
-        assert!(top.join("share/a/theirs").is_file());
-        // Doing it twice is fine.
-        remove(&folder.join("ours"), &[&top]).unwrap();
+        // This one is empty, but the distro made it.
+        let bin = top.join("bin");
+        fs::create_dir_all(&bin).unwrap();
+        let (ours, theirs) = (top.join("share/a/b/ours"), top.join("share/a/theirs"));
+        let mut installed = Installed::default();
+        for file in [bin.join("tp-x"), ours.clone()] {
+            let new = put(&Source::Text("1".into()), &file, 0o644).unwrap();
+            installed.folders.extend(new);
+            installed.files.insert(file);
+        }
+        fs::write(&theirs, "2").unwrap();
+        let list = top.join("list");
+        fs::write(&list, installed.text()).unwrap();
+        let installed = Installed::read(&list).unwrap();
+        assert_eq!((installed.files.len(), installed.folders.len()), (2, 3));
+        for file in &installed.files {
+            installed.remove(file).unwrap();
+            // Doing it twice is fine.
+            installed.remove(file).unwrap();
+        }
+        assert!(bin.is_dir() && !top.join("share/a/b").exists());
+        assert!(theirs.is_file());
         fs::remove_dir_all(&top).unwrap();
     }
 
