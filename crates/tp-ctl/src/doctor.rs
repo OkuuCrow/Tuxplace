@@ -4,7 +4,7 @@ use std::fs;
 use std::path::Path;
 
 use tp_common::{paths, spawn};
-use zbus::blocking::{fdo::DBusProxy, Connection};
+use zbus::blocking::{fdo::DBusProxy, Connection, Proxy};
 
 enum Health {
     Good,
@@ -45,6 +45,21 @@ fn services(connection: zbus::Result<Connection>) -> Vec<String> {
     names
         .map(|names| names.iter().map(ToString::to_string).collect())
         .unwrap_or_default()
+}
+
+/// Asks the portal itself. It always runs when it's installed, but it only offers screen
+/// sharing if it has a helper for that.
+fn can_share_screen() -> bool {
+    let version = Connection::session().and_then(|connection| {
+        Proxy::new(
+            &connection,
+            "org.freedesktop.portal.Desktop",
+            "/org/freedesktop/portal/desktop",
+            "org.freedesktop.portal.ScreenCast",
+        )?
+        .get_property::<u32>("version")
+    });
+    version.is_ok()
 }
 
 fn has_font(name: &str) -> bool {
@@ -169,9 +184,7 @@ pub fn run() -> Result<(), String> {
         );
     } else {
         nice(
-            session
-                .iter()
-                .any(|name| name == "org.freedesktop.portal.Desktop"),
+            can_share_screen(),
             "Apps can share the screen",
             "Install xdg-desktop-portal, xdg-desktop-portal-gtk and xdg-desktop-portal-wlr.",
         );
