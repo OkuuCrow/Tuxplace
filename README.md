@@ -21,7 +21,8 @@ stay open.
 - **A shredder with undo.** Things land in the normal trash first.
 - **Drives, networks, Bluetooth, sound, printers and users** all have their own object.
 - **Your normal apps.** It's built on Wayland, the modern way to put windows on a screen,
-  and older X11 apps run too.
+  and older X11 apps run too. GTK and Qt apps get our look. Newer GNOME apps keep their own
+  buttons and only get our frame and font.
 
 ## Installing it
 
