@@ -3,7 +3,7 @@
 use std::collections::HashMap;
 use std::env;
 use std::fs;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::thread;
 use std::time::{Duration, Instant};
@@ -161,12 +161,60 @@ impl Drop for Graphical {
     }
 }
 
+const INTERFACE: &str = "org.gnome.desktop.interface";
+
 fn gsettings(key: &str, value: &str) -> bool {
     Command::new("gsettings")
-        .args(["set", "org.gnome.desktop.interface", key, value])
+        .args(["set", INTERFACE, key, value])
         .stderr(Stdio::null())
         .status()
         .is_ok_and(|status| status.success())
+}
+
+/// Other desktops use the same settings for GTK apps, so I write down what was there.
+fn before_file() -> PathBuf {
+    paths::user_data_dir().join("before-theme")
+}
+
+fn remember() {
+    let file = before_file();
+    // If the last session crashed, the file is still there and has the right values.
+    if file.exists() {
+        return;
+    }
+    let mut text = String::new();
+    for key in [
+        "icon-theme",
+        "cursor-theme",
+        "overlay-scrolling",
+        "font-name",
+        "gtk-theme",
+    ] {
+        let value = Command::new("gsettings")
+            .args(["get", INTERFACE, key])
+            .stderr(Stdio::null())
+            .output()
+            .map(|output| String::from_utf8_lossy(&output.stdout).trim().to_owned())
+            .unwrap_or_default();
+        if !value.is_empty() && !value.contains("Tuxplace") {
+            text.push_str(&format!("{key} {value}\n"));
+        }
+    }
+    if let Err(error) = paths::write_atomic(&file, text.as_bytes()) {
+        tracing::warn!("{}: {error}", file.display());
+    }
+}
+
+/// Gives the next desktop its own GTK theme back.
+pub fn restore() {
+    let file = before_file();
+    let Ok(text) = fs::read_to_string(&file) else {
+        return;
+    };
+    for (key, value) in text.lines().filter_map(|line| line.split_once(' ')) {
+        gsettings(key, value);
+    }
+    let _ = fs::remove_file(&file);
 }
 
 /// Points GTK and Qt apps at the theme that fits the era. GTK apps change right away.
@@ -180,6 +228,7 @@ pub fn theme(look: &EraFile) {
     };
     let size = config.look.font_size.unwrap_or(look.font.size);
     thread::spawn(move || {
+        remember();
         gsettings("icon-theme", &theme);
         gsettings("cursor-theme", "Tuxplace");
         gsettings("overlay-scrolling", "false");

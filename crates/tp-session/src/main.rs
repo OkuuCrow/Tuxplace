@@ -39,7 +39,9 @@ pub enum Event {
     Logout,
 }
 
-fn run(args: &Args) -> Result<(), String> {
+/// `guest` means that we're in a window on someone else's desktop. Then I leave that
+/// desktop's settings alone, and don't start its apps a second time.
+fn run(args: &Args, guest: bool) -> Result<(), String> {
     let era = args.era.unwrap_or_else(Era::at_login);
     let look = era.load()?;
     environment::write_era(era)?;
@@ -57,14 +59,16 @@ fn run(args: &Args) -> Result<(), String> {
     let server = bus::Server::start(era, send)?;
     environment::share(server.connection());
     let _graphical = environment::Graphical::start(server.connection());
-    environment::theme(&look);
+    if !guest {
+        environment::theme(&look);
+    }
     for part in ["tp-om", "tp-shell", "tp-notify", "tp-polkit"] {
         parts.start_or_log(part);
     }
     let mut panel = parts::panel(&look.panel);
     parts.start_or_log(panel);
     audio::play("startup");
-    if !args.no_autostart {
+    if !args.no_autostart && !guest {
         autostart::run();
     }
 
@@ -87,7 +91,9 @@ fn run(args: &Args) -> Result<(), String> {
                         parts.stop(panel);
                         panel = new;
                     }
-                    environment::theme(&look);
+                    if !guest {
+                        environment::theme(&look);
+                    }
                 }
                 Err(error) => tracing::error!("{error}"),
             },
@@ -105,9 +111,13 @@ fn run(args: &Args) -> Result<(), String> {
 
 fn main() -> ExitCode {
     let args = Args::parse();
+    let guest = ["WAYLAND_DISPLAY", "DISPLAY"]
+        .iter()
+        .any(|name| std::env::var_os(name).is_some_and(|value| !value.is_empty()));
     // Everything talks over D-Bus. Login managers usually start one, but a plain terminal
-    // on a small system might not have it.
-    if std::env::var_os("DBUS_SESSION_BUS_ADDRESS").is_none()
+    // on a small system might not have it. As a guest we need our own, or the other desktop
+    // would send its apps to us.
+    if (guest || std::env::var_os("DBUS_SESSION_BUS_ADDRESS").is_none())
         && std::env::var_os("TUXPLACE_BUS_STARTED").is_none()
     {
         let error = Command::new("dbus-run-session")
@@ -119,7 +129,11 @@ fn main() -> ExitCode {
         return ExitCode::FAILURE;
     }
     tp_common::start_logging();
-    match run(&args) {
+    let result = run(&args, guest);
+    if !guest {
+        environment::restore();
+    }
+    match result {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
             eprintln!("tp-session: {error}");

@@ -531,7 +531,9 @@ impl State {
             self.idle_lock_sent = true;
             run_ctl(&["lock"]);
         }
-        if passed(self.config.power.suspend_after) && !self.idle_suspend_sent {
+        // In a window on another desktop, that one decides when to sleep.
+        let guest = matches!(self.backend, Backend::Winit(_));
+        if passed(self.config.power.suspend_after) && !self.idle_suspend_sent && !guest {
             self.idle_suspend_sent = true;
             run_ctl(&["power", "suspend"]);
         }

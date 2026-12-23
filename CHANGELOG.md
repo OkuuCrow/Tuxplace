@@ -13,6 +13,8 @@
 - Screen sharing works on distros with new portals.
 - The desktop fills up even if `tp-om` starts late.
 - `po/tuxplace.pot` has every text for translators.
+- Tuxplace gives other desktops their GTK theme back when you log out. In a window on another
+  desktop it doesn't touch that desktop's settings at all.
 - Screen readers have a name for every button, list row and text field.
 - New tests talk to the compositor like a real app, and move files around at random to make
   sure that none gets lost.
