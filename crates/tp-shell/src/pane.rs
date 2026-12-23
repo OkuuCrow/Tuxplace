@@ -6,7 +6,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::rc::Rc;
 use std::time::Duration;
 
-use tp_common::bus::{ObjectInfo, WindowInfo, OBJECT_MODEL};
+use tp_common::bus::{ObjectInfo, WindowInfo};
 use tp_common::config::Minimize;
 use tp_common::i18n::tr;
 use tp_common::Config;
@@ -468,7 +468,7 @@ impl Pane {
                         tracing::warn!("couldn't list {}: {error}", pane.id);
                         pane.say(&error);
                         // The object model might still be starting, or starting again.
-                        if error.contains(OBJECT_MODEL) {
+                        if error == bus::not_running() {
                             let weak = Rc::downgrade(&pane);
                             glib::timeout_add_local_once(Duration::from_millis(300), move || {
                                 if let Some(pane) = weak.upgrade() {

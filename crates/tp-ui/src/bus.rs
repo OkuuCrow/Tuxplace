@@ -34,14 +34,22 @@ pub fn system() -> Answer<&'static Connection> {
         .map_err(Clone::clone)
 }
 
+/// What [`message`] says when the service isn't there. If it's one of ours, it might just
+/// be starting, so asking again in a moment can help.
+pub fn not_running() -> String {
+    tr("That service isn't running.")
+}
+
 /// The message that a person should see.
 pub fn message(error: zbus::Error) -> String {
     match error {
-        // These two mean that nobody is home at that address.
+        // These mean that nobody is home at that address, or that they just left.
         zbus::Error::MethodError(name, _, _)
-            if name.ends_with(".ServiceUnknown") || name.ends_with(".NameHasNoOwner") =>
+            if [".ServiceUnknown", ".NameHasNoOwner", ".NoReply"]
+                .iter()
+                .any(|end| name.ends_with(end)) =>
         {
-            tr("That service isn't running.")
+            not_running()
         }
         zbus::Error::MethodError(name, text, _) => text.unwrap_or_else(|| name.to_string()),
         zbus::Error::FDO(error) => match *error {
