@@ -47,7 +47,7 @@
 
 ## Rust crates
 
-We bundle these with `cargo vendor`. Cargo.lock has 440 crates in total, and 0 of them say they need a newer Rust than 1.85. Crates that don't state a version get tested by the real build on Debian 13.
+We bundle these with `cargo vendor`. Cargo.lock has 441 crates in total, and 0 of them say they need a newer Rust than 1.85. Crates that don't state a version get tested by the real build on Debian 13.
 
 | Crate | Locked | Needs Rust |
 |---|---|---|
@@ -68,6 +68,7 @@ We bundle these with `cargo vendor`. Cargo.lock has 440 crates in total, and 0 o
 | rustix | 1.1.7 | 1.65 |
 | serde | 1.0.230 | 1.71 |
 | serde_json | 1.0.157 | 1.71 |
+| signal-hook | 0.4.6 | 1.66 |
 | smithay | 0.7.1 | 1.80.1 |
 | smithay-client-toolkit | 0.19.2 | not stated |
 | smithay-client-toolkit | 0.20.0 | 1.65 |

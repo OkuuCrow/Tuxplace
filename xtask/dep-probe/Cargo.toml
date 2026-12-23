@@ -22,6 +22,7 @@ pam-client.workspace = true
 resvg.workspace = true
 rustix.workspace = true
 serde.workspace = true
+signal-hook.workspace = true
 smithay.workspace = true
 smithay-client-toolkit.workspace = true
 tiny-skia.workspace = true

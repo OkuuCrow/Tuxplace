@@ -6,6 +6,7 @@ mod autostart;
 mod bus;
 mod environment;
 mod parts;
+mod stop;
 
 use std::os::unix::process::CommandExt;
 use std::process::{Command, ExitCode};
@@ -37,6 +38,8 @@ pub enum Event {
     SetEra(Era),
     Lock,
     Logout,
+    /// Someone wants us gone right now, so there's no time for a sound.
+    Stop,
 }
 
 /// `guest` means that we're in a window on someone else's desktop. Then I leave that
@@ -48,13 +51,18 @@ fn run(args: &Args, guest: bool) -> Result<(), String> {
     environment::prepare();
 
     let (send, events) = mpsc::channel();
+    stop::listen(send.clone())?;
     let mut parts = parts::Parts::new(send.clone());
     let ready = paths::runtime_dir().join("wm-ready");
     let _ = std::fs::remove_file(&ready);
     parts.start("tp-wm", &args.wm)?;
     environment::wait_for(&ready, || {
-        matches!(events.try_recv(), Ok(Event::Ended("tp-wm", ..)))
-    })?;
+        matches!(
+            events.try_recv(),
+            Ok(Event::Ended("tp-wm", ..) | Event::Stop)
+        )
+    })
+    .inspect_err(|_| parts.stop_all())?;
 
     let server = bus::Server::start(era, send)?;
     environment::share(server.connection());
@@ -98,6 +106,11 @@ fn run(args: &Args, guest: bool) -> Result<(), String> {
                 Err(error) => tracing::error!("{error}"),
             },
             Event::Lock => parts.start_or_log("tp-lock"),
+            Event::Stop => {
+                parts.stop_all();
+                stop::end_own_bus(server.connection());
+                break;
+            }
             Event::Logout => {
                 audio::play("shutdown");
                 std::thread::sleep(Duration::from_millis(600));
@@ -118,12 +131,12 @@ fn main() -> ExitCode {
     // on a small system might not have it. As a guest we need our own, or the other desktop
     // would send its apps to us.
     if (guest || std::env::var_os("DBUS_SESSION_BUS_ADDRESS").is_none())
-        && std::env::var_os("TUXPLACE_BUS_STARTED").is_none()
+        && std::env::var_os(stop::OWN_BUS).is_none()
     {
         let error = Command::new("dbus-run-session")
             .arg("--")
             .args(std::env::args_os())
-            .env("TUXPLACE_BUS_STARTED", "1")
+            .env(stop::OWN_BUS, "1")
             .exec();
         eprintln!("tp-session: I couldn't start D-Bus: {error}");
         return ExitCode::FAILURE;
