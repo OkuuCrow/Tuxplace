@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Milestone 2: objects and folders
+
+- `tp-om` keeps track of files, programs, drives, printers and system objects.
+- `tp-shell` draws the desktop and folder windows with Icon, Tree and Details views.
+- Drag with the right button to move, add Ctrl to copy, or Ctrl+Shift for a shadow.
+- Every object has a settings notebook. Most pages are TOML files, so they're easy to add.
+- Drag from Templates to make something new. The shredder has undo.
+
 ### Milestone 1: the compositor
 
 - `tp-wm` runs inside another desktop, on bare hardware, or without a screen for tests.

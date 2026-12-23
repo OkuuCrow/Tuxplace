@@ -1,0 +1,25 @@
+[[page]]
+tab = "Windows"
+
+[[page.field]]
+kind = "radio"
+key = "windows.minimize"
+label = "Minimized windows"
+options = [["desktop", "Turn into icons on the desktop"], ["viewer", "Go into the Minimized Window Viewer"], ["hide", "Hide, except in the window list"]]
+
+[[page.field]]
+kind = "number"
+key = "windows.desktops"
+label = "Virtual desktops"
+min = 1.0
+max = 9.0
+
+[[page.field]]
+kind = "switch"
+key = "windows.snap"
+label = "Snap windows with Super and the arrow keys"
+
+[[page.field]]
+kind = "switch"
+key = "windows.middle_click_list"
+label = "Middle click on the desktop shows the window list"

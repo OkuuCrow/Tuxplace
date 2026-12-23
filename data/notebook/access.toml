@@ -1,0 +1,26 @@
+[[page]]
+tab = "Seeing"
+title = "Easier to see"
+
+[[page.field]]
+kind = "switch"
+key = "access.high_contrast"
+label = "High contrast"
+
+[[page.field]]
+kind = "switch"
+key = "access.large_icons"
+label = "Large icons"
+
+[[page.field]]
+kind = "switch"
+key = "access.large_cursor"
+label = "Large pointer"
+
+[[page.field]]
+kind = "number"
+key = "look.font_size"
+label = "Text size"
+min = 7.0
+max = 24.0
+step = 0.5

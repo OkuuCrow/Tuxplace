@@ -1,0 +1,17 @@
+[[page]]
+tab = "Menu"
+title = "Your own menu entry"
+
+[[page.field]]
+kind = "note"
+label = "This adds an entry to the object's menu. The command gets the object's path at the end."
+
+[[page.field]]
+kind = "text"
+key = "menu-label"
+label = "Entry"
+
+[[page.field]]
+kind = "text"
+key = "menu-command"
+label = "Command"

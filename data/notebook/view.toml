@@ -1,0 +1,50 @@
+[[page]]
+tab = "View"
+title = "How it looks inside"
+help = "objects"
+
+[[page.field]]
+kind = "radio"
+key = "view"
+label = "Open as"
+options = [["icon", "Icons"], ["tree", "Tree"], ["details", "Details"]]
+
+[[page.field]]
+kind = "radio"
+key = "grid"
+label = "Icon positions"
+options = [["snap", "Snap to a grid"], ["free", "Anywhere"], ["flow", "Always in rows"]]
+
+[[page.field]]
+kind = "radio"
+key = "icon-size"
+label = "Icon size"
+options = [["", "Normal"], ["16", "Small"], ["48", "Large"]]
+
+[[page]]
+tab = "View"
+minor = "Background"
+title = "What's behind the icons"
+
+[[page.field]]
+kind = "color"
+key = "background"
+label = "Color"
+
+[[page.field]]
+kind = "file"
+key = "background-picture"
+label = "Picture"
+help = "The full path to a picture. Leave it empty for just the color."
+
+[[page.field]]
+kind = "choice"
+key = "background-mode"
+label = "Picture size"
+options = [["tile", "Repeat it"], ["center", "Center it"], ["scale", "Fit the window"], ["fill", "Fill the window"]]
+
+[[page.field]]
+kind = "font"
+key = "font"
+label = "Font"
+help = "Like Sans 9. Leave it empty for the normal font."

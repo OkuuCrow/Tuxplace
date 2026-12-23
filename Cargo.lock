@@ -674,8 +674,11 @@ checksum = "be1e0bca6c3637f992fc1cc7cbc52a78c1ef6db076dbf1059c4323d6a2048376"
 name = "dep-probe"
 version = "0.1.0"
 dependencies = [
+ "async-channel",
+ "blocking",
  "calloop 0.14.4",
  "clap",
+ "gdk4-wayland",
  "gtk4",
  "gtk4-layer-shell",
  "hound",
@@ -689,8 +692,10 @@ dependencies = [
  "tiny-skia",
  "toml",
  "tracing",
+ "tracing-subscriber",
  "wasmi",
  "xattr",
+ "xcursor",
  "zbus",
 ]
 
@@ -1145,6 +1150,30 @@ dependencies = [
  "libc",
  "pango-sys",
  "pkg-config",
+ "system-deps",
+]
+
+[[package]]
+name = "gdk4-wayland"
+version = "0.10.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fcb81f3e1e7d9dac156e91a9dc81be33d8c99338975254ed93ca9f1de5cb3168"
+dependencies = [
+ "gdk4",
+ "gdk4-wayland-sys",
+ "gio",
+ "glib",
+ "libc",
+]
+
+[[package]]
+name = "gdk4-wayland-sys"
+version = "0.10.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d739aa4ae9a1abb15f01ab2d8b8dd14a7792104ffb60bbc09bb94d76b905cfeb"
+dependencies = [
+ "glib-sys",
+ "libc",
  "system-deps",
 ]
 
@@ -3303,6 +3332,14 @@ dependencies = [
 [[package]]
 name = "tp-notebook"
 version = "0.1.0"
+dependencies = [
+ "gtk4",
+ "serde",
+ "toml",
+ "tp-common",
+ "tp-ui",
+ "tracing",
+]
 
 [[package]]
 name = "tp-notify"
@@ -3363,14 +3400,29 @@ dependencies = [
 name = "tp-shell"
 version = "0.1.0"
 dependencies = [
+ "async-channel",
+ "gtk4-layer-shell",
+ "rustix 1.1.7",
+ "serde",
+ "toml",
  "tp-common",
+ "tp-notebook",
+ "tp-ui",
+ "tracing",
+ "zbus",
 ]
 
 [[package]]
 name = "tp-ui"
 version = "0.1.0"
 dependencies = [
+ "async-channel",
+ "gdk4-wayland",
+ "gtk4",
+ "notify",
  "tp-common",
+ "tracing",
+ "zbus",
 ]
 
 [[package]]

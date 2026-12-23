@@ -8,4 +8,10 @@ license.workspace = true
 publish.workspace = true
 
 [dependencies]
+async-channel.workspace = true
+gdk4-wayland.workspace = true
+gtk4.workspace = true
+notify.workspace = true
 tp-common.workspace = true
+tracing.workspace = true
+zbus.workspace = true

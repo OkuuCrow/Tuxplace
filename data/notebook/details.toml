@@ -1,0 +1,23 @@
+[[page]]
+tab = "Details"
+title = "For the curious"
+
+[[page.field]]
+kind = "fact"
+key = "fact.mode"
+label = "Permissions"
+
+[[page.field]]
+kind = "fact"
+key = "fact.owner"
+label = "Owner's number"
+
+[[page.field]]
+kind = "fact"
+key = "fact.inode"
+label = "Inode"
+
+[[page.field]]
+kind = "fact"
+key = "fact.writable"
+label = "Can be changed"

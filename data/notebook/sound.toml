@@ -1,0 +1,8 @@
+[[page]]
+tab = "Events"
+title = "System sounds"
+
+[[page.field]]
+kind = "switch"
+key = "sound.events"
+label = "Play sounds when things happen"

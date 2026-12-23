@@ -1,0 +1,24 @@
+[[page]]
+tab = "Background"
+title = "What's behind the desktop"
+
+[[page.field]]
+kind = "file"
+key = "desktop.wallpaper"
+label = "Picture"
+help = "The full path to a picture. Leave it empty for the era's own, or write none."
+
+[[page.field]]
+kind = "choice"
+key = "desktop.wallpaper_mode"
+label = "Picture size"
+options = [["", "Automatic"], ["center", "Center it"], ["tile", "Repeat it"], ["scale", "Fit the screen"], ["fill", "Fill the screen"]]
+
+[[page.field]]
+kind = "switch"
+key = "desktop.snap_to_grid"
+label = "Snap icons to a grid"
+
+[[page.field]]
+kind = "note"
+label = "To change the color, open the Color Palette and drag a color onto the desktop with the right mouse button."

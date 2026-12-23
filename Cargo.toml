@@ -23,10 +23,12 @@ tp-ui = { path = "crates/tp-ui" }
 
 # Everything below has to build with Rust 1.85, because that's what Debian 13 ships.
 # doc/decisions.md explains the versions that aren't the newest.
+async-channel = "2"
 blocking = "1"
 calloop = "0.14"
 clap = { version = "4", features = ["derive"] }
 gtk4 = { version = "0.10", features = ["v4_18"] }
+gdk4-wayland = { version = "0.10", features = ["v4_4"] }
 gtk4-layer-shell = "0.7"
 hound = "3.5"
 image = { version = "0.25", default-features = false, features = ["png"] }

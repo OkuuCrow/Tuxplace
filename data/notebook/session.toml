@@ -1,0 +1,14 @@
+[[page]]
+tab = "Session"
+title = "How it starts"
+
+[[page.field]]
+kind = "switch"
+key = "entry.Terminal"
+label = "Run it in a terminal"
+
+[[page.field]]
+kind = "text"
+key = "environment"
+label = "Variables"
+help = "Like LANG=C DEBUG=1, with spaces between them."

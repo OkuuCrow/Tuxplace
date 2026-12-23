@@ -1,0 +1,13 @@
+[[page]]
+tab = "Retro"
+title = "Pretend it's an old screen"
+
+[[page.field]]
+kind = "radio"
+key = "screen.retro"
+label = "Resolution"
+options = [["", "Off"], ["640x480", "640 x 480"], ["1024x768", "1024 x 768"]]
+
+[[page.field]]
+kind = "note"
+label = "The desktop gets drawn at that size, with black bars around it."

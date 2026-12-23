@@ -1,0 +1,28 @@
+[[page]]
+tab = "File"
+title = "On the drive"
+
+[[page.field]]
+kind = "fact"
+key = "fact.path"
+label = "Path"
+
+[[page.field]]
+kind = "size"
+key = "fact.size"
+label = "Size"
+
+[[page.field]]
+kind = "date"
+key = "fact.modified"
+label = "Last change"
+
+[[page.field]]
+kind = "fact"
+key = "fact.target"
+label = "Original"
+
+[[page.field]]
+kind = "text"
+key = "comment"
+label = "Comment"

@@ -1,0 +1,25 @@
+[[page]]
+tab = "Lockup"
+
+[[page.field]]
+kind = "number"
+key = "lock.after"
+label = "Lock after (minutes)"
+max = 240.0
+help = "0 means never."
+
+[[page.field]]
+kind = "switch"
+key = "lock.on_suspend"
+label = "Lock before suspending"
+
+[[page.field]]
+kind = "text"
+key = "lock.message"
+label = "Message"
+help = "This shows up on the locked screen."
+
+[[page.field]]
+kind = "button"
+key = "lock"
+label = "Lock now"

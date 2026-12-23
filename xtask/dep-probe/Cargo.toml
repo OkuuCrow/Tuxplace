@@ -8,8 +8,11 @@ license.workspace = true
 publish.workspace = true
 
 [dependencies]
+async-channel.workspace = true
+blocking.workspace = true
 calloop.workspace = true
 clap.workspace = true
+gdk4-wayland.workspace = true
 gtk4.workspace = true
 gtk4-layer-shell.workspace = true
 hound.workspace = true
@@ -23,6 +26,8 @@ smithay.workspace = true
 tiny-skia.workspace = true
 toml.workspace = true
 tracing.workspace = true
+tracing-subscriber.workspace = true
 wasmi.workspace = true
 xattr.workspace = true
+xcursor.workspace = true
 zbus.workspace = true

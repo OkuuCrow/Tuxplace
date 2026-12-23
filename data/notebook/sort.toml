@@ -1,0 +1,19 @@
+[[page]]
+tab = "Sort"
+title = "Order"
+
+[[page.field]]
+kind = "radio"
+key = "sort"
+label = "Sort by"
+options = [["name", "Name"], ["class", "Kind"], ["size", "Size"], ["modified", "Last change"]]
+
+[[page.field]]
+kind = "switch"
+key = "sort-reverse"
+label = "The other way around"
+
+[[page.field]]
+kind = "switch"
+key = "folders-last"
+label = "Don't put folders first"

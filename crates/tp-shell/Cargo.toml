@@ -1,6 +1,6 @@
 [package]
 name = "tp-shell"
-description = "The Tuxplace desktop surface and folder windows."
+description = "The desktop, folder windows and settings notebooks."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -8,4 +8,13 @@ license.workspace = true
 publish.workspace = true
 
 [dependencies]
+async-channel.workspace = true
+gtk4-layer-shell.workspace = true
+rustix.workspace = true
+serde.workspace = true
+toml.workspace = true
 tp-common.workspace = true
+tp-notebook.workspace = true
+tp-ui.workspace = true
+tracing.workspace = true
+zbus.workspace = true

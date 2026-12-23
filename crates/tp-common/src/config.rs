@@ -313,6 +313,15 @@ pub struct Access {
 }
 
 impl Config {
+    /// Icon names on the desktop have to stay readable on whatever color is behind them.
+    pub fn desktop_text(&self, usual: Color) -> Color {
+        match self.desktop.color {
+            Some(color) if color.is_light() => Color::BLACK,
+            Some(_) => Color::WHITE,
+            None => usual,
+        }
+    }
+
     pub fn path() -> PathBuf {
         paths::config_dir().join("config.toml")
     }

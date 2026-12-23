@@ -1,0 +1,27 @@
+[[page]]
+tab = "Drive"
+
+[[page.field]]
+kind = "fact"
+key = "fact.device"
+label = "Device"
+
+[[page.field]]
+kind = "fact"
+key = "fact.filesystem"
+label = "Filesystem"
+
+[[page.field]]
+kind = "size"
+key = "fact.size"
+label = "Size"
+
+[[page.field]]
+kind = "size"
+key = "fact.free"
+label = "Free"
+
+[[page.field]]
+kind = "fact"
+key = "fact.path"
+label = "Mounted at"

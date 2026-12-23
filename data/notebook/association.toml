@@ -1,0 +1,13 @@
+[[page]]
+tab = "Association"
+title = "What it opens"
+
+[[page.field]]
+kind = "fact"
+key = "fact.types"
+label = "File types"
+
+[[page.field]]
+kind = "fact"
+key = "fact.categories"
+label = "Categories"

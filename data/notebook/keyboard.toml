@@ -1,0 +1,40 @@
+[[page]]
+tab = "Keyboard"
+minor = "Layout"
+help = "keys"
+
+[[page.field]]
+kind = "text"
+key = "keyboard.layout"
+label = "Layout"
+help = "A code like us or de. Several can go in with commas, like us,de."
+
+[[page.field]]
+kind = "text"
+key = "keyboard.variant"
+label = "Variant"
+
+[[page.field]]
+kind = "text"
+key = "keyboard.options"
+label = "Options"
+help = "Like grp:alt_shift_toggle, which switches layouts with Alt+Shift."
+
+[[page]]
+tab = "Keyboard"
+minor = "Repeat"
+
+[[page.field]]
+kind = "slider"
+key = "keyboard.repeat_rate"
+label = "Speed"
+min = 0.0
+max = 80.0
+
+[[page.field]]
+kind = "slider"
+key = "keyboard.repeat_delay"
+label = "Wait before repeating"
+min = 100.0
+max = 1000.0
+step = 50.0

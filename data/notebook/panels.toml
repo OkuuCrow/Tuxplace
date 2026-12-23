@@ -1,0 +1,72 @@
+[[page]]
+tab = "TuxPad"
+title = "The Era 3 panel"
+
+[[page.field]]
+kind = "choice"
+key = "pad.edge"
+label = "Edge"
+options = [["bottom", "Bottom"], ["top", "Top"], ["left", "Left"], ["right", "Right"]]
+
+[[page.field]]
+kind = "switch"
+key = "pad.vertical"
+label = "Stand it up"
+
+[[page.field]]
+kind = "switch"
+key = "pad.on_top"
+label = "Keep it above windows"
+
+[[page.field]]
+kind = "switch"
+key = "pad.autohide"
+label = "Hide it until the pointer comes close"
+
+[[page.field]]
+kind = "choice"
+key = "pad.icon_size"
+label = "Icon size"
+options = [["32", "Normal"], ["16", "Small"], ["48", "Large"]]
+
+[[page.field]]
+kind = "choice"
+key = "pad.screens"
+label = "Screens"
+options = [["primary", "Only the first one"], ["all", "All of them"]]
+
+[[page]]
+tab = "TuxCenter"
+title = "The Era 4 panel"
+
+[[page.field]]
+kind = "choice"
+key = "center.edge"
+label = "Edge"
+options = [["top", "Top"], ["bottom", "Bottom"]]
+
+[[page.field]]
+kind = "switch"
+key = "center.autohide"
+label = "Hide it until the pointer comes close"
+
+[[page.field]]
+kind = "switch"
+key = "center.clock_24h"
+label = "24 hour clock"
+
+[[page.field]]
+kind = "switch"
+key = "center.clock_seconds"
+label = "Show seconds"
+
+[[page.field]]
+kind = "switch"
+key = "center.quick_menu"
+label = "Turn on the Quick Menu"
+
+[[page.field]]
+kind = "choice"
+key = "center.screens"
+label = "Screens"
+options = [["primary", "Only the first one"], ["all", "All of them"]]

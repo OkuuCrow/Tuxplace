@@ -1,0 +1,30 @@
+[[page]]
+tab = "Program"
+title = "What it runs"
+
+[[page.field]]
+kind = "text"
+key = "entry.Name"
+label = "Name"
+
+[[page.field]]
+kind = "text"
+key = "entry.Exec"
+label = "Command"
+help = "The program and its parameters. %f stands for a file you drop on it."
+
+[[page.field]]
+kind = "text"
+key = "entry.Path"
+label = "Working folder"
+
+[[page.field]]
+kind = "text"
+key = "entry.URL"
+label = "Web address"
+help = "Only for objects that open a web page."
+
+[[page.field]]
+kind = "fact"
+key = "fact.path"
+label = "Saved in"

@@ -1,0 +1,8 @@
+[[page]]
+tab = "Window"
+
+[[page.field]]
+kind = "radio"
+key = "open-again"
+label = "When it's already open"
+options = [["show", "Show the open window"], ["new", "Open another window"]]

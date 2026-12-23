@@ -1,0 +1,14 @@
+[[page]]
+tab = "Include"
+title = "What shows up"
+
+[[page.field]]
+kind = "text"
+key = "include"
+label = "Only show"
+help = "Patterns like *.txt, with spaces between them. Folders always show up."
+
+[[page.field]]
+kind = "switch"
+key = "show-hidden"
+label = "Show hidden files"

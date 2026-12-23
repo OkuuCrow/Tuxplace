@@ -1,0 +1,17 @@
+[[page]]
+tab = "Power"
+title = "Saving power"
+
+[[page.field]]
+kind = "number"
+key = "power.blank_after"
+label = "Turn the screen off after (minutes)"
+max = 240.0
+help = "0 means never."
+
+[[page.field]]
+kind = "number"
+key = "power.suspend_after"
+label = "Suspend after (minutes)"
+max = 240.0
+help = "0 means never."

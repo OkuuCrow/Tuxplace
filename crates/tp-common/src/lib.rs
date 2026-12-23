@@ -4,6 +4,7 @@
 pub mod bus;
 pub mod color;
 pub mod config;
+pub mod css;
 pub mod desktop_entry;
 pub mod era;
 pub mod i18n;

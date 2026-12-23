@@ -1,0 +1,25 @@
+[[page]]
+tab = "General"
+title = "Name and icon"
+help = "objects"
+
+[[page.field]]
+kind = "fact"
+key = "fact.title"
+label = "Name"
+
+[[page.field]]
+kind = "icon"
+key = "icon"
+label = "Icon"
+help = "The name of an icon, or the full path to a picture."
+
+[[page.field]]
+kind = "color"
+key = "text-color"
+label = "Name color"
+
+[[page.field]]
+kind = "fact"
+key = "fact.class"
+label = "Class"

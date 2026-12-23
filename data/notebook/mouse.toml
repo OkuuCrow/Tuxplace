@@ -1,0 +1,45 @@
+[[page]]
+tab = "Mouse"
+minor = "Buttons"
+help = "keys"
+
+[[page.field]]
+kind = "switch"
+key = "mouse.left_handed"
+label = "Swap the left and right buttons"
+
+[[page.field]]
+kind = "radio"
+key = "mouse.drag_button"
+label = "Drag objects with"
+options = [["2", "The right button, like in the old days"], ["1", "The left button"]]
+
+[[page.field]]
+kind = "slider"
+key = "mouse.double_click_ms"
+label = "Double-click time"
+min = 150.0
+max = 1000.0
+step = 50.0
+
+[[page]]
+tab = "Mouse"
+minor = "Moving"
+
+[[page.field]]
+kind = "slider"
+key = "mouse.speed"
+label = "Speed"
+min = -1.0
+max = 1.0
+step = 0.1
+
+[[page.field]]
+kind = "switch"
+key = "mouse.natural_scroll"
+label = "Scroll like on a phone"
+
+[[page.field]]
+kind = "switch"
+key = "mouse.tap_to_click"
+label = "Tap the touchpad to click"
