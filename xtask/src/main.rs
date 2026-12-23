@@ -7,6 +7,7 @@ mod distro;
 mod install;
 mod names;
 mod package;
+mod pot;
 mod rules;
 mod shots;
 
@@ -52,6 +53,8 @@ enum Task {
         #[arg(long, value_enum)]
         only: Vec<Distro>,
     },
+    /// Collect all visible texts for translators
+    Pot,
     /// Compare pictures of the desktop with the saved ones
     ScreenshotDiff {
         /// Save new pictures instead of comparing
@@ -68,6 +71,7 @@ fn main() -> ExitCode {
         Task::CheckNames => names::run(),
         Task::Install(options) => install::run(&options),
         Task::Package { only } => package::run(&Distro::pick(&only)),
+        Task::Pot => pot::run(),
         Task::ScreenshotDiff { update } => shots::run(update),
     };
     match result {

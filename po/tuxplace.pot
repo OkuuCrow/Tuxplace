@@ -1,0 +1,2091 @@
+# Every text in Tuxplace. `cargo xtask pot` makes this file.
+msgid ""
+msgstr ""
+"Project-Id-Version: tuxplace\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: crates/tp-shell/src/settings.rs
+msgid "%1 - Settings"
+msgstr ""
+
+#: crates/tp-shell/src/tools/tasks.rs
+msgid "%1 can't save anything if you force it to end."
+msgstr ""
+
+#: crates/tp-shell/src/pages/computer.rs
+msgid "%1 h %2 min"
+msgstr ""
+
+#: crates/tp-shell/src/pane.rs
+msgid "%1 objects"
+msgstr ""
+
+#: crates/tp-shell/src/actions.rs
+msgid "%1 objects will be gone for good. This can't be undone."
+msgstr ""
+
+#: crates/tp-panel-core/src/system.rs
+msgid "%1 of %2 free on %3"
+msgstr ""
+
+#: crates/tp-shell/src/pane.rs
+msgid "%1 of %2 selected"
+msgstr ""
+
+#: crates/tp-shell/src/tools/tasks.rs
+msgid "%1 tasks, %2 of memory"
+msgstr ""
+
+#: crates/tp-lock/src/draw.rs
+msgid "%1's password:"
+msgstr ""
+
+#: data/notebook/screen.toml
+msgid "1024 x 768"
+msgstr ""
+
+#: data/notebook/panels.toml
+msgid "24 hour clock"
+msgstr ""
+
+#: data/notebook/screen.toml
+msgid "640 x 480"
+msgstr ""
+
+#: crates/tp-shell/src/pages/computer.rs
+msgid "A desktop where everything is an object."
+msgstr ""
+
+#: crates/tp-shell/src/pages/computer.rs
+msgid "About"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+#: crates/tp-shell/src/tools/help.rs
+msgid "About Objects"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+#: crates/tp-shell/src/pages/computer.rs
+msgid "About Tuxplace"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+msgid "Accessibility"
+msgstr ""
+
+#: crates/tp-polkit/src/dialog.rs
+msgid "Action: %1"
+msgstr ""
+
+#: crates/tp-shell/src/pages/look.rs
+msgid "Add a color..."
+msgstr ""
+
+#: crates/tp-shell/src/pages/look.rs
+msgid "Add a font..."
+msgstr ""
+
+#: crates/tp-shell/src/pages/people.rs
+msgid "Admin"
+msgstr ""
+
+#: crates/tp-shell/src/pages/people.rs
+msgid "Admin on/off"
+msgstr ""
+
+#: data/notebook/panels.toml
+msgid "All of them"
+msgstr ""
+
+#: crates/tp-shell/src/tools/wizard.rs
+msgid "All set"
+msgstr ""
+
+#: data/notebook/view.toml
+msgid "Always in rows"
+msgstr ""
+
+#: crates/tp-shell/src/actions.rs
+msgid "Always use this one"
+msgstr ""
+
+#: data/notebook/view.toml
+msgid "Anywhere"
+msgstr ""
+
+#: crates/tp-shell/src/pages/people.rs
+msgid "Apps"
+msgstr ""
+
+#: crates/tp-shell/src/pages/people.rs
+msgid "Archives"
+msgstr ""
+
+#: crates/tp-shell/src/folder.rs
+msgid "Arrange"
+msgstr ""
+
+#: crates/tp-shell/src/pages/computer.rs
+msgid "Artwork"
+msgstr ""
+
+#: crates/tp-shell/src/pages/devices.rs
+msgid "As fast as possible"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+msgid "Assistance Center"
+msgstr ""
+
+#: data/notebook/association.toml
+msgid "Association"
+msgstr ""
+
+#: data/notebook/background.toml
+msgid "Automatic"
+msgstr ""
+
+#: crates/tp-shell/src/pages/look.rs
+msgid "Back to normal"
+msgstr ""
+
+#: crates/tp-shell/src/pages/look.rs
+msgid "Back to the scheme's colors"
+msgstr ""
+
+#: data/notebook/background.toml
+#: data/notebook/view.toml
+msgid "Background"
+msgstr ""
+
+#: crates/tp-shell/src/pages/devices.rs
+msgid "Balanced"
+msgstr ""
+
+#: crates/tp-shell/src/pages/devices.rs
+msgid "Battery"
+msgstr ""
+
+#: crates/tp-shell/src/pages/devices.rs
+msgid "Battery and brightness"
+msgstr ""
+
+#: crates/tp-panel-core/src/status.rs
+msgid "Battery: %1%"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+#: crates/tp-shell/src/pages/bluetooth.rs
+msgid "Bluetooth"
+msgstr ""
+
+#: data/notebook/panels.toml
+msgid "Bottom"
+msgstr ""
+
+#: crates/tp-shell/src/pages/devices.rs
+msgid "Brightness"
+msgstr ""
+
+#: data/notebook/mouse.toml
+msgid "Buttons"
+msgstr ""
+
+#: crates/tp-shell/src/pages/network.rs
+msgid "Cable"
+msgstr ""
+
+#: data/notebook/details.toml
+msgid "Can be changed"
+msgstr ""
+
+#: crates/tp-polkit/src/dialog.rs
+#: crates/tp-shell/src/actions.rs
+#: crates/tp-shell/src/pages/mod.rs
+#: crates/tp-shell/src/pages/people.rs
+#: crates/tp-ui/src/dialog.rs
+msgid "Cancel"
+msgstr ""
+
+#: crates/tp-shell/src/pages/devices.rs
+msgid "Cancel it"
+msgstr ""
+
+#: crates/tp-lock/src/draw.rs
+msgid "Caps Lock is on."
+msgstr ""
+
+#: data/notebook/association.toml
+msgid "Categories"
+msgstr ""
+
+#: data/notebook/background.toml
+#: data/notebook/view.toml
+msgid "Center it"
+msgstr ""
+
+#: crates/tp-shell/src/pages/people.rs
+msgid "Change my password..."
+msgstr ""
+
+#: crates/tp-shell/src/pages/look.rs
+msgid "Change single colors"
+msgstr ""
+
+#: crates/tp-lock/src/draw.rs
+#: crates/tp-polkit/src/dialog.rs
+msgid "Checking..."
+msgstr ""
+
+#: data/notebook/general.toml
+msgid "Class"
+msgstr ""
+
+#: crates/tp-shell/src/pages/look.rs
+msgid "Click a scheme to use it, or drag it onto the desktop or a folder."
+msgstr ""
+
+#: crates/tp-shell/src/tools/wizard.rs
+msgid "Click one to try it. The whole desktop changes right away."
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+msgid "Clock"
+msgstr ""
+
+#: crates/tp-notify/src/popups.rs
+#: crates/tp-shell/src/folder.rs
+#: crates/tp-wm/src/menu.rs
+msgid "Close"
+msgstr ""
+
+#: crates/tp-shell/src/pages/computer.rs
+msgid "Code"
+msgstr ""
+
+#: data/notebook/view.toml
+msgid "Color"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+msgid "Color Palette"
+msgstr ""
+
+#: crates/tp-shell/src/pages/look.rs
+msgid "Color schemes"
+msgstr ""
+
+#: crates/tp-shell/src/pages/look.rs
+msgid "Colors"
+msgstr ""
+
+#: data/notebook/menu.toml
+#: data/notebook/program.toml
+msgid "Command"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+msgid "Command Prompts"
+msgstr ""
+
+#: crates/tp-om/src/model.rs
+#: data/notebook/file.toml
+msgid "Comment"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+#: crates/tp-shell/src/pages/computer.rs
+msgid "Computer"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+msgid "Connections"
+msgstr ""
+
+#: crates/tp-shell/src/pages/people.rs
+msgid "Create"
+msgstr ""
+
+#: crates/tp-om/src/model.rs
+#: crates/tp-shell/src/folder.rs
+msgid "Create shadow"
+msgstr ""
+
+#: crates/tp-shell/src/pages/computer.rs
+msgid "Date"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+#: crates/tp-shell/src/pages/computer.rs
+msgid "Date & Time"
+msgstr ""
+
+#: crates/tp-shell/src/pages/computer.rs
+msgid "Date and time"
+msgstr ""
+
+#: crates/tp-shell/src/pages/computer.rs
+msgid "Dates and numbers"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+msgid "Default Apps"
+msgstr ""
+
+#: crates/tp-shell/src/pages/look.rs
+msgid "DejaVu Sans 9"
+msgstr ""
+
+#: crates/tp-shell/src/pages/look.rs
+msgid "DejaVu Sans Mono 9"
+msgstr ""
+
+#: crates/tp-shell/src/pages/look.rs
+msgid "DejaVu Serif 10"
+msgstr ""
+
+#: crates/tp-shell/src/actions.rs
+msgid "Delete"
+msgstr ""
+
+#: crates/tp-om/src/model.rs
+msgid "Delete forever..."
+msgstr ""
+
+#: crates/tp-shell/src/folder.rs
+msgid "Deselect all"
+msgstr ""
+
+#: crates/tp-om/src/model.rs
+#: crates/tp-shell/src/desktop.rs
+msgid "Desktop"
+msgstr ""
+
+#: crates/tp-panel-core/src/windows.rs
+msgid "Desktop %1"
+msgstr ""
+
+#: crates/tp-shell/src/folder.rs
+#: data/notebook/details.toml
+#: data/notebook/view.toml
+msgid "Details"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+msgid "Development"
+msgstr ""
+
+#: crates/tp-shell/src/pages/devices.rs
+#: data/notebook/disk.toml
+msgid "Device"
+msgstr ""
+
+#: crates/tp-shell/src/pages/people.rs
+msgid "Documents"
+msgstr ""
+
+#: crates/tp-shell/src/pages/bluetooth.rs
+msgid "Does the other device show %1 too?"
+msgstr ""
+
+#: data/notebook/sort.toml
+msgid "Don't put folders first"
+msgstr ""
+
+#: data/notebook/mouse.toml
+msgid "Double-click time"
+msgstr ""
+
+#: crates/tp-shell/src/pages/look.rs
+msgid "Drag a color somewhere"
+msgstr ""
+
+#: crates/tp-shell/src/pages/look.rs
+msgid "Drag a font somewhere"
+msgstr ""
+
+#: data/notebook/mouse.toml
+msgid "Drag objects with"
+msgstr ""
+
+#: crates/tp-shell/src/tools/wizard.rs
+msgid "Drag something out of Templates to make a new one of it."
+msgstr ""
+
+#: crates/tp-pad/src/main.rs
+msgid "Drag this to move TuxPad"
+msgstr ""
+
+#: crates/tp-shell/src/tools/wizard.rs
+msgid "Drag with the _left button, like elsewhere"
+msgstr ""
+
+#: crates/tp-shell/src/tools/wizard.rs
+msgid "Drag with the _right button"
+msgstr ""
+
+#: crates/tp-center/src/main.rs
+msgid "Drawer"
+msgstr ""
+
+#: data/notebook/disk.toml
+msgid "Drive"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+msgid "Drives"
+msgstr ""
+
+#: crates/tp-shell/src/pages/look.rs
+msgid "Drop a color on the desktop, a folder, a title bar or the name below an icon. Double-click your own colors to change them."
+msgstr ""
+
+#: crates/tp-shell/src/pages/look.rs
+msgid "Drop a font on a folder, a title bar or the name below an icon."
+msgstr ""
+
+#: crates/tp-panel-core/src/object.rs
+msgid "Drop objects here to fill this drawer."
+msgstr ""
+
+#: crates/tp-shell/src/tools/wizard.rs
+#: data/notebook/access.toml
+msgid "Easier to see"
+msgstr ""
+
+#: data/notebook/panels.toml
+msgid "Edge"
+msgstr ""
+
+#: crates/tp-shell/src/folder.rs
+msgid "Edit"
+msgstr ""
+
+#: crates/tp-om/src/model.rs
+msgid "Eject"
+msgstr ""
+
+#: crates/tp-shell/src/pages/people.rs
+msgid "Email"
+msgstr ""
+
+#: crates/tp-panel-core/src/object.rs
+#: crates/tp-shell/src/actions.rs
+msgid "Empty it"
+msgstr ""
+
+#: crates/tp-panel-core/src/object.rs
+#: crates/tp-shell/src/actions.rs
+msgid "Empty the shredder"
+msgstr ""
+
+#: crates/tp-shell/src/tools/tasks.rs
+msgid "End it anyway"
+msgstr ""
+
+#: data/notebook/menu.toml
+msgid "Entry"
+msgstr ""
+
+#: crates/tp-shell/src/pages/look.rs
+msgid "Era"
+msgstr ""
+
+#: data/notebook/sound.toml
+msgid "Events"
+msgstr ""
+
+#: crates/tp-shell/src/tools/wizard.rs
+msgid "Every object has Settings. They're in its menu."
+msgstr ""
+
+#: crates/tp-panel-core/src/object.rs
+#: crates/tp-shell/src/actions.rs
+msgid "Everything in the shredder will be gone for good."
+msgstr ""
+
+#: crates/tp-om/src/model.rs
+msgid "Exec"
+msgstr ""
+
+#: data/notebook/file.toml
+msgid "File"
+msgstr ""
+
+#: data/notebook/association.toml
+msgid "File types"
+msgstr ""
+
+#: data/notebook/disk.toml
+msgid "Filesystem"
+msgstr ""
+
+#: data/notebook/background.toml
+msgid "Fill the screen"
+msgstr ""
+
+#: data/notebook/view.toml
+msgid "Fill the window"
+msgstr ""
+
+#: crates/tp-pad/src/main.rs
+#: crates/tp-shell/src/actions.rs
+#: crates/tp-shell/src/folder.rs
+msgid "Find"
+msgstr ""
+
+#: crates/tp-shell/src/actions.rs
+msgid "Find objects whose name contains this. Patterns like *.txt work too."
+msgstr ""
+
+#: crates/tp-shell/src/folder.rs
+msgid "Find..."
+msgstr ""
+
+#: data/notebook/background.toml
+msgid "Fit the screen"
+msgstr ""
+
+#: data/notebook/view.toml
+msgid "Fit the window"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+#: crates/tp-shell/src/folder.rs
+msgid "Folder"
+msgstr ""
+
+#: data/notebook/view.toml
+msgid "Font"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+msgid "Font Palette"
+msgstr ""
+
+#: crates/tp-shell/src/pages/look.rs
+msgid "Fonts"
+msgstr ""
+
+#: crates/tp-shell/src/pages/people.rs
+msgid "For everything else, right-click a file and pick \"Open with\"."
+msgstr ""
+
+#: data/notebook/details.toml
+msgid "For the curious"
+msgstr ""
+
+#: crates/tp-shell/src/tools/tasks.rs
+msgid "Force it to end"
+msgstr ""
+
+#: crates/tp-shell/src/actions.rs
+msgid "Found: %1"
+msgstr ""
+
+#: crates/tp-panel-core/src/system.rs
+#: data/notebook/disk.toml
+msgid "Free"
+msgstr ""
+
+#: crates/tp-shell/src/pages/people.rs
+msgid "Full name"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+msgid "Games"
+msgstr ""
+
+#: data/notebook/general.toml
+msgid "General"
+msgstr ""
+
+#: data/notebook/windows.toml
+msgid "Go into the Minimized Window Viewer"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+msgid "Graphics"
+msgstr ""
+
+#: crates/tp-shell/src/folder.rs
+#: crates/tp-shell/src/tools/help.rs
+msgid "Help"
+msgstr ""
+
+#: crates/tp-shell/src/tools/wizard.rs
+msgid "Here everything is an object: your files, the drives, the clock and even the shredder. They all work the same way, so there isn't much to learn."
+msgstr ""
+
+#: crates/tp-wm/src/menu.rs
+msgid "Hide"
+msgstr ""
+
+#: data/notebook/panels.toml
+msgid "Hide it until the pointer comes close"
+msgstr ""
+
+#: data/notebook/windows.toml
+msgid "Hide, except in the window list"
+msgstr ""
+
+#: crates/tp-shell/src/tools/wizard.rs
+msgid "High _contrast colors"
+msgstr ""
+
+#: data/notebook/access.toml
+msgid "High contrast"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+msgid "Home"
+msgstr ""
+
+#: data/notebook/view.toml
+msgid "How it looks inside"
+msgstr ""
+
+#: data/notebook/session.toml
+msgid "How it starts"
+msgstr ""
+
+#: crates/tp-shell/src/pages/devices.rs
+msgid "I can't find a sound card, or PipeWire isn't running."
+msgstr ""
+
+#: crates/tp-shell/src/actions.rs
+msgid "I couldn't find anything."
+msgstr ""
+
+#: crates/tp-shell/src/pages/network.rs
+msgid "I couldn't join %1. Maybe the password is wrong."
+msgstr ""
+
+#: crates/tp-shell/src/tools/wizard.rs
+msgid "I'm left-_handed, so swap the buttons"
+msgstr ""
+
+#: crates/tp-om/src/model.rs
+#: data/notebook/general.toml
+msgid "Icon"
+msgstr ""
+
+#: data/notebook/view.toml
+msgid "Icon positions"
+msgstr ""
+
+#: data/notebook/panels.toml
+#: data/notebook/view.toml
+msgid "Icon size"
+msgstr ""
+
+#: crates/tp-shell/src/folder.rs
+#: data/notebook/view.toml
+msgid "Icons"
+msgstr ""
+
+#: data/notebook/include.toml
+msgid "Include"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+msgid "Information"
+msgstr ""
+
+#: data/notebook/details.toml
+msgid "Inode"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+msgid "Internet"
+msgstr ""
+
+#: crates/tp-shell/src/pages/look.rs
+msgid "It changes right away. Your apps stay open."
+msgstr ""
+
+#: crates/tp-shell/src/pages/network.rs
+msgid "Join a network"
+msgstr ""
+
+#: data/notebook/panels.toml
+msgid "Keep it above windows"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+#: data/notebook/keyboard.toml
+msgid "Keyboard"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+#: crates/tp-shell/src/tools/help.rs
+msgid "Keys and Mouse"
+msgstr ""
+
+#: crates/tp-shell/src/folder.rs
+msgid "Keys and mouse"
+msgstr ""
+
+#: crates/tp-shell/src/pane.rs
+#: data/notebook/sort.toml
+msgid "Kind"
+msgstr ""
+
+#: crates/tp-shell/src/pages/computer.rs
+msgid "Language"
+msgstr ""
+
+#: crates/tp-shell/src/pages/computer.rs
+msgid "Language and formats"
+msgstr ""
+
+#: data/notebook/panels.toml
+#: data/notebook/view.toml
+msgid "Large"
+msgstr ""
+
+#: crates/tp-shell/src/tools/wizard.rs
+msgid "Large _icons"
+msgstr ""
+
+#: crates/tp-shell/src/tools/wizard.rs
+msgid "Large _pointer"
+msgstr ""
+
+#: data/notebook/access.toml
+msgid "Large icons"
+msgstr ""
+
+#: data/notebook/access.toml
+msgid "Large pointer"
+msgstr ""
+
+#: crates/tp-shell/src/pane.rs
+#: data/notebook/file.toml
+#: data/notebook/sort.toml
+msgid "Last change"
+msgstr ""
+
+#: data/notebook/keyboard.toml
+msgid "Layout"
+msgstr ""
+
+#: data/notebook/panels.toml
+msgid "Left"
+msgstr ""
+
+#: crates/tp-shell/src/pages/look.rs
+msgid "Liberation Sans 10"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+#: crates/tp-shell/src/pages/computer.rs
+#: crates/tp-shell/src/tools/help.rs
+msgid "License"
+msgstr ""
+
+#: crates/tp-om/src/model.rs
+msgid "Link"
+msgstr ""
+
+#: crates/tp-shell/src/pages/computer.rs
+msgid "Linux"
+msgstr ""
+
+#: crates/tp-shell/src/pages/computer.rs
+msgid "Linux version"
+msgstr ""
+
+#: crates/tp-shell/src/pages/computer.rs
+msgid "Locale"
+msgstr ""
+
+#: data/notebook/lockup.toml
+msgid "Lock after (minutes)"
+msgstr ""
+
+#: data/notebook/lockup.toml
+msgid "Lock before suspending"
+msgstr ""
+
+#: data/notebook/lockup.toml
+msgid "Lock now"
+msgstr ""
+
+#: crates/tp-lock/src/draw.rs
+#: crates/tp-om/src/system.rs
+#: crates/tp-pad/src/main.rs
+#: data/notebook/lockup.toml
+msgid "Lockup"
+msgstr ""
+
+#: crates/tp-shell/src/actions.rs
+msgid "Log out"
+msgstr ""
+
+#: crates/tp-shell/src/pages/people.rs
+msgid "Login name"
+msgstr ""
+
+#: crates/tp-shell/src/pages/computer.rs
+msgid "Look"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+#: crates/tp-pad/src/main.rs
+msgid "Look Era"
+msgstr ""
+
+#: crates/tp-om/src/model.rs
+#: crates/tp-shell/src/folder.rs
+msgid "Make a copy"
+msgstr ""
+
+#: crates/tp-shell/src/pages/devices.rs
+msgid "Make it the default"
+msgstr ""
+
+#: crates/tp-om/src/model.rs
+msgid "Make template"
+msgstr ""
+
+#: crates/tp-wm/src/menu.rs
+msgid "Maximize"
+msgstr ""
+
+#: crates/tp-shell/src/pages/people.rs
+msgid "May change the system"
+msgstr ""
+
+#: crates/tp-shell/src/pages/computer.rs
+#: crates/tp-shell/src/tools/tasks.rs
+msgid "Memory"
+msgstr ""
+
+#: crates/tp-center/src/main.rs
+#: data/notebook/menu.toml
+msgid "Menu"
+msgstr ""
+
+#: data/notebook/lockup.toml
+msgid "Message"
+msgstr ""
+
+#: crates/tp-shell/src/pages/devices.rs
+msgid "Microphone"
+msgstr ""
+
+#: data/notebook/windows.toml
+msgid "Middle click on the desktop shows the window list"
+msgstr ""
+
+#: crates/tp-wm/src/menu.rs
+msgid "Minimize"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+msgid "Minimized Window Viewer"
+msgstr ""
+
+#: data/notebook/windows.toml
+msgid "Minimized windows"
+msgstr ""
+
+#: crates/tp-shell/src/pages/computer.rs
+#: crates/tp-shell/src/pages/devices.rs
+msgid "Model"
+msgstr ""
+
+#: crates/tp-om/src/model.rs
+msgid "Mount"
+msgstr ""
+
+#: data/notebook/disk.toml
+msgid "Mounted at"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+#: data/notebook/mouse.toml
+msgid "Mouse"
+msgstr ""
+
+#: crates/tp-wm/src/menu.rs
+msgid "Move"
+msgstr ""
+
+#: crates/tp-pad/src/main.rs
+msgid "Move to the middle"
+msgstr ""
+
+#: data/notebook/mouse.toml
+msgid "Moving"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+msgid "Multimedia"
+msgstr ""
+
+#: crates/tp-shell/src/pages/people.rs
+msgid "Music"
+msgstr ""
+
+#: crates/tp-shell/src/pages/devices.rs
+msgid "Mute"
+msgstr ""
+
+#: crates/tp-om/src/model.rs
+#: crates/tp-shell/src/pages/computer.rs
+#: crates/tp-shell/src/pane.rs
+#: crates/tp-shell/src/tools/tasks.rs
+#: data/notebook/general.toml
+#: data/notebook/program.toml
+#: data/notebook/sort.toml
+msgid "Name"
+msgstr ""
+
+#: data/notebook/general.toml
+msgid "Name and icon"
+msgstr ""
+
+#: data/notebook/general.toml
+msgid "Name color"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+msgid "Network"
+msgstr ""
+
+#: crates/tp-shell/src/pages/network.rs
+msgid "NetworkManager isn't running."
+msgstr ""
+
+#: crates/tp-shell/src/pane.rs
+msgid "New"
+msgstr ""
+
+#: crates/tp-shell/src/folder.rs
+msgid "New folder"
+msgstr ""
+
+#: crates/tp-shell/src/pages/people.rs
+msgid "New user"
+msgstr ""
+
+#: crates/tp-shell/src/pages/people.rs
+msgid "New..."
+msgstr ""
+
+#: crates/tp-notebook/src/lib.rs
+msgid "Next page"
+msgstr ""
+
+#: crates/tp-shell/src/tools/wizard.rs
+msgid "Nice to meet you! I have a few quick questions, and then the desktop is all yours."
+msgstr ""
+
+#: crates/tp-shell/src/pages/look.rs
+msgid "Nimbus Sans 9"
+msgstr ""
+
+#: crates/tp-shell/src/pages/look.rs
+msgid "Nimbus Sans Bold 9"
+msgstr ""
+
+#: crates/tp-shell/src/pages/bluetooth.rs
+msgid "No"
+msgstr ""
+
+#: crates/tp-wm/src/menu.rs
+msgid "No windows are open"
+msgstr ""
+
+#: crates/tp-shell/src/pages/devices.rs
+#: data/notebook/panels.toml
+#: data/notebook/view.toml
+msgid "Normal"
+msgstr ""
+
+#: crates/tp-panel-core/src/status.rs
+msgid "Not connected"
+msgstr ""
+
+#: crates/tp-shell/src/pages/people.rs
+msgid "Nothing installed can do this"
+msgstr ""
+
+#: crates/tp-shell/src/pages/devices.rs
+msgid "Nothing's waiting. Drop a file on the printer."
+msgstr ""
+
+#: crates/tp-notify/src/popups.rs
+msgid "Notifications"
+msgstr ""
+
+#: crates/tp-shell/src/tools/tasks.rs
+msgid "Number"
+msgstr ""
+
+#: crates/tp-polkit/src/dialog.rs
+#: crates/tp-shell/src/actions.rs
+#: crates/tp-shell/src/pages/mod.rs
+#: crates/tp-ui/src/dialog.rs
+msgid "OK"
+msgstr ""
+
+#: data/notebook/screen.toml
+msgid "Off"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+msgid "Office"
+msgstr ""
+
+#: data/notebook/file.toml
+msgid "On the drive"
+msgstr ""
+
+#: crates/tp-shell/src/pages/mod.rs
+msgid "One moment..."
+msgstr ""
+
+#: data/notebook/include.toml
+msgid "Only show"
+msgstr ""
+
+#: data/notebook/panels.toml
+msgid "Only the first one"
+msgstr ""
+
+#: crates/tp-shell/src/actions.rs
+#: crates/tp-shell/src/folder.rs
+msgid "Open"
+msgstr ""
+
+#: data/notebook/window.toml
+msgid "Open another window"
+msgstr ""
+
+#: data/notebook/view.toml
+msgid "Open as"
+msgstr ""
+
+#: crates/tp-shell/src/folder.rs
+msgid "Open parent"
+msgstr ""
+
+#: crates/tp-pad/src/main.rs
+msgid "Open the drawer"
+msgstr ""
+
+#: crates/tp-shell/src/actions.rs
+msgid "Open with"
+msgstr ""
+
+#: crates/tp-om/src/model.rs
+msgid "Open|Open now"
+msgstr ""
+
+#: data/notebook/keyboard.toml
+msgid "Options"
+msgstr ""
+
+#: data/notebook/sort.toml
+msgid "Order"
+msgstr ""
+
+#: data/notebook/file.toml
+msgid "Original"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+msgid "Other"
+msgstr ""
+
+#: data/notebook/details.toml
+msgid "Owner's number"
+msgstr ""
+
+#: crates/tp-notebook/src/lib.rs
+#: crates/tp-shell/src/tools/wizard.rs
+msgid "Page %1 of %2"
+msgstr ""
+
+#: crates/tp-notebook/src/lib.rs
+msgid "Page back"
+msgstr ""
+
+#: crates/tp-shell/src/pages/look.rs
+msgid "Palette"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+msgid "Panels"
+msgstr ""
+
+#: crates/tp-polkit/src/dialog.rs
+msgid "Password needed"
+msgstr ""
+
+#: crates/tp-polkit/src/dialog.rs
+msgid "Password:"
+msgstr ""
+
+#: crates/tp-om/src/model.rs
+#: data/notebook/file.toml
+msgid "Path"
+msgstr ""
+
+#: crates/tp-shell/src/pages/devices.rs
+msgid "Percentage"
+msgstr ""
+
+#: data/notebook/details.toml
+msgid "Permissions"
+msgstr ""
+
+#: crates/tp-shell/src/pages/look.rs
+#: crates/tp-shell/src/tools/wizard.rs
+msgid "Pick a look"
+msgstr ""
+
+#: data/notebook/background.toml
+#: data/notebook/view.toml
+msgid "Picture"
+msgstr ""
+
+#: data/notebook/background.toml
+#: data/notebook/view.toml
+msgid "Picture size"
+msgstr ""
+
+#: crates/tp-shell/src/pages/people.rs
+msgid "Pictures"
+msgstr ""
+
+#: data/notebook/sound.toml
+msgid "Play sounds when things happen"
+msgstr ""
+
+#: crates/tp-shell/src/pages/computer.rs
+msgid "Please write it like 2025-12-31 23:59."
+msgstr ""
+
+#: crates/tp-shell/src/pages/devices.rs
+msgid "Position"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+#: data/notebook/power.toml
+msgid "Power"
+msgstr ""
+
+#: crates/tp-shell/src/pages/devices.rs
+msgid "Power mode"
+msgstr ""
+
+#: data/notebook/screen.toml
+msgid "Pretend it's an old screen"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+msgid "Printers"
+msgstr ""
+
+#: crates/tp-shell/src/settings.rs
+msgid "Problem"
+msgstr ""
+
+#: crates/tp-shell/src/pages/computer.rs
+#: crates/tp-shell/src/tools/tasks.rs
+msgid "Processor"
+msgstr ""
+
+#: crates/tp-ui/src/pulse.rs
+msgid "Processor %1, memory %2"
+msgstr ""
+
+#: crates/tp-shell/src/pages/devices.rs
+msgid "Profile"
+msgstr ""
+
+#: crates/tp-shell/src/pages/devices.rs
+msgid "Profiles"
+msgstr ""
+
+#: data/notebook/program.toml
+msgid "Program"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+msgid "Programs"
+msgstr ""
+
+#: crates/tp-om/src/model.rs
+msgid "Programs in the Programs folder belong to the system. Copy it somewhere else first."
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+msgid "Pulse"
+msgstr ""
+
+#: crates/tp-shell/src/actions.rs
+msgid "Put it to sleep"
+msgstr ""
+
+#: crates/tp-shell/src/pages/devices.rs
+msgid "Queue"
+msgstr ""
+
+#: crates/tp-shell/src/pages/computer.rs
+msgid "Read more"
+msgstr ""
+
+#: crates/tp-shell/src/folder.rs
+#: crates/tp-shell/src/pages/devices.rs
+msgid "Refresh"
+msgstr ""
+
+#: crates/tp-shell/src/pages/people.rs
+msgid "Remove"
+msgstr ""
+
+#: crates/tp-shell/src/pages/people.rs
+msgid "Remove %1? Their files stay in the home folder."
+msgstr ""
+
+#: crates/tp-shell/src/pages/people.rs
+msgid "Remove a user"
+msgstr ""
+
+#: crates/tp-shell/src/pages/people.rs
+msgid "Remove..."
+msgstr ""
+
+#: crates/tp-om/src/model.rs
+#: crates/tp-shell/src/folder.rs
+#: crates/tp-shell/src/pages/computer.rs
+msgid "Rename"
+msgstr ""
+
+#: crates/tp-shell/src/pages/people.rs
+msgid "Rename..."
+msgstr ""
+
+#: data/notebook/keyboard.toml
+msgid "Repeat"
+msgstr ""
+
+#: data/notebook/background.toml
+#: data/notebook/view.toml
+msgid "Repeat it"
+msgstr ""
+
+#: crates/tp-shell/src/pages/devices.rs
+#: data/notebook/screen.toml
+msgid "Resolution"
+msgstr ""
+
+#: crates/tp-shell/src/actions.rs
+msgid "Restart it"
+msgstr ""
+
+#: crates/tp-om/src/model.rs
+#: crates/tp-wm/src/menu.rs
+msgid "Restore"
+msgstr ""
+
+#: data/notebook/screen.toml
+msgid "Retro"
+msgstr ""
+
+#: data/notebook/panels.toml
+msgid "Right"
+msgstr ""
+
+#: crates/tp-shell/src/pages/devices.rs
+msgid "Rotation"
+msgstr ""
+
+#: crates/tp-shell/src/actions.rs
+msgid "Run"
+msgstr ""
+
+#: data/notebook/session.toml
+msgid "Run it in a terminal"
+msgstr ""
+
+#: crates/tp-shell/src/pages/computer.rs
+msgid "Running for"
+msgstr ""
+
+#: crates/tp-shell/src/pages/computer.rs
+msgid "Rust"
+msgstr ""
+
+#: crates/tp-shell/src/pages/look.rs
+msgid "Save my colors as a scheme..."
+msgstr ""
+
+#: crates/tp-shell/src/pages/devices.rs
+msgid "Save power"
+msgstr ""
+
+#: crates/tp-shell/src/pages/look.rs
+msgid "Save the colors"
+msgstr ""
+
+#: data/notebook/program.toml
+msgid "Saved in"
+msgstr ""
+
+#: data/notebook/power.toml
+msgid "Saving power"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+msgid "Scheme Palette"
+msgstr ""
+
+#: crates/tp-shell/src/pages/look.rs
+msgid "Schemes"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+msgid "Screen"
+msgstr ""
+
+#: crates/tp-shell/src/pages/devices.rs
+#: data/notebook/panels.toml
+msgid "Screens"
+msgstr ""
+
+#: data/notebook/mouse.toml
+msgid "Scroll like on a phone"
+msgstr ""
+
+#: crates/tp-shell/src/pages/bluetooth.rs
+msgid "Searching..."
+msgstr ""
+
+#: data/notebook/access.toml
+msgid "Seeing"
+msgstr ""
+
+#: crates/tp-shell/src/folder.rs
+msgid "Select all"
+msgstr ""
+
+#: crates/tp-shell/src/folder.rs
+msgid "Selected"
+msgstr ""
+
+#: crates/tp-wm/src/menu.rs
+msgid "Send to next desktop"
+msgstr ""
+
+#: crates/tp-om/src/model.rs
+msgid "Sent to the printer."
+msgstr ""
+
+#: data/notebook/session.toml
+msgid "Session"
+msgstr ""
+
+#: crates/tp-shell/src/pages/computer.rs
+msgid "Set"
+msgstr ""
+
+#: crates/tp-shell/src/pages/computer.rs
+msgid "Set it from the internet"
+msgstr ""
+
+#: crates/tp-om/src/model.rs
+#: crates/tp-pad/src/main.rs
+#: crates/tp-shell/src/folder.rs
+msgid "Settings"
+msgstr ""
+
+#: crates/tp-shell/src/tools/tasks.rs
+msgid "Show everyone's"
+msgstr ""
+
+#: data/notebook/include.toml
+msgid "Show hidden files"
+msgstr ""
+
+#: crates/tp-shell/src/tools/wizard.rs
+msgid "Show me the _tour"
+msgstr ""
+
+#: data/notebook/panels.toml
+msgid "Show seconds"
+msgstr ""
+
+#: data/notebook/window.toml
+msgid "Show the open window"
+msgstr ""
+
+#: crates/tp-om/src/model.rs
+#: crates/tp-shell/src/folder.rs
+msgid "Shred"
+msgstr ""
+
+#: crates/tp-shell/src/tools/wizard.rs
+msgid "Shredded something by accident? Press Ctrl+Z."
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+msgid "Shredder"
+msgstr ""
+
+#: crates/tp-pad/src/main.rs
+#: crates/tp-shell/src/actions.rs
+msgid "Shut down"
+msgstr ""
+
+#: crates/tp-shell/src/pane.rs
+#: crates/tp-wm/src/menu.rs
+#: data/notebook/disk.toml
+#: data/notebook/file.toml
+#: data/notebook/sort.toml
+msgid "Size"
+msgstr ""
+
+#: crates/tp-shell/src/pages/devices.rs
+msgid "Size of everything"
+msgstr ""
+
+#: data/notebook/panels.toml
+#: data/notebook/view.toml
+msgid "Small"
+msgstr ""
+
+#: crates/tp-shell/src/tools/wizard.rs
+msgid "Small icons and text look great, but only if you can read them."
+msgstr ""
+
+#: data/notebook/background.toml
+msgid "Snap icons to a grid"
+msgstr ""
+
+#: data/notebook/view.toml
+msgid "Snap to a grid"
+msgstr ""
+
+#: data/notebook/windows.toml
+msgid "Snap windows with Super and the arrow keys"
+msgstr ""
+
+#: data/notebook/sort.toml
+msgid "Sort"
+msgstr ""
+
+#: data/notebook/sort.toml
+msgid "Sort by"
+msgstr ""
+
+#: crates/tp-shell/src/folder.rs
+msgid "Sort|By kind"
+msgstr ""
+
+#: crates/tp-shell/src/folder.rs
+msgid "Sort|By last change"
+msgstr ""
+
+#: crates/tp-shell/src/folder.rs
+msgid "Sort|By name"
+msgstr ""
+
+#: crates/tp-shell/src/folder.rs
+msgid "Sort|By size"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+msgid "Sound"
+msgstr ""
+
+#: crates/tp-panel-core/src/status.rs
+msgid "Sound is off"
+msgstr ""
+
+#: crates/tp-shell/src/pages/computer.rs
+msgid "Sounds"
+msgstr ""
+
+#: crates/tp-shell/src/pages/devices.rs
+msgid "Speakers"
+msgstr ""
+
+#: crates/tp-shell/src/pages/devices.rs
+msgid "Speakers and microphones"
+msgstr ""
+
+#: data/notebook/keyboard.toml
+#: data/notebook/mouse.toml
+msgid "Speed"
+msgstr ""
+
+#: data/notebook/panels.toml
+msgid "Stand it up"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+msgid "Startup"
+msgstr ""
+
+#: crates/tp-shell/src/pages/devices.rs
+msgid "State"
+msgstr ""
+
+#: crates/tp-shell/src/pages/devices.rs
+msgid "Status"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+msgid "Sticky Note.note"
+msgstr ""
+
+#: data/notebook/power.toml
+msgid "Suspend after (minutes)"
+msgstr ""
+
+#: data/notebook/mouse.toml
+msgid "Swap the left and right buttons"
+msgstr ""
+
+#: crates/tp-om/src/model.rs
+#: crates/tp-om/src/system.rs
+#: crates/tp-shell/src/pages/computer.rs
+msgid "System"
+msgstr ""
+
+#: data/notebook/sound.toml
+msgid "System sounds"
+msgstr ""
+
+#: crates/tp-pad/src/main.rs
+msgid "Take it off TuxPad"
+msgstr ""
+
+#: data/notebook/mouse.toml
+msgid "Tap the touchpad to click"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+msgid "Task Manager"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+msgid "Templates"
+msgstr ""
+
+#: crates/tp-om/src/model.rs
+#: crates/tp-om/src/system.rs
+msgid "Terminal"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+msgid "Terminal (root)"
+msgstr ""
+
+#: crates/tp-shell/src/pages/look.rs
+msgid "Terminus 9"
+msgstr ""
+
+#: crates/tp-shell/src/pages/people.rs
+msgid "Text"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+msgid "Text Note.txt"
+msgstr ""
+
+#: data/notebook/access.toml
+msgid "Text size"
+msgstr ""
+
+#: crates/tp-ui/src/dialog.rs
+msgid "That didn't work"
+msgstr ""
+
+#: crates/tp-polkit/src/dialog.rs
+msgid "That didn't work. Please try again."
+msgstr ""
+
+#: crates/tp-ui/src/bus.rs
+msgid "That service isn't running."
+msgstr ""
+
+#: crates/tp-shell/src/tools/wizard.rs
+msgid "That's it! Here are three things worth knowing:"
+msgstr ""
+
+#: crates/tp-lock/src/password.rs
+msgid "That's not the right password."
+msgstr ""
+
+#: crates/tp-shell/src/pages/bluetooth.rs
+msgid "The Bluetooth service isn't running."
+msgstr ""
+
+#: data/notebook/panels.toml
+msgid "The Era 3 panel"
+msgstr ""
+
+#: data/notebook/panels.toml
+msgid "The Era 4 panel"
+msgstr ""
+
+#: data/notebook/screen.toml
+msgid "The desktop gets drawn at that size, with black bars around it."
+msgstr ""
+
+#: crates/tp-shell/src/pages/look.rs
+msgid "The era's own"
+msgstr ""
+
+#: crates/tp-shell/src/pages/computer.rs
+msgid "The icons, pointers, wallpapers and sounds are all original. A program draws every single one of them."
+msgstr ""
+
+#: data/notebook/mouse.toml
+msgid "The left button"
+msgstr ""
+
+#: crates/tp-shell/src/tools/wizard.rs
+msgid "The left button selects and opens. The right button drags things around, and if you click it without moving, you get a menu."
+msgstr ""
+
+#: crates/tp-om/src/model.rs
+#: crates/tp-shell/src/actions.rs
+msgid "The original is gone."
+msgstr ""
+
+#: data/notebook/sort.toml
+msgid "The other way around"
+msgstr ""
+
+#: data/notebook/mouse.toml
+msgid "The right button, like in the old days"
+msgstr ""
+
+#: crates/tp-ui/src/bus.rs
+msgid "The system services aren't running on this computer."
+msgstr ""
+
+#: crates/tp-shell/src/pages/devices.rs
+msgid "There's no battery, so this computer uses the plug."
+msgstr ""
+
+#: crates/tp-om/src/model.rs
+msgid "There's no printer set up yet."
+msgstr ""
+
+#: crates/tp-shell/src/actions.rs
+msgid "There's no template for a folder."
+msgstr ""
+
+#: crates/tp-om/src/model.rs
+msgid "There's nothing to undo."
+msgstr ""
+
+#: crates/tp-shell/src/pages/people.rs
+msgid "They pick their password at the first login."
+msgstr ""
+
+#: data/notebook/menu.toml
+msgid "This adds an entry to the object's menu. The command gets the object's path at the end."
+msgstr ""
+
+#: crates/tp-shell/src/pages/computer.rs
+msgid "This computer"
+msgstr ""
+
+#: crates/tp-shell/src/pages/bluetooth.rs
+msgid "This computer has no Bluetooth."
+msgstr ""
+
+#: crates/tp-shell/src/pages/network.rs
+msgid "This computer has no Wi-Fi."
+msgstr ""
+
+#: crates/tp-lock/src/draw.rs
+msgid "This computer is locked."
+msgstr ""
+
+#: crates/tp-shell/src/pages/computer.rs
+msgid "This counts after you log in again. More languages come from your distro's own tools."
+msgstr ""
+
+#: crates/tp-shell/src/pages/network.rs
+msgid "This network needs a user name or a certificate. Set it up once with nm-connection-editor or nmtui, and after that it works from here."
+msgstr ""
+
+#: crates/tp-shell/src/settings.rs
+msgid "This object has no settings."
+msgstr ""
+
+#: crates/tp-shell/src/pages/computer.rs
+msgid "Time zone"
+msgstr ""
+
+#: crates/tp-shell/src/pages/computer.rs
+msgid "Timezone"
+msgstr ""
+
+#: crates/tp-shell/src/pages/look.rs
+msgid "Title bars back to normal"
+msgstr ""
+
+#: data/notebook/background.toml
+msgid "To change the color, open the Color Palette and drag a color onto the desktop with the right mouse button."
+msgstr ""
+
+#: crates/tp-shell/src/pages/computer.rs
+msgid "Toolkit"
+msgstr ""
+
+#: data/notebook/panels.toml
+msgid "Top"
+msgstr ""
+
+#: crates/tp-shell/src/folder.rs
+#: data/notebook/view.toml
+msgid "Tree"
+msgstr ""
+
+#: data/notebook/windows.toml
+msgid "Turn into icons on the desktop"
+msgstr ""
+
+#: data/notebook/panels.toml
+msgid "Turn on the Quick Menu"
+msgstr ""
+
+#: crates/tp-shell/src/actions.rs
+msgid "Turn the computer off"
+msgstr ""
+
+#: data/notebook/power.toml
+msgid "Turn the screen off after (minutes)"
+msgstr ""
+
+#: crates/tp-shell/src/pages/devices.rs
+msgid "Turned left"
+msgstr ""
+
+#: crates/tp-shell/src/pages/devices.rs
+msgid "Turned right"
+msgstr ""
+
+#: data/notebook/panels.toml
+msgid "TuxCenter"
+msgstr ""
+
+#: data/notebook/panels.toml
+msgid "TuxPad"
+msgstr ""
+
+#: crates/tp-shell/src/pages/computer.rs
+msgid "Tuxplace"
+msgstr ""
+
+#: crates/tp-shell/src/pages/devices.rs
+msgid "Type"
+msgstr ""
+
+#: crates/tp-shell/src/pages/bluetooth.rs
+msgid "Type this on the other device: %1"
+msgstr ""
+
+#: crates/tp-lock/src/draw.rs
+msgid "Type your password and press Enter."
+msgstr ""
+
+#: crates/tp-shell/src/pages/people.rs
+msgid "Uid"
+msgstr ""
+
+#: crates/tp-shell/src/folder.rs
+msgid "Undo"
+msgstr ""
+
+#: crates/tp-om/src/model.rs
+msgid "Unmount"
+msgstr ""
+
+#: crates/tp-shell/src/pages/devices.rs
+msgid "Upside down"
+msgstr ""
+
+#: crates/tp-shell/src/pages/look.rs
+msgid "Use it everywhere"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+#: crates/tp-shell/src/tools/help.rs
+msgid "User Guide"
+msgstr ""
+
+#: crates/tp-shell/src/folder.rs
+msgid "User guide"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+#: crates/tp-shell/src/pages/people.rs
+msgid "Users"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+msgid "Utilities"
+msgstr ""
+
+#: data/notebook/session.toml
+msgid "Variables"
+msgstr ""
+
+#: data/notebook/keyboard.toml
+msgid "Variant"
+msgstr ""
+
+#: crates/tp-shell/src/pages/computer.rs
+msgid "Version"
+msgstr ""
+
+#: crates/tp-shell/src/pages/people.rs
+msgid "Videos"
+msgstr ""
+
+#: crates/tp-shell/src/folder.rs
+#: data/notebook/view.toml
+msgid "View"
+msgstr ""
+
+#: data/notebook/windows.toml
+msgid "Virtual desktops"
+msgstr ""
+
+#: crates/tp-shell/src/pages/devices.rs
+msgid "Volume"
+msgstr ""
+
+#: crates/tp-panel-core/src/status.rs
+msgid "Volume: %1%"
+msgstr ""
+
+#: data/notebook/keyboard.toml
+msgid "Wait before repeating"
+msgstr ""
+
+#: crates/tp-shell/src/pages/devices.rs
+msgid "Waiting to be printed"
+msgstr ""
+
+#: data/notebook/program.toml
+msgid "Web address"
+msgstr ""
+
+#: crates/tp-shell/src/pages/people.rs
+msgid "Web browser"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+#: crates/tp-shell/src/tools/help.rs
+msgid "Welcome Tour"
+msgstr ""
+
+#: crates/tp-shell/src/tools/wizard.rs
+msgid "Welcome to Tuxplace"
+msgstr ""
+
+#: data/notebook/association.toml
+msgid "What it opens"
+msgstr ""
+
+#: data/notebook/program.toml
+msgid "What it runs"
+msgstr ""
+
+#: crates/tp-shell/src/actions.rs
+msgid "What should I run?"
+msgstr ""
+
+#: crates/tp-shell/src/actions.rs
+msgid "What should happen? Save your work first."
+msgstr ""
+
+#: data/notebook/include.toml
+msgid "What shows up"
+msgstr ""
+
+#: crates/tp-shell/src/pages/computer.rs
+msgid "What you may do with it"
+msgstr ""
+
+#: data/notebook/background.toml
+msgid "What's behind the desktop"
+msgstr ""
+
+#: data/notebook/view.toml
+msgid "What's behind the icons"
+msgstr ""
+
+#: crates/tp-shell/src/pages/look.rs
+msgid "What's it called?"
+msgstr ""
+
+#: crates/tp-shell/src/pages/devices.rs
+msgid "What's plugged in"
+msgstr ""
+
+#: crates/tp-shell/src/pages/people.rs
+msgid "What's the full name?"
+msgstr ""
+
+#: crates/tp-shell/src/pages/network.rs
+msgid "What's the password for %1?"
+msgstr ""
+
+#: data/notebook/window.toml
+msgid "When it's already open"
+msgstr ""
+
+#: crates/tp-shell/src/pages/people.rs
+msgid "Which app opens what"
+msgstr ""
+
+#: crates/tp-shell/src/actions.rs
+msgid "Which program should open %1?"
+msgstr ""
+
+#: crates/tp-shell/src/pages/people.rs
+msgid "Who can use this computer"
+msgstr ""
+
+#: crates/tp-shell/src/pages/network.rs
+msgid "Wi-Fi"
+msgstr ""
+
+#: data/notebook/window.toml
+msgid "Window"
+msgstr ""
+
+#: crates/tp-pad/src/main.rs
+#: crates/tp-wm/src/menu.rs
+msgid "Window list"
+msgstr ""
+
+#: crates/tp-om/src/system.rs
+#: data/notebook/windows.toml
+msgid "Windows"
+msgstr ""
+
+#: data/notebook/program.toml
+msgid "Working folder"
+msgstr ""
+
+#: crates/tp-shell/src/pages/computer.rs
+msgid "Written in"
+msgstr ""
+
+#: crates/tp-shell/src/pages/bluetooth.rs
+msgid "Yes"
+msgstr ""
+
+#: crates/tp-shell/src/tools/wizard.rs
+msgid "You can change every answer later. They're all in System Setup."
+msgstr ""
+
+#: crates/tp-shell/src/pages/computer.rs
+msgid "You can switch between 12 and 24 hours in the Panels object."
+msgstr ""
+
+#: crates/tp-shell/src/pages/computer.rs
+msgid "You can use it, share it and change it. If you pass on a changed version, people have to get the same rights from you. There's no warranty."
+msgstr ""
+
+#: crates/tp-om/src/model.rs
+msgid "You can't drop something on itself."
+msgstr ""
+
+#: crates/tp-shell/src/pages/people.rs
+msgid "You can't remove yourself."
+msgstr ""
+
+#: crates/tp-shell/src/tools/wizard.rs
+msgid "Your mouse"
+msgstr ""
+
+#: crates/tp-shell/src/pages/look.rs
+msgid "Your own colors"
+msgstr ""
+
+#: data/notebook/menu.toml
+msgid "Your own menu entry"
+msgstr ""
+
+#: crates/tp-shell/src/tools/help.rs
+#: crates/tp-shell/src/tools/wizard.rs
+msgid "_Back"
+msgstr ""
+
+#: crates/tp-notebook/src/lib.rs
+msgid "_Default"
+msgstr ""
+
+#: crates/tp-shell/src/tools/wizard.rs
+msgid "_Done"
+msgstr ""
+
+#: crates/tp-shell/src/tools/tasks.rs
+msgid "_End it"
+msgstr ""
+
+#: crates/tp-shell/src/tools/tasks.rs
+msgid "_Force it to end"
+msgstr ""
+
+#: crates/tp-notebook/src/lib.rs
+msgid "_Help"
+msgstr ""
+
+#: crates/tp-shell/src/tools/help.rs
+#: crates/tp-shell/src/tools/wizard.rs
+msgid "_Next"
+msgstr ""
+
+#: crates/tp-shell/src/tools/wizard.rs
+msgid "_Skip"
+msgstr ""
+
+#: crates/tp-notebook/src/lib.rs
+msgid "_Undo"
+msgstr ""
+
+#: crates/tp-shell/src/pages/bluetooth.rs
+#: crates/tp-shell/src/pages/network.rs
+msgid "connected"
+msgstr ""
+
+#: crates/tp-shell/src/pages/devices.rs
+msgid "holds %1% of what it did when it was new"
+msgstr ""
+
+#: crates/tp-shell/src/pages/network.rs
+msgid "not connected"
+msgstr ""
+
+#: crates/tp-shell/src/pages/network.rs
+msgid "open"
+msgstr ""
+
+#: crates/tp-shell/src/pages/bluetooth.rs
+msgid "paired"
+msgstr ""
+
+#: crates/tp-shell/src/actions.rs
+msgid "the program file is broken"
+msgstr ""
