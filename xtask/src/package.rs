@@ -22,6 +22,7 @@ apt-get update -qq; apt-get install -y -qq --no-install-recommends debhelper dpk
 mkdir /work; cd /work
 tar -xf /in/$NAME.tar.gz; cd $NAME; tar -xf /in/$NAME-vendor.tar.xz
 cp -r packaging/debian debian
+apt-get build-dep -y -qq --no-install-recommends ./
 DEB_BUILD_OPTIONS="nocheck parallel=$JOBS" dpkg-buildpackage -b -us -uc
 cp /work/*.deb /out/"#
         }
@@ -32,7 +33,7 @@ useradd -m builder; mkdir /work
 cp /in/$NAME.tar.gz /in/$NAME-vendor.tar.xz /work/
 tar -xOf /in/$NAME.tar.gz $NAME/packaging/arch/PKGBUILD > /work/PKGBUILD
 chown -R builder /work; cd /work
-su builder -c "CARGO_BUILD_JOBS=$JOBS makepkg --nocheck --noconfirm"
+su builder -c "CARGO_BUILD_JOBS=$JOBS makepkg --nocheck --nodeps --noconfirm"
 cp /work/*.pkg.tar.zst /out/"#
         }
         Distro::Tumbleweed | Distro::Leap16 => {
@@ -131,7 +132,9 @@ pub fn run(distros: &[Distro]) -> Result<()> {
         fs::create_dir_all(&out)?;
         let log_path = top.join(format!("{}.log", distro.name()));
         let log = File::create(&log_path)?;
-        let see_log = |e| format!("{e}\n    the full log is in {}", log_path.display());
+        let see_log = |e: Box<dyn std::error::Error + Send + Sync>| {
+            format!("{e}\n    the full log is in {}", log_path.display())
+        };
         let tag = crate::ci::image(&engine, distro, &log).map_err(see_log)?;
         let mut build = Command::new(&engine);
         build
@@ -143,7 +146,9 @@ pub fn run(distros: &[Distro]) -> Result<()> {
             .args([&tag, "bash", "-c", script(distro)])
             .stdout(log.try_clone()?)
             .stderr(log);
-        crate::run(&mut build).map_err(see_log)?;
+        if !build.status()?.success() {
+            return Err(see_log("the build failed".into()).into());
+        }
         for file in fs::read_dir(&out)? {
             println!("  {}", file?.path().display());
         }

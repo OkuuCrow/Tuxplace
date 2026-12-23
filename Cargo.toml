@@ -16,7 +16,6 @@ publish = false
 tp-common = { path = "crates/tp-common" }
 tp-draw = { path = "crates/tp-draw" }
 tp-notebook = { path = "crates/tp-notebook" }
-tp-om = { path = "crates/tp-om" }
 tp-plugin = { path = "crates/tp-plugin" }
 tp-panel-core = { path = "crates/tp-panel-core" }
 tp-ui = { path = "crates/tp-ui" }
