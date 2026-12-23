@@ -105,11 +105,6 @@ pub fn run() -> Result<(), String> {
     let system = services(Connection::system());
     let session = services(Connection::session());
     needs(
-        !session.is_empty(),
-        "The session D-Bus works",
-        "Start Tuxplace with tp-session.",
-    );
-    needs(
         system.iter().any(|name| name == "org.freedesktop.login1"),
         "logind works",
         "Install systemd-logind or elogind. We need it for the screen and the keyboard.",
@@ -166,13 +161,21 @@ pub fn run() -> Result<(), String> {
             &format!("Install {package}."),
         );
     }
-    nice(
-        session
-            .iter()
-            .any(|name| name == "org.freedesktop.portal.Desktop"),
-        "Apps can share the screen",
-        "Install xdg-desktop-portal, xdg-desktop-portal-gtk and xdg-desktop-portal-wlr.",
-    );
+    if session.is_empty() {
+        nice(
+            false,
+            "The session D-Bus works",
+            "I can only check that inside the desktop, so try again there.",
+        );
+    } else {
+        nice(
+            session
+                .iter()
+                .any(|name| name == "org.freedesktop.portal.Desktop"),
+            "Apps can share the screen",
+            "Install xdg-desktop-portal, xdg-desktop-portal-gtk and xdg-desktop-portal-wlr.",
+        );
+    }
     nice(
         has_font("Nimbus Sans") || has_font("Liberation Sans"),
         "The right fonts are here",

@@ -62,7 +62,7 @@ pub fn own_program(name: &str) -> Command {
 /// The command that opens a terminal, with something running in it if `inside` isn't empty.
 pub fn terminal(inside: &[String]) -> Vec<String> {
     // Most terminals take `-e`. The ones that don't are listed with what they want instead.
-    const KNOWN: [(&str, &str); 12] = [
+    const KNOWN: [(&str, &str); 13] = [
         ("foot", ""),
         ("kitty", ""),
         ("alacritty", "-e"),
@@ -75,6 +75,7 @@ pub fn terminal(inside: &[String]) -> Vec<String> {
         ("lxterminal", "-e"),
         ("urxvt", "-e"),
         ("xterm", "-e"),
+        ("x-terminal-emulator", "-e"),
     ];
     let chosen = std::env::var("TERMINAL")
         .ok()
