@@ -1,0 +1,294 @@
+# Every system package Tuxplace needs, by its name on each distro.
+# `cargo xtask dep-audit` checks each name against the real repos.
+#
+# opensuse covers Tumbleweed and Leap. When Leap is different, `leap` wins.
+# "vendored" means the distro has no package, so we build it from source.
+
+[[package]]
+use = "build"
+what = "Rust compiler"
+debian = "rustc"
+arch = "rust"
+opensuse = "rust"
+fedora = "rust"
+
+[[package]]
+use = "build"
+what = "cargo"
+debian = "cargo"
+arch = "rust"
+opensuse = "cargo"
+fedora = "cargo"
+
+[[package]]
+use = "build"
+what = "pkg-config"
+debian = "pkg-config"
+arch = "pkgconf"
+opensuse = "pkgconf-pkg-config"
+fedora = "pkgconf-pkg-config"
+
+[[package]]
+use = "build"
+what = "libclang"
+debian = "libclang-dev"
+arch = "clang"
+opensuse = "clang-devel"
+fedora = "clang-devel"
+
+[[package]]
+use = "build"
+what = "Wayland"
+debian = "libwayland-dev"
+arch = "wayland"
+opensuse = "wayland-devel"
+fedora = "wayland-devel"
+
+[[package]]
+use = "build"
+what = "xkbcommon"
+debian = "libxkbcommon-dev"
+arch = "libxkbcommon"
+opensuse = "libxkbcommon-devel"
+fedora = "libxkbcommon-devel"
+
+[[package]]
+use = "build"
+what = "libinput"
+debian = "libinput-dev"
+arch = "libinput"
+opensuse = "libinput-devel"
+fedora = "libinput-devel"
+
+[[package]]
+use = "build"
+what = "libseat"
+debian = "libseat-dev"
+arch = "seatd"
+opensuse = "seatd-devel"
+fedora = "libseat-devel"
+
+[[package]]
+use = "build"
+what = "libudev"
+debian = "libudev-dev"
+arch = "systemd-libs"
+opensuse = "systemd-devel"
+fedora = "systemd-devel"
+
+[[package]]
+use = "build"
+what = "GBM"
+debian = "libgbm-dev"
+arch = "mesa"
+opensuse = "libgbm-devel"
+fedora = "mesa-libgbm-devel"
+
+[[package]]
+use = "build"
+what = "EGL"
+debian = "libegl-dev"
+arch = "libglvnd"
+opensuse = "Mesa-libEGL-devel"
+fedora = "mesa-libEGL-devel"
+
+[[package]]
+use = "build"
+what = "libdrm"
+debian = "libdrm-dev"
+arch = "libdrm"
+opensuse = "libdrm-devel"
+fedora = "libdrm-devel"
+
+[[package]]
+use = "build"
+what = "pixman"
+debian = "libpixman-1-dev"
+arch = "pixman"
+opensuse = "libpixman-1-0-devel"
+fedora = "pixman-devel"
+
+[[package]]
+use = "build"
+what = "GTK 4"
+debian = "libgtk-4-dev"
+arch = "gtk4"
+opensuse = "gtk4-devel"
+fedora = "gtk4-devel"
+
+[[package]]
+use = "build"
+what = "gtk4-layer-shell"
+debian = "libgtk4-layer-shell-dev"
+arch = "gtk4-layer-shell"
+opensuse = "gtk4-layer-shell-devel"
+leap = "vendored"
+fedora = "gtk4-layer-shell-devel"
+
+[[package]]
+use = "build"
+what = "PAM"
+debian = "libpam0g-dev"
+arch = "pam"
+opensuse = "pam-devel"
+fedora = "pam-devel"
+
+[[package]]
+use = "build"
+what = "D-Bus"
+debian = "libdbus-1-dev"
+arch = "dbus"
+opensuse = "dbus-1-devel"
+fedora = "dbus-devel"
+
+[[package]]
+use = "runtime"
+what = "XWayland"
+debian = "xwayland"
+arch = "xorg-xwayland"
+opensuse = "xwayland"
+fedora = "xorg-x11-server-Xwayland"
+
+[[package]]
+use = "runtime"
+what = "PipeWire audio"
+debian = "pipewire-pulse"
+arch = "pipewire-pulse"
+opensuse = "pipewire-pulseaudio"
+fedora = "pipewire-pulseaudio"
+
+[[package]]
+use = "runtime"
+what = "WirePlumber"
+debian = "wireplumber"
+arch = "wireplumber"
+opensuse = "wireplumber"
+fedora = "wireplumber"
+
+[[package]]
+use = "runtime"
+what = "NetworkManager"
+debian = "network-manager"
+arch = "networkmanager"
+opensuse = "NetworkManager"
+fedora = "NetworkManager"
+
+[[package]]
+use = "runtime"
+what = "UPower"
+debian = "upower"
+arch = "upower"
+opensuse = "upower"
+fedora = "upower"
+
+[[package]]
+use = "runtime"
+what = "UDisks2"
+debian = "udisks2"
+arch = "udisks2"
+opensuse = "udisks2"
+fedora = "udisks2"
+
+[[package]]
+use = "runtime"
+what = "GTK portal"
+debian = "xdg-desktop-portal-gtk"
+arch = "xdg-desktop-portal-gtk"
+opensuse = "xdg-desktop-portal-gtk"
+fedora = "xdg-desktop-portal-gtk"
+
+[[package]]
+use = "runtime"
+what = "wlr portal"
+debian = "xdg-desktop-portal-wlr"
+arch = "xdg-desktop-portal-wlr"
+opensuse = "xdg-desktop-portal-wlr"
+fedora = "xdg-desktop-portal-wlr"
+
+[[package]]
+use = "runtime"
+what = "polkit"
+debian = "polkitd"
+arch = "polkit"
+opensuse = "polkit"
+fedora = "polkit"
+
+[[package]]
+use = "runtime"
+what = "AccountsService"
+debian = "accountsservice"
+arch = "accountsservice"
+opensuse = "accountsservice"
+fedora = "accountsservice"
+
+[[package]]
+use = "runtime"
+what = "CUPS"
+debian = "cups-client"
+arch = "cups"
+opensuse = "cups-client"
+fedora = "cups-client"
+
+[[package]]
+use = "runtime"
+what = "BlueZ"
+debian = "bluez"
+arch = "bluez"
+opensuse = "bluez"
+fedora = "bluez"
+
+[[package]]
+use = "runtime"
+what = "Adwaita icons"
+debian = "adwaita-icon-theme"
+arch = "adwaita-icon-theme"
+opensuse = "adwaita-icon-theme"
+fedora = "adwaita-icon-theme"
+
+[[package]]
+use = "runtime"
+what = "Kvantum, Qt 6"
+debian = "qt6-style-kvantum"
+arch = "kvantum"
+opensuse = "kvantum-qt6"
+fedora = "kvantum"
+
+[[package]]
+use = "runtime"
+what = "Kvantum, Qt 5"
+debian = "qt5-style-kvantum"
+arch = "kvantum-qt5"
+opensuse = "kvantum-qt5"
+fedora = "kvantum-qt5"
+
+[[package]]
+use = "runtime"
+what = "Nimbus Sans"
+debian = "fonts-urw-base35"
+arch = "gsfonts"
+opensuse = "urw-base35-fonts"
+fedora = "urw-base35-nimbus-sans-fonts"
+
+[[package]]
+use = "runtime"
+what = "Liberation Sans"
+debian = "fonts-liberation"
+arch = "ttf-liberation"
+opensuse = "liberation-fonts"
+fedora = "liberation-sans-fonts"
+
+[[package]]
+use = "runtime"
+what = "DejaVu Sans"
+debian = "fonts-dejavu-core"
+arch = "ttf-dejavu"
+opensuse = "dejavu-fonts"
+fedora = "dejavu-sans-fonts"
+
+[[package]]
+use = "runtime"
+what = "Terminus"
+debian = "xfonts-terminus"
+arch = "terminus-font"
+opensuse = "terminus-bitmap-fonts"
+fedora = "terminus-fonts"

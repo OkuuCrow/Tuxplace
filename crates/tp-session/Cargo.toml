@@ -1,0 +1,11 @@
+[package]
+name = "tp-session"
+description = "Starts the desktop and restarts parts that crash."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+tp-common.workspace = true

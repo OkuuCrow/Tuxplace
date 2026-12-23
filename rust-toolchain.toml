@@ -1,0 +1,5 @@
+# Only rustup reads this file. Distro builds use the distro's own Rust.
+# It says "stable" and not 1.85 because the Debian 13 container already tests 1.85.
+[toolchain]
+channel = "stable"
+components = ["rustfmt", "clippy"]

@@ -1,0 +1,8 @@
+[package]
+name = "tp-panel-core"
+description = "Widgets, drawers and tray code shared by both panels."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true

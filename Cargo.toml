@@ -1,0 +1,55 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "xtask", "xtask/dep-probe"]
+# dep-probe needs every system library installed, so a plain `cargo build` skips it.
+# CI builds it with --workspace.
+default-members = ["crates/*", "xtask"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "GPL-3.0-or-later"
+publish = false
+
+[workspace.dependencies]
+tp-common = { path = "crates/tp-common" }
+
+# Everything below has to build with Rust 1.85, because that's what Debian 13 ships.
+# doc/decisions.md explains the versions that aren't the newest.
+calloop = "0.14"
+clap = { version = "4", features = ["derive"] }
+gtk4 = { version = "0.10", features = ["v4_18"] }
+gtk4-layer-shell = "0.7"
+hound = "3.5"
+image = { version = "0.25", default-features = false, features = ["png"] }
+notify = "8"
+pam-client = { version = "0.5", default-features = false }
+resvg = "0.50"
+rustix = { version = "1", features = ["fs", "process"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+smithay = { version = "0.7", default-features = false, features = [
+    "backend_drm",
+    "backend_egl",
+    "backend_gbm",
+    "backend_libinput",
+    "backend_session_libseat",
+    "backend_udev",
+    "backend_winit",
+    "desktop",
+    "renderer_gl",
+    "renderer_pixman",
+    "wayland_frontend",
+    "xwayland",
+] }
+tiny-skia = "0.12"
+toml = "1"
+tracing = "0.1"
+wasmi = "=0.41.3"
+xattr = "1"
+zbus = "5"
+
+[profile.release]
+lto = "thin"
+strip = "debuginfo"
