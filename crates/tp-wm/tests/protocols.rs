@@ -14,8 +14,8 @@ use smithay_client_toolkit::compositor::{CompositorHandler, CompositorState};
 use smithay_client_toolkit::output::{OutputHandler, OutputState};
 use smithay_client_toolkit::reexports::client::globals::{registry_queue_init, GlobalList};
 use smithay_client_toolkit::reexports::client::protocol::{
-    wl_keyboard, wl_keyboard::WlKeyboard, wl_output, wl_output::WlOutput, wl_seat, wl_seat::WlSeat,
-    wl_shm, wl_surface::WlSurface,
+    wl_keyboard, wl_keyboard::WlKeyboard, wl_output, wl_output::WlOutput, wl_pointer,
+    wl_pointer::WlPointer, wl_seat, wl_seat::WlSeat, wl_shm, wl_surface::WlSurface,
 };
 use smithay_client_toolkit::reexports::client::{Connection, Dispatch, EventQueue, QueueHandle};
 use smithay_client_toolkit::reexports::protocols::xdg::shell::client::xdg_positioner::{
@@ -131,6 +131,7 @@ struct Heard {
     /// What gets the keys right now, and the number of that message.
     keys: Option<(WlSurface, u32)>,
     pressed: u32,
+    mouse: Option<(f64, f64)>,
 }
 
 struct App {
@@ -164,6 +165,7 @@ impl App {
                 popup_done: false,
                 keys: None,
                 pressed: 0,
+                mouse: None,
             },
             globals,
             queue,
@@ -415,6 +417,45 @@ fn an_open_menu_cannot_keep_the_keyboard_from_the_lock_screen() {
     });
 }
 
+#[test]
+fn the_first_move_after_a_menu_counts() {
+    let desktop = Desktop::start();
+    let mut app = desktop.app();
+    let seat: WlSeat = app.globals.bind(&app.handle, 1..=5, ()).unwrap();
+    let _keyboard = seat.get_keyboard(&app.handle, ());
+    let _pointer = seat.get_pointer(&app.handle, ());
+    let window = app.window("Hello");
+    app.wait_for("the keyboard", |heard| heard.keys.is_some());
+    let list = desktop.control("windows");
+    let place: Vec<i32> = list
+        .split('|')
+        .nth(3)
+        .unwrap()
+        .split(',')
+        .map(|number| number.parse().unwrap())
+        .collect();
+    let go = |x: i32, y: i32| {
+        desktop.control(&format!("move {} {}", place[0] + x, place[1] + y));
+    };
+    go(150, 150);
+    app.wait_for("the mouse", |heard| heard.mouse == Some((150.0, 150.0)));
+
+    let serial = app.heard.keys.as_ref().unwrap().1;
+    let menu = app.menu(&window, &seat, serial);
+    app.wait_for("the menu's place", |heard| heard.popup);
+    app.paint(menu.wl_surface(), 80, 60);
+    app.wait_for("the menu's keyboard", |heard| {
+        heard
+            .keys
+            .as_ref()
+            .is_some_and(|keys| keys.0 == *menu.wl_surface())
+    });
+    drop(menu);
+    app.wait_for("nothing", |_| true);
+    go(200, 120);
+    app.wait_for("the mouse", |heard| heard.mouse == Some((200.0, 120.0)));
+}
+
 impl PopupHandler for Heard {
     fn configure(&mut self, _: &Connection, _: &QueueHandle<Self>, _: &Popup, _: PopupConfigure) {
         self.popup = true;
@@ -434,6 +475,32 @@ impl Dispatch<WlSeat, ()> for Heard {
         _: &Connection,
         _: &QueueHandle<Self>,
     ) {
+    }
+}
+
+impl Dispatch<WlPointer, ()> for Heard {
+    fn event(
+        heard: &mut Self,
+        _: &WlPointer,
+        event: wl_pointer::Event,
+        (): &(),
+        _: &Connection,
+        _: &QueueHandle<Self>,
+    ) {
+        match event {
+            wl_pointer::Event::Enter {
+                surface_x,
+                surface_y,
+                ..
+            }
+            | wl_pointer::Event::Motion {
+                surface_x,
+                surface_y,
+                ..
+            } => heard.mouse = Some((surface_x, surface_y)),
+            wl_pointer::Event::Leave { .. } => heard.mouse = None,
+            _ => {}
+        }
     }
 }
 

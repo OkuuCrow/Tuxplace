@@ -215,6 +215,13 @@ impl State {
             time,
         };
         let pointer = self.pointer.clone();
+        // Smithay throws away the first move after an app's menu closed. A mouse sends the
+        // next one right away, but a tablet doesn't, and then a click lands in the old spot.
+        if let Some(grab) = self.popup_grab.take_if(|grab| grab.has_ended()) {
+            if pointer.has_grab(grab.serial()) {
+                pointer.unset_grab(self, event.serial, time);
+            }
+        }
         pointer.motion(self, focus, &event);
         pointer.frame(self);
         self.activate_constraint();
