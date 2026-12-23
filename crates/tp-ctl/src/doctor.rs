@@ -146,7 +146,7 @@ pub fn run() -> Result<(), String> {
         (
             "org.freedesktop.NetworkManager",
             "Networks can be changed",
-            "NetworkManager",
+            "NetworkManager and turn it on",
         ),
         (
             "org.freedesktop.Accounts",
