@@ -323,8 +323,10 @@ impl Model {
             return self.describe_file(path);
         }
         if let Some(name) = id.strip_prefix("app:") {
+            // `app:foot` is easier to type, but the real ID is `app:foot.desktop`.
             return desktop_entry::find(name)
-                .map(|entry| self.describe_entry(&entry, id.clone()))
+                .or_else(|| desktop_entry::find(&format!("{name}.desktop")))
+                .map(|entry| self.describe_entry(&entry, format!("app:{}", entry.id)))
                 .ok_or_else(|| format!("{name} isn't installed"));
         }
         if let Some(group) = id.strip_prefix("tp:programs/") {

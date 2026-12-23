@@ -21,7 +21,7 @@ Files use their path as the ID. Things that aren't files get a name with a prefi
 | `tp:setting/fonts` | A settings object from System Setup |
 | `tp:drive/sda1` | One drive |
 | `tp:printer/Office` | One printer |
-| `app:firefox` | An installed program, by the name of its `.desktop` file |
+| `app:firefox.desktop` | An installed program, by its `.desktop` file. When you type it, `app:firefox` is enough |
 | `win:12` | A minimized window |
 
 ## Classes
