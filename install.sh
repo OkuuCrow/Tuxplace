@@ -75,8 +75,8 @@ case " $ID ${ID_LIKE:-} " in
             libgbm-devel Mesa-libEGL-devel libdrm-devel libpixman-1-0-devel \
             gtk4-devel pam-devel dbus-1-devel \
             xwayland pipewire-pulseaudio wireplumber NetworkManager wpa_supplicant upower \
-            udisks2 xdg-desktop-portal-gtk xdg-desktop-portal-wlr polkit accountsservice \
-            cups-client bluez adwaita-icon-theme kvantum-qt6 kvantum-qt5 urw-base35-fonts \
+            udisks2 xdg-desktop-portal-gtk xdg-desktop-portal-wlr polkit /usr/bin/pkexec \
+            accountsservice cups-client bluez adwaita-icon-theme kvantum-qt6 kvantum-qt5 urw-base35-fonts \
             liberation-fonts dejavu-fonts foot xdg-utils xdg-user-dirs glib2-tools \
             gsettings-desktop-schemas Mesa-dri Mesa-libEGL1
         if zypper -n search -x gtk4-layer-shell-devel >/dev/null 2>&1; then

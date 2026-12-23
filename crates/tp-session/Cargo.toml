@@ -12,4 +12,5 @@ clap.workspace = true
 rustix.workspace = true
 tp-common.workspace = true
 tracing.workspace = true
+serde.workspace = true
 zbus.workspace = true

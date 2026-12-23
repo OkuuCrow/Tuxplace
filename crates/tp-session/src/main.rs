@@ -54,6 +54,7 @@ fn run(args: &Args) -> Result<(), String> {
 
     let server = bus::Server::start(era, send)?;
     environment::share(server.connection());
+    let _graphical = environment::Graphical::start(server.connection());
     environment::theme(&look);
     for part in ["tp-om", "tp-shell", "tp-notify", "tp-polkit"] {
         parts.start_or_log(part);

@@ -120,13 +120,45 @@ pub fn share(connection: &Connection) {
         .map(|(name, value)| format!("{name}={value}"))
         .collect();
     // Not every system has systemd, and we don't need it.
-    let _ = connection.call_method(
-        Some("org.freedesktop.systemd1"),
-        "/org/freedesktop/systemd1",
-        Some("org.freedesktop.systemd1.Manager"),
-        "SetEnvironment",
-        &(&list,),
-    );
+    let _ = systemd(connection, "SetEnvironment", &(&list,));
+}
+
+fn systemd<T: serde::Serialize + zbus::zvariant::DynamicType>(
+    connection: &Connection,
+    method: &str,
+    values: &T,
+) -> zbus::Result<()> {
+    connection
+        .call_method(
+            Some("org.freedesktop.systemd1"),
+            "/org/freedesktop/systemd1",
+            Some("org.freedesktop.systemd1.Manager"),
+            method,
+            values,
+        )
+        .map(drop)
+}
+
+/// While this exists, systemd knows that a desktop is running. The portals won't start
+/// without that.
+pub struct Graphical(Connection);
+
+const TARGET: &str = "tuxplace-session.target";
+
+impl Graphical {
+    pub fn start(connection: &Connection) -> Self {
+        if let Err(error) = systemd(connection, "StartUnit", &(TARGET, "replace")) {
+            tracing::info!("systemd doesn't know about this session: {error}");
+        }
+        Self(connection.clone())
+    }
+}
+
+impl Drop for Graphical {
+    fn drop(&mut self) {
+        // This fails when systemd isn't there, and then there's nothing to stop.
+        let _ = systemd(&self.0, "StopUnit", &(TARGET, "replace"));
+    }
 }
 
 fn gsettings(key: &str, value: &str) -> bool {

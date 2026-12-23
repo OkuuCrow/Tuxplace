@@ -99,6 +99,7 @@ cargo test --release --locked
 %{_datadir}/wayland-sessions/tuxplace.desktop
 %dir %{_datadir}/xdg-desktop-portal
 %{_datadir}/xdg-desktop-portal/tuxplace-portals.conf
+%{_prefix}/lib/systemd/user/tuxplace-session.target
 %{_mandir}/man1/tp-*.1*
 %config(noreplace) %{_sysconfdir}/pam.d/tuxplace
 

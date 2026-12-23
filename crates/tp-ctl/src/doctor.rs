@@ -122,7 +122,7 @@ pub fn run() -> Result<(), String> {
         ("Xwayland", "X11 apps work", "xwayland"),
         ("wpctl", "The volume can be changed", "wireplumber"),
         ("lpstat", "Printers work", "cups-client"),
-        ("pkexec", "The root terminal works", "polkit"),
+        ("pkexec", "The root terminal works", "polkit or pkexec"),
         (
             "gsettings",
             "GTK apps follow the era",

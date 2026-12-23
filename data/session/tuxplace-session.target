@@ -1,0 +1,8 @@
+# Tells systemd that a desktop is running. Portals and other helpers wait for that.
+# tp-session starts it, and nothing here is needed on systems without systemd.
+[Unit]
+Description=Tuxplace session
+Documentation=man:tp-session(1)
+BindsTo=graphical-session.target
+Wants=graphical-session-pre.target
+After=graphical-session-pre.target

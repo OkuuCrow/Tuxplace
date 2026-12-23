@@ -127,6 +127,11 @@ fn plan(options: &Options, programs: &Path) -> Result<Plan> {
         share.join("xdg-desktop-portal/tuxplace-portals.conf"),
         0o644,
     );
+    plan.file(
+        data.join("session/tuxplace-session.target"),
+        prefix.join("lib/systemd/user/tuxplace-session.target"),
+        0o644,
+    );
     let session = fs::read_to_string(data.join("session/tuxplace.desktop.in"))?
         .replace("@bindir@", &prefix.join("bin").to_string_lossy());
     let mut places = vec![share.join("wayland-sessions")];
