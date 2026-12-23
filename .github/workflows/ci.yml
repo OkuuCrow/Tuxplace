@@ -1,0 +1,28 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Distro repos change under us, so check once a week even without new commits.
+    - cron: "0 5 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  distro:
+    strategy:
+      fail-fast: false
+      matrix:
+        distro: [debian-13, arch, tumbleweed, leap-16, fedora-44, fedora-45]
+    name: ${{ matrix.distro }}
+    runs-on: ubuntu-latest
+    env:
+      CONTAINER_ENGINE: docker
+    steps:
+      - uses: actions/checkout@v7
+      - run: cargo xtask dep-audit --only ${{ matrix.distro }}
+      - run: cargo xtask ci --only ${{ matrix.distro }}
+      - if: failure()
+        run: tail -n 200 target/ci/${{ matrix.distro }}/log.txt
