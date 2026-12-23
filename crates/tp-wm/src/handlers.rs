@@ -6,7 +6,7 @@ use smithay::backend::allocator::dmabuf::Dmabuf;
 use smithay::backend::input::TabletToolDescriptor;
 use smithay::backend::renderer::utils::{on_commit_buffer_handler, with_renderer_surface_state};
 use smithay::desktop::{
-    find_popup_root_surface, get_popup_toplevel_coords, layer_map_for_output, LayerSurface,
+    find_popup_root_surface, get_popup_toplevel_coords, layer_map_for_output, LayerMap, LayerSurface,
     PopupKeyboardGrab, PopupKind, PopupManager, PopupPointerGrab, PopupUngrabStrategy, Window,
     WindowSurfaceType,
 };
@@ -58,7 +58,7 @@ use smithay::wayland::session_lock::{
 };
 use smithay::wayland::shell::kde::decoration::{KdeDecorationHandler, KdeDecorationState};
 use smithay::wayland::shell::wlr_layer::{
-    Layer, LayerSurface as WlrLayerSurface, LayerSurfaceData, WlrLayerShellHandler,
+    ExclusiveZone, Layer, LayerSurface as WlrLayerSurface, LayerSurfaceData, WlrLayerShellHandler,
     WlrLayerShellState,
 };
 use smithay::wayland::shell::xdg::decoration::XdgDecorationHandler;
@@ -167,6 +167,35 @@ impl CompositorHandler for State {
     }
 }
 
+/// Smithay hands out space in the order that layers showed up. A bar that starts after the
+/// desktop would cover its icons, so everything that reserves space goes to the front.
+fn bars_first(map: &mut LayerMap) {
+    let reserves = |layer: &LayerSurface| {
+        matches!(
+            layer.cached_state().exclusive_zone,
+            ExclusiveZone::Exclusive(_)
+        )
+    };
+    let mut late: Vec<LayerSurface> = Vec::new();
+    let mut in_order = true;
+    for layer in map.layers() {
+        if !reserves(layer) {
+            late.push(layer.clone());
+        } else if !late.is_empty() {
+            in_order = false;
+        }
+    }
+    if in_order {
+        return;
+    }
+    for layer in late {
+        map.unmap_layer(&layer);
+        if let Err(error) = map.map_layer(&layer) {
+            tracing::warn!("couldn't put a layer back: {error}");
+        }
+    }
+}
+
 impl State {
     fn commit_layer(&mut self, root: &WlSurface) {
         let mut changed = false;
@@ -179,6 +208,7 @@ impl State {
                 continue;
             };
             let before = map.non_exclusive_zone();
+            bars_first(&mut map);
             map.arrange();
             changed = map.non_exclusive_zone() != before;
             let sent = with_states(root, |states| {

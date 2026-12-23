@@ -286,6 +286,12 @@ fn start() -> Result<(), Box<dyn std::error::Error>> {
         )?
         .name(OBJECT_MODEL)?
         .build()?;
+    let messages = zbus::blocking::MessageIterator::from(&connection);
+    thread::spawn(move || {
+        // This only ends when the bus is gone, and without it nobody can reach us.
+        messages.for_each(drop);
+        std::process::exit(0);
+    });
     let emitter = SignalEmitter::new(connection.inner(), PATH)?.into_owned();
     let drive_emitter = emitter.clone();
     thread::spawn(move || {

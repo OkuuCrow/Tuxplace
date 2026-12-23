@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+### Milestone 3: panels and eras
+
+- `tp-pad` is the floating Era 3 panel. Drop objects on it, open its drawers, or drag it by
+  the handle on its left.
+- `tp-center` is the Era 4 bar with a menu, launchers, free space, windows, a pager, a
+  system monitor, a tray, volume, battery, network and a clock.
+- `tp-era set 3` and `tp-era set 4` change the whole look while your apps stay open.
+- `tp-session` starts everything and restarts parts that crash. `tp-ctl` lets scripts control
+  the desktop, and `tp-ctl doctor` finds out what's missing.
+- All icons, pointers, wallpapers and sounds are drawn by `cargo run -p artgen`.
+
 ### Milestone 2: objects and folders
 
 - `tp-om` keeps track of files, programs, drives, printers and system objects.

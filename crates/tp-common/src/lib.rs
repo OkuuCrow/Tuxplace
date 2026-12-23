@@ -1,7 +1,9 @@
 //! Types and helpers shared by every Tuxplace crate.
 #![forbid(unsafe_code)]
 
+pub mod audio;
 pub mod bus;
+pub mod clock;
 pub mod color;
 pub mod config;
 pub mod css;
@@ -27,6 +29,25 @@ pub fn start_logging() {
         .with_max_level(level)
         .with_writer(std::io::stderr)
         .try_init();
+    end_with_session();
+}
+
+/// The variable that tells a part of the desktop which process it belongs to.
+pub const PARENT: &str = "TUXPLACE_PARENT";
+
+/// Makes this program end together with `tp-session`, even if that one gets killed.
+/// Programs that something else started stay on their own.
+pub fn end_with_session() {
+    let wanted: Option<i32> = std::env::var(PARENT)
+        .ok()
+        .and_then(|text| text.parse().ok());
+    let parent = rustix::process::getppid().map(|pid| pid.as_raw_nonzero().get());
+    if wanted.is_some() && wanted == parent {
+        let signal = rustix::process::Signal::TERM;
+        if let Err(error) = rustix::process::set_parent_process_death_signal(Some(signal)) {
+            tracing::debug!("the kernel won't tell me when tp-session ends: {error}");
+        }
+    }
 }
 
 /// Tells the user that a program is only a placeholder so far. This function goes away once

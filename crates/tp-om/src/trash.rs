@@ -4,7 +4,7 @@
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use tp_common::paths;
+use tp_common::{clock, paths};
 
 use crate::{files, Result};
 
@@ -51,36 +51,6 @@ fn decode(text: &str) -> PathBuf {
     std::ffi::OsString::from_vec(out).into()
 }
 
-/// The date in the format the trash wants. It should be local time, but figuring that out
-/// needs the whole timezone database, so I write UTC.
-fn now() -> String {
-    let seconds = std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map_or(0, |time| time.as_secs() as i64);
-    let (days, rest) = (seconds.div_euclid(86_400), seconds.rem_euclid(86_400));
-    // This turns a number of days into a date, using years that start in March.
-    let z = days + 719_468;
-    let era = z.div_euclid(146_097);
-    let day_of_era = z.rem_euclid(146_097);
-    let year_of_era =
-        (day_of_era - day_of_era / 1460 + day_of_era / 36_524 - day_of_era / 146_096) / 365;
-    let day_of_year = day_of_era - (365 * year_of_era + year_of_era / 4 - year_of_era / 100);
-    let shifted = (5 * day_of_year + 2) / 153;
-    let day = day_of_year - (153 * shifted + 2) / 5 + 1;
-    let month = if shifted < 10 {
-        shifted + 3
-    } else {
-        shifted - 9
-    };
-    let year = year_of_era + era * 400 + i64::from(month <= 2);
-    format!(
-        "{year:04}-{month:02}-{day:02}T{:02}:{:02}:{:02}",
-        rest / 3600,
-        rest / 60 % 60,
-        rest % 60
-    )
-}
-
 /// Shreds something and gives back where it ended up.
 pub fn put(path: &Path) -> Result<PathBuf> {
     let (kept, info) = (trash().join("files"), trash().join("info"));
@@ -105,7 +75,7 @@ pub fn put(path: &Path) -> Result<PathBuf> {
     let text = format!(
         "[Trash Info]\nPath={}\nDeletionDate={}\n",
         encode(path),
-        now()
+        clock::iso(clock::now())
     );
     let note = note_for(&target);
     fs::write(&note, text).map_err(|e| format!("{}: {e}", note.display()))?;
@@ -217,12 +187,5 @@ mod tests {
         assert!(restore(&file).is_err());
         assert!(put(&paths::home()).is_err());
         assert!(file.exists());
-    }
-
-    #[test]
-    fn dates_look_right() {
-        let date = now();
-        assert_eq!(date.len(), 19);
-        assert!(date.starts_with("20"));
     }
 }

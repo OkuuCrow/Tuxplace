@@ -1,8 +1,125 @@
-//! Starts the desktop and restarts parts that crash.
+//! Starts the whole desktop, restarts parts that crash, and handles logging out. If the
+//! panel or the shell dies, the apps you have open don't even notice.
 #![forbid(unsafe_code)]
 
-use std::process::ExitCode;
+mod autostart;
+mod bus;
+mod environment;
+mod parts;
+
+use std::os::unix::process::CommandExt;
+use std::process::{Command, ExitCode};
+use std::sync::mpsc;
+use std::time::Duration;
+
+use clap::Parser;
+use tp_common::{audio, paths, Era};
+
+#[derive(Parser)]
+#[command(name = "tp-session", version, about = "Starts the Tuxplace desktop")]
+struct Args {
+    /// Which look to start with, 3 or 4
+    #[arg(long)]
+    era: Option<Era>,
+    /// Don't start the programs in the Startup folder
+    #[arg(long)]
+    no_autostart: bool,
+    /// Options for the compositor, like `-- --backend winit`
+    #[arg(last = true)]
+    wm: Vec<String>,
+}
+
+pub enum Event {
+    /// A part ended. The number says which start it was, since old news doesn't count.
+    Ended(&'static str, u64),
+    Restart(&'static str),
+    SetEra(Era),
+    Lock,
+    Logout,
+}
+
+fn run(args: &Args) -> Result<(), String> {
+    let era = args.era.unwrap_or_else(Era::at_login);
+    let look = era.load()?;
+    environment::write_era(era)?;
+    environment::prepare();
+
+    let (send, events) = mpsc::channel();
+    let mut parts = parts::Parts::new(send.clone());
+    let ready = paths::runtime_dir().join("wm-ready");
+    let _ = std::fs::remove_file(&ready);
+    parts.start("tp-wm", &args.wm)?;
+    environment::wait_for(&ready)?;
+
+    let server = bus::Server::start(era, send)?;
+    environment::share(server.connection());
+    environment::theme(&look);
+    for part in ["tp-om", "tp-shell", "tp-notify", "tp-polkit"] {
+        parts.start_or_log(part);
+    }
+    let mut panel = parts::panel(&look.panel);
+    parts.start_or_log(panel);
+    audio::play("startup");
+    if !args.no_autostart {
+        autostart::run();
+    }
+
+    for event in events {
+        match event {
+            Event::Ended("tp-wm", _) => {
+                parts.stop_all();
+                return Err("the compositor stopped".into());
+            }
+            Event::Ended(name, start) => parts.ended(name, start),
+            Event::Restart(name) => parts.start_or_log(name),
+            Event::SetEra(era) => match era.load() {
+                Ok(look) => {
+                    environment::write_era(era)?;
+                    server.era_changed(era);
+                    let new = parts::panel(&look.panel);
+                    if new != panel {
+                        // The new one starts first, so there's never a moment without one.
+                        parts.start_or_log(new);
+                        parts.stop(panel);
+                        panel = new;
+                    }
+                    environment::theme(&look);
+                }
+                Err(error) => tracing::error!("{error}"),
+            },
+            Event::Lock => parts.start_or_log("tp-lock"),
+            Event::Logout => {
+                audio::play("shutdown");
+                std::thread::sleep(Duration::from_millis(600));
+                parts.stop_all();
+                break;
+            }
+        }
+    }
+    Ok(())
+}
 
 fn main() -> ExitCode {
-    tp_common::not_built_yet("tp-session", "M3")
+    let args = Args::parse();
+    // Everything talks over D-Bus. Login managers usually start one, but a plain terminal
+    // on a small system might not have it.
+    if std::env::var_os("DBUS_SESSION_BUS_ADDRESS").is_none()
+        && std::env::var_os("TUXPLACE_BUS_STARTED").is_none()
+    {
+        let error = Command::new("dbus-run-session")
+            .arg("--")
+            .args(std::env::args_os())
+            .env("TUXPLACE_BUS_STARTED", "1")
+            .exec();
+        eprintln!("tp-session: I couldn't start D-Bus: {error}");
+        return ExitCode::FAILURE;
+    }
+    tp_common::start_logging();
+    match run(&args) {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(error) => {
+            eprintln!("tp-session: {error}");
+            ExitCode::FAILURE
+        }
+    }
 }

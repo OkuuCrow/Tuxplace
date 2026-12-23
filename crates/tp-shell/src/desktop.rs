@@ -35,7 +35,7 @@ fn cover(monitor: &gdk::Monitor, first: bool) -> Screen {
     }
     let pane = if first {
         // Icons shouldn't hide below a panel, so the compositor gets to shrink this one.
-        window.set_exclusive_zone(-1);
+        window.set_exclusive_zone(0);
         window.set_keyboard_mode(KeyboardMode::OnDemand);
         let pane = Pane::new(DESKTOP);
         window.set_child(Some(&pane.widget));

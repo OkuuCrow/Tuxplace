@@ -388,6 +388,22 @@ pub fn own_parts(c: &Colors) -> String {
 .major-tab:checked {{ background-color: {paper}; color: {text}; font-weight: bold; padding: 6px 10px; {tab_edge} }}
 .minor-tab {{ background-color: {minor}; color: #000000; padding: 3px 8px; {tab_edge} }}
 .minor-tab:checked {{ background-color: {paper}; color: {text}; font-weight: bold; padding: 3px 8px; {tab_edge} }}
+.center {{ padding: 1px 3px; min-height: 20px; }}
+.center button {{ padding: 1px 3px; min-height: 16px; }}
+.center button:active, .center button:checked {{ padding: 2px 2px 0 4px; }}
+.field-box {{ background-color: {face}; {thin_in} padding: 1px 5px; }}
+.center .window-tab {{ {thin_in} background-color: {face}; padding: 0 6px; }}
+.center .window-tab:checked, .center .window-tab:active {{ padding: 0 6px; background-color: {paper}; font-weight: bold; }}
+.center .pager-button {{ {thin_out} padding: 0 4px; min-width: 8px; }}
+.center .pager-button:checked {{ padding: 0 4px; {thin_in} background-color: {paper}; }}
+.pad {{ padding: 4px; }}
+.pad-text {{ padding: 2px 8px; }}
+.pad-text:active {{ padding: 3px 7px 1px 9px; }}
+.pad-icon {{ padding: 4px 8px; {raised} }}
+.pad-icon:active {{ padding: 5px 7px 3px 9px; }}
+.pad-handle {{ min-width: 6px; min-height: 6px; {thin_out} }}
+.drawer-tab, .drawer-tab:active {{ padding: 0; min-height: 10px; font-size: 6pt; }}
+.drawer {{ padding: 2px; font-size: 9pt; }}
 .sticky-note, .sticky-note text {{ background-color: #FFFFA8; color: #000000; box-shadow: none; }}
 .dim {{ color: {disabled}; }}
 .big {{ font-size: 1.6em; font-weight: bold; }}
@@ -404,6 +420,8 @@ pub fn own_parts(c: &Colors) -> String {
         paper = c.face.mix(c.field, 0.45),
         minor = tab.mix(c.face, 0.4),
         bar = thin(c.light, c.shadow),
+        thin_out = thin(c.light, c.shadow),
+        thin_in = thin(c.shadow, c.light),
         page_edge = thin(c.light, c.dark),
         tab_edge = format!(
             "box-shadow: inset -1px 0 {}, inset 0 1px {}, inset 0 -1px {};",

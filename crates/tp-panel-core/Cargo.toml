@@ -6,3 +6,14 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 publish.workspace = true
+
+[dependencies]
+gtk4-layer-shell.workspace = true
+rustix.workspace = true
+serde.workspace = true
+toml.workspace = true
+tp-common.workspace = true
+tp-plugin.workspace = true
+tp-ui.workspace = true
+tracing.workspace = true
+zbus.workspace = true

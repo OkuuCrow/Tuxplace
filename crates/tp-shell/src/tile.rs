@@ -47,7 +47,7 @@ pub fn build(pane: &Rc<Pane>, object: &ObjectInfo, icon_size: i32) -> gtk::Box {
         .halign(gtk::Align::Center)
         .build();
     let (width, _) = cell(icon_size);
-    label.set_max_width_chars(if small { 18 } else { 12 });
+    label.set_max_width_chars(if small { 18 } else { 15 });
     style_label(&label, object);
     tile.append(&image);
     tile.append(&label);

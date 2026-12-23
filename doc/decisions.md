@@ -85,3 +85,28 @@ things in there. The dates in it are UTC, because local time would need another 
 `tp-om` knows right away when it moves something itself or sees another program do it in a
 folder it's watching. Otherwise it goes looking the next time you use the shadow, and it
 stops after 50,000 files so it can't hang forever.
+
+## Milestone 3
+
+**`GTK_THEME` isn't set.** The plan says to set it, but GTK treats that variable as fixed
+until the app closes, so apps couldn't follow a live era switch. I use the desktop settings
+that GNOME apps read (`gsettings`) instead, and those change right away.
+
+**Your Kvantum choice is safe.** Kvantum is what makes Qt apps match. `tp-session` only
+changes its settings file if there isn't one yet or if it already says Tuxplace.
+
+**The volume goes through `wpctl`.** That's the small command that comes with WirePlumber.
+Using it means there's one less library to link, and the desktop still starts without sound.
+
+**Our own programs draw with the processor.** GTK can use the graphics card, but that takes
+a lot more memory per program, and flat gray boxes don't need it.
+
+**Copy, move or shadow is picked when a drag starts.** Wayland apps only learn about the Ctrl
+and Shift keys from the compositor, and mixed answers made some apps delete the original.
+Now our side always says "copy" to other apps and does the moving itself.
+
+**Dropping a system object on a panel button adds a launcher.** You can't put the clock
+into the shredder anyway. Files still go to the object that you drop them on.
+
+**The parts end together with `tp-session`.** The kernel can send a signal to a program when
+its parent is gone. Without that, a killed session would leave a desktop that nobody controls.

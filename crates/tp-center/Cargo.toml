@@ -9,3 +9,5 @@ publish.workspace = true
 
 [dependencies]
 tp-common.workspace = true
+tp-panel-core.workspace = true
+tp-ui.workspace = true
